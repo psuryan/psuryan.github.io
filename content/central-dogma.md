@@ -1,5 +1,6 @@
 ---
 title: "How Cells Read the Genome"
+subtitle: "An Introduction to Molecular Biology for Machine Learning Researchers"
 date: 2023-05-16
 ---
 
@@ -267,9 +268,9 @@ Since the links are made only by the parts that never change, any nucleotide can
 
 *A DNA nucleotide with the base adenine. Unlabeled corners are carbon atoms, and most hydrogen atoms are left out.*
 
-The drawing shows how the parts are connected. The sugar has five carbon atoms, numbered 1′ to 5′. The mark is read "prime". The atoms of the base are numbered too, and the prime shows that a number refers to the sugar and not to the base. Four of the carbons form a ring together with an oxygen atom, while the fifth, 5′, sticks out of the ring.
+The drawing shows how the parts are connected. Deoxyribose has five carbon atoms, numbered 1′ to 5′. The mark is read "prime". The atoms of the base are numbered too, and the prime shows that a number refers to the sugar and not to the base. Four of the carbons, 1′ to 4′, form a five-membered ring together with an oxygen atom. The fifth carbon, 5′, is attached to 4′ and lies outside the ring, but it is still part of the sugar, which is why the blue shading includes it.
 
-Three of the five carbons matter for what follows. The 1′ carbon holds the base. The 5′ carbon holds the phosphate. The 3′ carbon holds an OH group, an oxygen atom with a hydrogen atom attached, and this is the place where the next nucleotide can be added.
+Three of the five carbons matter for what follows. The 1′ carbon holds the base. The 5′ carbon is bonded to an oxygen atom, and that oxygen is bonded to the phosphorus of the phosphate. The 3′ carbon holds an OH group, an oxygen atom with a hydrogen atom attached, and this is the place where the next nucleotide can be added.
 
 ![Chemical structures of adenine, guanine, cytosine, thymine and uracil](files/dna-bases.svg)
 
@@ -337,7 +338,7 @@ Since either strand can be computed from the other, a data file needs to store o
 
 In the cell, where nothing is computed, the second strand has two uses. If one strand is damaged, the other still shows which letters belong there, so the damage can be repaired. And if the two strands are separated, each can serve as a **template**. Loose nucleotides pair with its bases, A with T and G with C, and when they are linked together they form a new strand whose sequence is fixed by the old one. Copying DNA works like this, and so does making RNA from it.
 
-For that to be practical, it must be possible to separate the strands without breaking them, and the bonds in DNA have the right strengths. The links along a backbone are covalent bonds, in which atoms share electrons. They are far stronger than the hydrogen bonds between the strands, so the strands can be pulled apart while each stays whole. A single hydrogen bond is easily broken, but a long helix has millions of them. It is held together as well by the attraction between neighboring base pairs, which are stacked like coins. A long double helix is therefore stable as a whole, and can still be opened locally.
+For that to be practical, it must be possible to separate the strands without breaking them, and the bonds in DNA have the right strengths. The links along a backbone are covalent bonds, in which atoms share electrons. They are far stronger than the forces between the strands, so the strands can be pulled apart while each stays whole. The width of the bases and the hydrogen bonds between them, described above, decide which bases pair. They do less for the stability of the helix than their number suggests, because separated bases form hydrogen bonds with water instead, and pairing gains little over that. Most of the stability comes from stacking. The flat base pairs lie on top of one another like coins, and the attraction between neighboring pairs, together with the hydrophobic effect that keeps their flat faces out of water, holds the helix together. Each of these interactions is weak on its own, but a long helix has millions of them. A long double helix is therefore stable as a whole, and can still be opened locally.
 
 The helix is 2 nm wide and makes one full turn about every 10.5 base pairs, or 3.6 nm.
 
@@ -508,7 +509,9 @@ Introns and UTRs are often confused, since neither ends up in the protein. The d
 
 The three coding pieces add up to 444 bases. Since each amino acid takes three, that is 148 groups: 147 for the amino acids and one for the signal to stop. The first piece has 92 bases, which is not a multiple of three. Intron 1 therefore falls in the middle of a group, and that group is complete only after the intron has been cut out and the exons have been joined. The cell cannot translate each exon separately and join the results.
 
-In this gene 72% of the bases are non-coding, but many of them have a function. Besides the untranslated regions, some introns contain sequences that regulate transcription, and because genes are divided into exons, the cell can join the exons of one gene in different combinations. Other regulatory sequences lie outside the gene. HBB depends on a group of them that is tens of thousands of base pairs away. There are also genes without any coding sequence, because the RNA is the product. An example is the RNA in ribosomes, the machines that carry out translation.
+In this gene 72% of the bases are noncoding, which means only that they are not translated. The word covers several different things, and the categories overlap. The UTRs are transcribed and stay in the mRNA but are not translated. The introns are transcribed and then removed. **Regulatory DNA**, which affects when and how strongly a gene is transcribed, includes the promoter, can lie inside introns, and can also lie far outside the gene. HBB depends on a group of such sequences that is tens of thousands of base pairs away. A stretch of DNA can therefore be noncoding, transcribed and regulatory at the same time. There are also genes without any coding sequence, because the RNA is the product. An example is the RNA in ribosomes, the machines that carry out translation. Because genes are divided into exons, the cell can also join the exons of one gene in different combinations.
+
+Noncoding does not mean useless. Nor does it mean that every noncoding region has a known job. For most of the noncoding DNA of the human genome no function has been shown, and how much of it has one is still a matter of research.
 
 #### Marks in the sequence
 
@@ -682,6 +685,8 @@ HBB is on the minus strand, which means that the minus strand is its coding stra
 
 The time to transcribe a gene is its length divided by the speed of the polymerase. The speed was measured for the dystrophin gene and is about 2,400 bases per minute. At that speed HBB takes 40 seconds and a gene of median length takes 9 minutes. The dystrophin gene, with 2.09 million bases, takes more than 14 hours, nearly all of it spent on introns that are then thrown away.
 
+These figures assume that the polymerase moves at a constant average speed. Measured speeds differ between genes and along a single gene, and the polymerase pauses at some places. It also does not stop where the RNA is cut for the poly-A tail, but continues for some distance, often more than a thousand bases, before it lets go of the DNA. The times above are therefore estimates of the order of magnitude.
+
 > [!question]- How long does RNA polymerase II need to transcribe the made-up gene of 21,000 bases, and HBB, at 2,400 bases per minute?
 > The made-up gene takes $21{,}000 / 2{,}400 = 8.75$ minutes, and HBB takes $1{,}608 / 2{,}400$ of a minute, about 40 seconds. In both cases the time depends on the length of the whole gene, introns included, and not on the length of the mRNA.
 
@@ -698,13 +703,13 @@ In human cells the RNA cannot be used as it comes off the DNA. It still contains
 - The introns are cut out and the exons are joined. This is called **splicing**, and it is done by the **spliceosome**, a large complex of RNA and proteins.
 - The RNA is cut near its 3′ end, and a tail of about 200 A bases, the **poly-A tail**, is added there.
 
-The cap and the tail deal with the ends. Cells contain enzymes that break RNA down starting from its ends, and an RNA without protection would soon be gone. The cap and the tail slow this down. They also help in translation, since the ribosome recognizes the cap when it attaches to the mRNA. An RNA that has both can be treated as complete, because it has kept its beginning and its end.
+The cap and the tail deal with the ends. Cells contain enzymes that break RNA down starting from its ends, and an RNA without protection would soon be gone. The cap and the tail slow this down. They also help in translation, since the ribosome recognizes the cap when it attaches to the mRNA. The two marks show that an RNA has kept its beginning and its end, but not that it is finished. An RNA can carry a cap and a tail and still contain introns that have not yet been removed.
 
 These steps do not wait for one another. The cap is added when only a short piece of RNA has been made, and many introns are removed while the polymerase is still transcribing the rest of the gene.
 
 ![DNA with three exons and two introns is transcribed by RNA polymerase II into pre-mRNA. The spliceosome removes the introns, and the mature mRNA with a 5 prime cap and a poly-A tail leaves through a nuclear pore complex into the cytoplasm](files/dna-splicing.svg)
 
-*From DNA to a finished mRNA, for a gene with three exons.*
+*From DNA to a finished mRNA, for a gene with three exons. The steps are drawn one after another for clarity. In the nucleus transcription, capping and splicing overlap in time.*
 
 In code, splicing keeps some intervals of the string and joins them. For HBB:
 
@@ -819,16 +824,24 @@ def is_coding(window, coding_model, intron_model):
     return coding_model(window) > intron_model(window)
 ```
 
-The two terms that add 1 and 4 keep a combination that never occurred in training from getting a probability of zero. Trained on half of the 240 genes and tested on windows of 120 bases from the other half, 1,458 from coding sequences and 6,719 from introns, the models give these shares of correct answers, averaged over the two kinds of window:
+The two terms that add 1 and 4 keep a combination that never occurred in training from getting a probability of zero. The 240 genes were split at random into two halves of 120. All training, including the choice of the threshold for the share of G and C in the first row of the table, used windows of 120 bases from the first half only. Testing used windows from the other half, 1,458 from coding sequences and 6,719 from introns, so no gene contributed to both.
 
-| Model | Correct |
+The test set has more than four times as many intron windows as coding windows. A program that always answered "intron" would be right for 82% of them while learning nothing. The table therefore reports the **balanced accuracy**, the average of the shares answered correctly within each class. If $n_c$ of the coding windows are called coding out of $N_c$, and $n_i$ of the intron windows are called intron out of $N_i$, it is
+
+$$
+\text{BA} = \frac{1}{2} \left( \frac{n_c}{N_c} + \frac{n_i}{N_i} \right).
+$$
+
+Each class counts equally, whatever its size, and a program that always gives the same answer scores 50%:
+
+| Model | Balanced accuracy |
 | --- | --: |
-| Share of G and C alone, best threshold | 65% |
+| Share of G and C alone, threshold from training | 65% |
 | Single bases, $k = 0$ | 66% |
 | Two preceding bases, $k = 2$ | 74% |
 | Five preceding bases, $k = 5$ | 81% |
 
-The threshold in the first row was chosen on the test windows, which favors it slightly. The models with longer contexts do better because they can pick up the three-base pattern. With $k = 5$, each base is predicted from the five bases before it, which is almost two codons.
+The threshold chosen on the training windows was 52.5% G and C. The models with longer contexts do better, but the experiment does not show which dependencies between neighboring bases they use. The three-base pattern of codons is a likely contributor, since with $k = 5$ each base is predicted from the five bases before it, almost two codons. Other short-range patterns that differ between exons and introns may contribute as well.
 
 This program solves a classification problem. It receives a window and returns one label for the whole of it. Annotating a gene is a different problem, called sequence labeling, in which every position receives its own label, as every word does when a sentence is tagged with parts of speech. For each base of HBB the label would say whether it belongs to the 5′ UTR, the coding sequence, an intron or the 3′ UTR, and the boundaries are the places where the label changes.
 
@@ -1042,6 +1055,8 @@ $$
 | Dystrophin | 3,685 | 31 minutes | 69% |
 | Titin | 35,991 | 5 hours | 3% |
 
+This calculation rests on two simplifying assumptions. It takes the chance of a mistake to be the same at every position, although it depends on the codon and on how many competing tRNAs of similar shape are present. It also takes mistakes at different positions to be independent, although a condition that raises the error rate, such as a shortage of one amino acid, affects many positions of the same chain. The numbers in the table show orders of magnitude rather than measured values.
+
 Most single mistakes do little harm, so a molecule of titin with a few wrong amino acids can still work. The formula nevertheless shows why the error rate has to be low. If it were one in 1,000, only 1 in 40 dystrophin molecules would be free of mistakes. A mistake in translation is also less serious than a mistake in the DNA. It affects one protein molecule, which will be broken down, while a change in the DNA affects every RNA and every protein made from that copy of the gene, and is passed on when the cell divides.
 
 #### The source of the amino acids
@@ -1155,7 +1170,7 @@ $$
 \frac{dm}{dt} = k_m - \gamma_m m, \qquad \frac{dp}{dt} = k_p m - \gamma_p p
 $$
 
-In the first equation, $k_m$ is the number of mRNA molecules made per hour. It does not depend on $m$, because the mRNA is copied from the gene and not from other mRNA. The second term, $\gamma_m m$, is the number lost per hour. It is proportional to $m$ because each molecule has the same chance $\gamma_m$ of being broken down in an hour, so twice as many molecules lose twice as many. Without this term, $m$ would increase forever.
+In the first equation, $k_m$ is the number of mRNA molecules made per hour. It does not depend on $m$, because the mRNA is copied from the gene and not from other mRNA. The second term, $\gamma_m m$, is the number lost per hour. It is proportional to $m$ because each molecule is broken down independently of the others and at the same constant rate $\gamma_m$, so twice as many molecules lose twice as many. The rate $\gamma_m$ has units of inverse time, for example per hour. It is not a probability. In a short interval $\Delta t$, a molecule is broken down with probability $\gamma_m \Delta t$, which holds only when $\gamma_m \Delta t$ is much smaller than 1. Without this term, $m$ would increase forever.
 
 The second equation has the same form. The difference is that protein is made from mRNA, each molecule of which gives $k_p$ proteins per hour, so $m$ appears in the production term.
 
@@ -1165,7 +1180,19 @@ $$
 m = \frac{k_m}{\gamma_m}, \qquad p = \frac{k_p\, m}{\gamma_p}
 $$
 
-The rates $\gamma$ are usually given as half-lives, the time in which half of the molecules are broken down. The two are related by $\gamma = \ln 2 / \text{half-life}$. With made-up values of 2 mRNAs per hour, an mRNA half-life of 10 hours, 100 proteins per mRNA per hour and a protein half-life of 50 hours, the formulas give about 29 mRNAs and 210,000 proteins. A gene can thus have several thousand times as many protein molecules as mRNA molecules.
+The probability for a longer interval follows from the rate. Let $T$ be the time until a particular molecule is broken down. A molecule that has survived to time $t$ survives a further short interval $\Delta t$ with probability $1 - \gamma \Delta t$, whatever its age, so $P(T > t + \Delta t) = P(T > t)\,(1 - \gamma \Delta t)$. In the limit of small $\Delta t$ this gives $dP(T > t)/dt = -\gamma\, P(T > t)$, and since $P(T > 0) = 1$,
+
+$$
+\begin{gathered} P(T > t) = e^{-\gamma t}, \\ P(T \le t) = 1 - e^{-\gamma t}. \end{gathered}
+$$
+
+The same exponential appears in the equation for $m$. With $k_m = 0$ its solution is $m(t) = m(0)\, e^{-\gamma_m t}$, the expected number of survivors among $m(0)$ molecules that each survive with probability $e^{-\gamma_m t}$. The rates are usually given as **half-lives**, the time $t_{1/2}$ after which half of the molecules are left. Setting $e^{-\gamma t_{1/2}} = 1/2$ gives
+
+$$
+t_{1/2} = \frac{\ln 2}{\gamma}.
+$$
+
+An mRNA with a half-life of 10 hours has $\gamma_m = 0.069$ per hour. Its chance of being broken down within one hour is $1 - e^{-0.069} = 0.067$, close to $\gamma_m$ times one hour because the interval is short compared with the half-life. Within a day the chance is $1 - e^{-1.66} = 0.81$, while $\gamma_m$ times 24 hours would be 1.66, which is not a probability. In these units $k_m$ is in molecules per hour, $k_p$ in proteins per mRNA molecule per hour, and both $\gamma$ per hour. With made-up values of 2 mRNAs per hour, an mRNA half-life of 10 hours, 100 proteins per mRNA per hour and a protein half-life of 50 hours, the formulas give about 29 mRNAs and 210,000 proteins. A gene can thus have several thousand times as many protein molecules as mRNA molecules.
 
 Three things follow from the model. The first is that only the ratio $k_m / \gamma_m$ matters for the number of mRNA molecules. A gene that is transcribed twice as fast and one whose mRNA lasts twice as long end up with the same $m$, so counting mRNA cannot tell them apart.
 
@@ -1205,11 +1232,11 @@ Almost every cell in the body has the same DNA. The best-known exception is in t
 
 An antibody is a protein made of four chains, two identical heavy chains and two identical light chains. At the tips of the chains is a site that binds a particular molecule, for example on the surface of a virus. The body can make antibodies against an enormous variety of molecules, far more kinds than it has genes, so the sequences of the binding sites cannot be stored ready-made, one gene for each antibody.
 
-Instead the inherited DNA contains the binding site in pieces. The region of chromosome 14 that codes for the heavy chain contains about 44 functional V segments, 27 D segments and 6 J segments, in separate groups along the chromosome, followed by the parts that code for the rest of the chain. While a B cell develops, it cuts its DNA and joins one D segment to one J segment (Tonegawa, 1983), and then one V segment to the joined DJ. The DNA between them is removed from the chromosome. This is called **V(D)J recombination**. The light chains are assembled in the same way from V and J segments, without a D.
+Instead the inherited DNA contains the binding site in pieces. The region of chromosome 14 that codes for the heavy chain contains about 51 V segments, 27 D segments and 6 J segments (Alberts et al., 2002), in separate groups along the chromosome, followed by the parts that code for the rest of the chain. While a B cell develops, it cuts its DNA and joins one D segment to one J segment (Tonegawa, 1983), and then one V segment to the joined DJ. The DNA between them is removed from the chromosome. This is called **V(D)J recombination**. The light chains are assembled in the same way from V and J segments, without a D.
 
-Choosing one segment of each kind gives $44 \times 27 \times 6 = 7{,}128$ heavy chains, and each can be combined with many light chains. The cuts are made by two enzymes, RAG1 and RAG2, which recognize a signal next to every segment. It consists of a conserved sequence of 7 bases and one of 9 bases, separated by a spacer of either 12 or 23 bases. A segment with a 12-base spacer can only be joined to one with a 23-base spacer, which is why V joins D and D joins J, and V never joins V. The two spacer lengths have a physical reason. At 10.5 base pairs per turn of the helix, 12 bases are about one turn and 23 about two, so in both cases the two conserved sequences lie on the same side of the helix, where the enzymes can bind both.
+The exact numbers differ between sources, depending on which segments are counted as functional, and between people, whose versions of the region differ. With the numbers above, choosing one segment of each kind gives $51 \times 27 \times 6 = 8{,}262$ heavy chains, and each can be combined with many light chains. The cuts are made by two enzymes, RAG1 and RAG2, which recognize a signal next to every segment. It consists of a conserved sequence of 7 bases and one of 9 bases, separated by a spacer of either 12 or 23 bases. A segment with a 12-base spacer can only be joined to one with a 23-base spacer, which is why V joins D and D joins J, and V never joins V. The two spacer lengths have a physical reason. At 10.5 base pairs per turn of the helix, 12 bases are about one turn and 23 about two, so in both cases the two conserved sequences lie on the same side of the helix, where the enzymes can bind both.
 
-The joints are not exact. A few bases may be removed from the cut ends, and an enzyme called terminal deoxynucleotidyl transferase adds a few bases at random, without a template. This adds further variety at exactly the place where the antibody binds its target. It also has a cost, which follows from the reading frame. The number of bases removed or added is random, so in about two joins out of three the J segment ends up in a different frame from the V segment, and the chain is useless. A B cell whose first attempt fails can try again on its other chromosome 14, the one inherited from the other parent.
+The joints are not exact. A few bases may be removed from the cut ends, and an enzyme called terminal deoxynucleotidyl transferase adds a few bases at random, without a template. This adds further variety at exactly the place where the antibody binds its target. It also has a cost, which follows from the reading frame. If the number of bases removed and added is treated as random and unrelated to the reading frame, each of the three frames is equally likely, and in about two rearrangements out of three the J segment ends up in a different frame from the V segment. The chain is then useless. This is a simplification. It ignores, for example, joins that are in frame but create a stop codon, and V segments that do not work at all. A B cell whose first attempt fails can try again on its other chromosome 14, the one inherited from the other parent.
 
 The rearranged gene is then used like any other. It is transcribed, its introns are spliced out, including one between the J segment and the constant part, and the mRNA is translated. But the change to the DNA is permanent, and every cell descended from that B cell carries it. Splicing edits a copy of a gene, while V(D)J recombination edits the gene itself. Which B cells survive, how their antibodies are improved by further mutation and how a single cell can switch to a different constant part are questions of antibody biology, and they build on the steps described here.
 
@@ -1219,8 +1246,16 @@ The rearranged gene is then used like any other. It is transcribed, its introns 
 > [!question]- With the example values of the model, what happens to the numbers of mRNA and protein if $k_p$ doubles?
 > The number of mRNA molecules, $m = k_m / \gamma_m \approx 29$, does not depend on $k_p$ and stays the same. The number of protein molecules, $p = k_p m / \gamma_p$, doubles from about 210,000 to about 420,000. Since the protein has a half-life of 50 hours, the new level is approached over several days. Measuring the mRNA would show no change.
 
-> [!question]- In about two joins out of three, V(D)J recombination leaves the J segment out of frame. If a B cell can try once on each of its two copies of chromosome 14, what share of B cells end up with an in-frame heavy chain?
-> A cell fails only if both attempts fail, which has probability $(2/3)^2 = 4/9$. The share that succeeds is $1 - 4/9 = 5/9$, about 56%.
+> [!question]- Suppose that each rearrangement is in frame with probability 1/3, independently of any other. If a B cell can try once on each of its two copies of chromosome 14, what share of B cells end up with an in-frame heavy chain?
+> A cell fails only if both attempts fail, which under these assumptions has probability $(2/3)^2 = 4/9$. The share that succeeds is $1 - 4/9 = 5/9$, about 56%.
+
+## Which genes to read
+
+The article began with a protein and asked where the information to make it comes from. For beta-globin the answer can now be traced step by step. The order of its 147 amino acids is stored as a sequence of bases in the HBB gene. Base pairing lets the DNA be copied before every division and lets RNA polymerase transcribe the gene into pre-mRNA. The introns are spliced out and the ends are protected, and a ribosome reads the finished mRNA three bases at a time while charged tRNAs bring the matching amino acids. Each step can be written as an operation on strings, and each is carried out by molecules whose shapes and bonds make it work.
+
+This explains how a cell reads a gene. It does not explain which genes a cell reads. The human genome contains about 20,000 protein-coding genes, and a neuron and a liver cell carry essentially the same set. Yet the neuron makes ion channels and the proteins of synapses, the liver cell makes albumin and the enzymes that break down drugs, and only the precursors of red blood cells fill themselves with hemoglobin. Promoters, transcription factors and the balance between synthesis and breakdown explain how one gene is turned up or down. They do not yet explain how thousands of genes are set together into a pattern that defines a type of cell, stays stable for years and is passed on when the cell divides.
+
+How does a cell decide which instructions to read? That question is the subject of gene regulation, and it begins where this article ends.
 
 ## References
 
@@ -1236,6 +1271,7 @@ The rearranged gene is then used like any other. It is transcribed, its introns 
 - [Alberts et al. (2002). Molecular Biology of the Cell, 4th edition. The initiation and completion of DNA replication in chromosomes.](https://www.ncbi.nlm.nih.gov/books/NBK26826/)
 - [Alberts et al. (2002). Molecular Biology of the Cell, 4th edition. From DNA to RNA.](https://www.ncbi.nlm.nih.gov/books/NBK26887/)
 - [Alberts et al. (2002). Molecular Biology of the Cell, 4th edition. From RNA to protein.](https://www.ncbi.nlm.nih.gov/books/NBK26829/)
+- [Alberts et al. (2002). Molecular Biology of the Cell, 4th edition. The generation of antibody diversity.](https://www.ncbi.nlm.nih.gov/books/NBK26860/)
 - [Tennyson et al. (1995). The human dystrophin gene requires 16 hours to be transcribed and is cotranscriptionally spliced.](https://doi.org/10.1038/ng0295-184)
 - [Morales et al. (2022). A joint NCBI and EMBL-EBI transcript set for clinical genomics and research.](https://doi.org/10.1038/s41586-022-04558-8) The gene lengths are from [release 1.0](https://ftp.ncbi.nlm.nih.gov/refseq/MANE/MANE_human/release_1.0/) of this set.
 - [Amara et al. (1982). Alternative RNA processing in calcitonin gene expression generates mRNAs encoding different polypeptide products.](https://doi.org/10.1038/298240a0)

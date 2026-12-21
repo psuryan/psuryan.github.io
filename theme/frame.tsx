@@ -143,6 +143,9 @@ export const InvariantFrame: PageFrame = {
           <main id="content">
             <div class="popover-hint">
               <h1 class="article-title">{isHome ? site : titleOf(page)}</h1>
+              {isNote && page.frontmatter?.subtitle && (
+                <p class="article-subtitle">{String(page.frontmatter.subtitle)}</p>
+              )}
               {isNote && (
                 <div class="note-meta">
                   <DateOf note={page} />

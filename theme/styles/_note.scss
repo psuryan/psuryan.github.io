@@ -31,6 +31,12 @@
   font-weight: 600;
   letter-spacing: -0.01em;
 }
+.article-subtitle {
+  margin: -4px 0 14px;
+  font-size: 20px;
+  line-height: 1.35;
+  color: var(--muted);
+}
 .inv[data-kind="page"] main {
   max-width: 640px;
 }
@@ -395,6 +401,19 @@ section[data-footnotes] {
   @page {
     margin: 14mm 14mm 16mm;
   }
+  // paper has no use for the menu, the sidebar or the footer
+  .inv-header,
+  .inv-body > aside,
+  .inv-footer,
+  .skip {
+    display: none !important;
+  }
+  .inv-body,
+  .inv-body > main {
+    display: block !important;
+    max-width: none !important;
+    width: auto !important;
+  }
   .page article {
     font-size: 10.5pt;
     line-height: 1.45;
@@ -435,6 +454,10 @@ section[data-footnotes] {
         height: 28mm;
         margin-bottom: -28mm;
       }
+    }
+    .el-h2:has(#references) + .el-ul {
+      font-size: 9pt;
+      line-height: 1.35;
     }
     // questions print with their answers
     .callout.is-collapsed .callout-content > * {
