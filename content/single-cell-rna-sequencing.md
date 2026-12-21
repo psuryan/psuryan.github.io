@@ -3,7 +3,9 @@ title: "Single-cell RNA sequencing"
 date: 2023-06-15
 ---
 
-Single-cell RNA sequencing estimates how many RNA molecules of each gene are in each cell. The sequencer only reads short pieces of DNA. From the gene sequence alone you cannot tell which cell a piece came from, or whether it is a copy of a molecule you have already counted.
+A tissue contains many types of cells, and different types use different genes. One way to see which genes a cell is using is to count its messenger RNA, the copies it makes of those genes. If we grind up a piece of tissue and measure all of its RNA together, we get an average over all the cells, and a rare cell type can go unnoticed. Single-cell RNA sequencing counts the RNA of each cell separately.
+
+Thousands of cells are sequenced together, since preparing and sequencing them one at a time would be slow and expensive. We therefore need a way to tell which cell each piece of RNA came from. A single cell also contains very little RNA, so it is converted to DNA and copied many times before sequencing, and we need a way to avoid counting the copies as separate molecules.
 
 > [!note] Assay used here
 > The examples use the 10x Genomics Chromium 3′ gene expression assay, version 3.1, which separates cells into droplets. Barcode and UMI lengths differ in other assays.
@@ -28,7 +30,7 @@ If the RNA from each cell gets its own DNA label before the cells are mixed, the
 | MS4A1 | 0 | 4 | 0 |
 | ACTB | 1 | 2 | 1 |
 
-MS4A1 has the highest count here, but its four reads are all copies of one RNA molecule. The DNA is copied many times before sequencing because otherwise there is too little of it, and several copies of the same molecule can end up being read. We cannot correct for this by dividing by an average number of copies, since some molecules are copied and read more often than others.
+MS4A1 has the highest count here, but its four reads are all copies of one RNA molecule. We cannot correct for this by dividing by an average number of copies, since some molecules are copied and read more often than others.
 
 A second label, the **unique molecular identifier** (UMI), is attached to each molecule before it is copied. Reads with the same cell, gene and UMI are copies of one molecule and are counted once, which brings MS4A1 in cell B down from 4 to 1.
 
