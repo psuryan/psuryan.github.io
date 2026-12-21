@@ -41,7 +41,7 @@ description: "One line for the homepage, search and link previews." # optional
 - **A `map` is an entry point.** The notes it links to show it in the path at the top of the page.
 - **Sidenotes** are ordinary footnotes: `text[^1]`, then `[^1]: the note`.
 - **Maths** is LaTeX between `$…$` or `$$…$$`.
-- **Images** go in `content/files/`: `![[picture.png]]`.
+- **Images** go in `content/files/`: `![[picture.png]]`. An italic line under an image is its caption.
 - **The posts from the old blog** (2018 to 2025) keep their old web addresses as `aliases`. The pages
   and images they show are in `content/files/`, at the same addresses as before.
 - **Interactive figures** are self-contained HTML files in `content/figures/`. Put

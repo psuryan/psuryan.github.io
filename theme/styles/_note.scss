@@ -114,6 +114,41 @@ article {
   img {
     @include squircle(16px);
     max-width: 100%;
+    // an SVG with a prefers-color-scheme rule follows the site's light and dark mode
+    color-scheme: light;
+    :root[saved-theme="dark"] & {
+      color-scheme: dark;
+    }
+  }
+  img[src$=".svg"] {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+  }
+  // an italic line right under an image is its caption (the engine puts each paragraph in .el-p)
+  .el-p:has(> p > .image-embed:only-child) {
+    & > p {
+      margin-bottom: 10px;
+    }
+    & + .el-p > p:has(> em:only-child) {
+      max-width: 640px;
+      margin-bottom: 28px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted);
+      em {
+        font-style: normal;
+      }
+    }
+  }
+  .callout {
+    --color: var(--accent);
+    --bg: var(--tint);
+    @include squircle(16px);
+    margin: 0 0 20px;
+    .callout-title {
+      color: var(--accent);
+    }
   }
   // a whole web page shown inside a post, at the height the post gives it
   iframe.page {

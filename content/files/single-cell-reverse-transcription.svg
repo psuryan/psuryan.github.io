@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 470 245" width="470" height="245" role="img" aria-label="A primer pairs with the messenger RNA tail and reverse transcriptase extends the primer to form barcoded complementary DNA.">
+<style>
+svg{--surface:#fffdf9;--tint:#f2e9da;--card:#fffdf9;--border:#e2d6c3;--text:#221e19;--muted:#665d51;--accent:#9c4221;--accent2:#2d5a7b;--cell:#9948cb;--cell-line:#622b89;--cell-core:#d8b4eb;--bead:#91d887;--bead-line:#31724b;--oil:#ffe09a;--water:#b8e7fc;--barcode:#d5eee4;--umi:#ebdef8;--polyt:#ffebbf;font:500 19px "Avenir Next","Nunito Sans","Helvetica Neue",Arial,sans-serif;fill:var(--text)}
+@media (prefers-color-scheme:dark){svg{--surface:#221d18;--tint:#3a2f24;--card:#2b241c;--border:#3a3229;--text:#efe8dd;--muted:#a89c8b;--accent:#e7a07a;--accent2:#8db8e8;--cell:#a866d6;--cell-line:#d3a8ee;--cell-core:#4b2b60;--bead:#3f7a4a;--bead-line:#9ad8a3;--oil:#66522a;--water:#274a5c;--barcode:#2c4a3a;--umi:#45355a;--polyt:#54441f}}
+</style>
+<rect x="-19.5" y="-19.5" width="469" height="244" rx="14" style="fill:var(--card);stroke:var(--border)"/>
+<text x="10" y="23" font-size="16">Messenger RNA</text><text x="325" y="23" font-size="16">Poly-A tail</text>
+<g font-family="monospace" font-size="18"><text x="7" y="57">5′</text><path d="M35 50H294" stroke-width="6" style="stroke:var(--accent2)"/><text x="299" y="57" letter-spacing="4">AAAAAA</text><text x="401" y="57">3′</text>
+<path d="M305 62v14m15-14v14m15-14v14m15-14v14m15-14v14m15-14v14" stroke-width="2" style="stroke:var(--muted)"/>
+<text x="299" y="94" letter-spacing="4">TTTTTT</text><path d="M391 88 Q428 88 428 117V143H417" stroke-width="3" fill="none" style="stroke:var(--cell-line)"/>
+<path d="M294 87H48" stroke-width="5" stroke-dasharray="7 4" style="stroke:var(--accent)"/><path d="M35 87l17-9v18Z" style="fill:var(--accent)"/><rect x="356" y="126" width="61" height="33" style="fill:var(--umi)"/><rect x="247" y="126" width="109" height="33" style="fill:var(--barcode)"/><text x="371" y="149">UMI</text><text x="256" y="149">Barcode</text></g><text x="10" y="119" font-size="16">New DNA grows leftward</text><text x="10" y="188" font-size="16">The primer and the copy form one DNA strand.</text></svg>
