@@ -3,9 +3,13 @@ title: "How Cells Read the Genome"
 date: 2023-05-16
 ---
 
-The human genome is a string of about 3.1 billion letters from a four-letter alphabet, which takes about 770 MB at two bits per letter. Most cells hold two versions of it, one from each parent. About 20,000 regions of the string, the protein-coding genes, are copied into RNA, which uses nearly the same alphabet. Parts of each copy are cut out. The cell then reads the rest three letters at a time and looks up each triple in a table with 64 entries. The output is a protein, a chain written in a different alphabet, the 20 amino acids.
+Almost every cell in the body contains the same DNA, a very long molecule that can be written down as a string of four letters. The human version has about 3.1 billion letters. Stored at two bits per letter, it would take about 770 MB, and most cells hold two versions of it, one from each parent.
 
-Copying loses nothing, but the lookup does. Several triples give the same amino acid, so the DNA sequence cannot be recovered from the protein, and no cell is known to have a way of writing a protein sequence back into DNA or RNA. Francis Crick called this one-way flow of sequence information the **central dogma** of molecular biology.
+One of the main uses of this string is to make proteins. Proteins do most of the work in a cell: they speed up chemical reactions, carry signals and give the cell its structure. Each protein is a chain of smaller molecules called amino acids. There are 20 kinds, and their order largely determines how the chain folds and what it does. The DNA contains no amino acids. It contains stretches, called genes, whose letters specify which amino acid comes next.
+
+The cell does not build a protein directly on the DNA. It first copies the gene into a related molecule, RNA. It then removes parts of the copy, moves the rest out of the nucleus, and reads it three letters at a time. Each group of three letters stands for one amino acid or for the end of the chain, so this last step works like a lookup in a table with 64 entries.
+
+Sequence information passes from DNA to RNA and from RNA to protein, but not back out of protein. This is the **central dogma** of molecular biology, as Francis Crick called it. Each step can be written as an operation on a string:
 
 | Step | Input | Operation | Output |
 | --- | --- | --- | --- |
@@ -16,39 +20,51 @@ Copying loses nothing, but the lookup does. Several triples give the same amino 
 
 ## Nucleotides
 
-DNA is a chain of **nucleotides**. Each nucleotide has a phosphate, a sugar and one of four bases: adenine (A), thymine (T), guanine (G) or cytosine (C).
+DNA is a chain of small units called **nucleotides**. Each one has three parts: a phosphate, a sugar called deoxyribose, and a base. The phosphate and the sugar are the same in every nucleotide. The base is one of four: adenine (A), thymine (T), guanine (G) or cytosine (C). These are the four letters.
 
 ![Structure of a DNA nucleotide: a phosphate bonded through oxygen to the 5 prime carbon of deoxyribose, and adenine on the 1 prime carbon](files/dna-nucleotide.svg)
 
-*A DNA nucleotide with the base adenine. The carbon atoms of the sugar are numbered from 1′ to 5′. Unlabeled corners are carbon atoms, and most hydrogen atoms are left out.*
+*A DNA nucleotide with the base adenine. Unlabeled corners are carbon atoms, and most hydrogen atoms are left out.*
 
-In a chain, the phosphate on the 5′ carbon of one nucleotide is bonded to the 3′ carbon of the one before it, through oxygen atoms. The sugars and phosphates form a backbone that is the same all along the chain. Only the bases differ, so the sequence is the order of the bases.
+The sugar has five carbon atoms, numbered 1′ to 5′. The prime mark distinguishes them from the atoms of the base, which have their own numbers. Four of the carbons form a ring together with an oxygen atom, and the fifth, 5′, sticks out of the ring. Three of them matter here. The base is attached to the 1′ carbon, the phosphate to the 5′ carbon, and the 3′ carbon carries an OH group to which the next nucleotide can be attached.
 
 ![Chemical structures of adenine, guanine, cytosine, thymine and uracil](files/dna-bases.svg)
 
 *The bases. A and G have two rings, the others have one. The line at the bottom of each is the bond to the 1′ carbon of the sugar.*
 
-All the nucleotides are attached the same way round, so the two ends of the chain are different. One is called 5′ and the other 3′. This gives the string a direction, and sequences are written from 5′ to 3′.
+When nucleotides are joined, the phosphate of one is bonded to the 3′ carbon of the one before it. The result is a long **backbone** of alternating sugars and phosphates, with one base sticking out from each sugar. The backbone looks the same everywhere, so the only thing that distinguishes one piece of DNA from another is the order of its bases. That order is the **sequence**.
 
-With four possible letters, each position holds at most $\log_2 4 = 2$ bits. In the double helix, neighboring letters are 0.34 nm apart. A sequence of $n$ letters therefore has
+Every nucleotide is attached the same way round. The two ends of the chain are therefore different. At one end is a 5′ carbon that is not linked to another nucleotide, and at the other end a 3′ carbon. The ends are called 5′ and 3′ after them. This gives the chain a direction, in the way that text has one. Sequences are written from the 5′ end to the 3′ end unless something else is stated, and `ATG` and `GTA` are different sequences.
+
+RNA is built in the same way, with two differences. Its sugar is ribose, which has an OH group on the 2′ carbon where deoxyribose has only a hydrogen atom, and it has the base uracil (U) in place of thymine.
+
+The sizes are easy to work out from the sequence. With four possible letters, each position can hold at most $\log_2 4 = 2$ bits. In the double helix described below, neighboring letters are 0.34 nm apart, where a nanometer (nm) is a millionth of a millimeter. A sequence of $n$ letters therefore has
 
 $$
 \text{information} \le 2n \text{ bits}, \qquad \text{length} = 0.34\, n \text{ nm}
 $$
 
-One millimeter of DNA is about 2.9 million letters, or 735 kB. The information is an upper limit because real sequences contain repeats and other patterns.
-
-RNA is a similar chain. Its sugar is ribose, which has an OH group on the 2′ carbon where deoxyribose has only H, and it has uracil (U) in place of thymine.
+One millimeter of DNA is about 2.9 million letters, or 735 kB. The information is an upper limit because real sequences contain repeats and other patterns, so they could be compressed.
 
 ## Base pairs
 
-DNA normally consists of two strands wound around each other, running in opposite directions. A pairs with T through two hydrogen bonds, and G pairs with C through three. Both pairs combine a two-ring base with a one-ring base, so they have the same width. Two bases with two rings would be too wide for the space between the backbones, and two with one ring would leave a gap.
+DNA normally consists of two chains, called strands, wound around each other. The bases point inwards and hold the strands together in pairs. A always pairs with T, and G always pairs with C.
+
+The reason is the shape of the bases. A and T can form two hydrogen bonds with each other, and G and C can form three. The widths also have to fit. Each pair combines a base with two rings and a base with one ring, so all pairs are equally wide. Two large bases would not fit between the backbones, and two small ones would leave a gap.
 
 ![On the left a double helix 2 nanometres wide. On the right four base pairs drawn flat, with sugar and phosphate backbones running in opposite directions, two hydrogen bonds between A and T and three between G and C](files/dna-strands.svg)
 
 *Left: the double helix. Right: four base pairs drawn flat, with phosphates (P), sugars (pentagons) and hydrogen bonds (dashed). The arrows point from 5′ to 3′.*
 
-The left strand in the flat drawing is `ATGC`. The right strand, also read from 5′ to 3′, is `GCAT`. It is the **reverse complement** of the first: replace each base with its partner and reverse the order.
+The two strands are not identical copies. They are **complementary**: where one has A the other has T, and where one has G the other has C. They also run in opposite directions, so the 5′ end of one lies next to the 3′ end of the other. Written out, the four pairs in the drawing are
+
+```text
+5′ A T G C 3′
+   | | | |
+3′ T A C G 5′
+```
+
+The upper strand reads `ATGC`. To write the lower strand in the usual direction, start at its 5′ end, on the right. That gives `GCAT`. This is called the **reverse complement** of the first strand, and it can be computed in two steps. Replace every letter by its partner, then reverse the order:
 
 ```python
 def reverse_complement(dna):
@@ -58,11 +74,15 @@ def reverse_complement(dna):
 reverse_complement("ATGC")  # GCAT
 ```
 
-The second strand adds no information, since it can be computed from the first. It is a backup, which lets a cell repair damage to one strand, and it makes copying possible. The strands come apart easily because hydrogen bonds are much weaker than the bonds in the backbone. Much of the stability of the helix comes from the stacking of neighboring base pairs.
+Because one strand can always be computed from the other, a sequence file needs to store only one of them. The four base pairs above contain eight nucleotides, but four letters describe them completely.
+
+The second strand still matters to the cell. If one strand is damaged, the other shows what the missing letters were. And if the strands are separated, each one can serve as a **template**, a pattern on which a new partner strand is built. Both the copying of DNA and the making of RNA work this way.
+
+Separating the strands does not break them. The hydrogen bonds between the bases are much weaker than the chemical bonds in the backbone, so the pairs can be pulled apart while both chains stay whole. Hydrogen bonds are not the only thing that holds the helix together. Much of its stability comes from the attraction between neighboring base pairs, which lie on top of each other like a stack of coins.
 
 ## Genes
 
-A **gene** is a region of DNA that is transcribed into a functional RNA, or into an RNA that is translated into protein. In a computer it is an interval: a chromosome, a start, an end and a strand. A gene can be on either strand, but sequence files store only one of them, called the plus strand.
+A **gene** is a stretch of DNA that the cell copies into RNA in order to make something from it. For most of the genes discussed here the product is a protein. For others it is the RNA itself.
 
 A protein-coding gene contains more than the code for its protein. Some of it controls when the gene is transcribed, some is copied into RNA and then thrown away, and some stays in the finished RNA without being translated. HBB, the gene for beta-globin, is short enough to draw with all its parts to scale. Beta-globin is a part of hemoglobin, which carries oxygen in the blood.
 
@@ -99,7 +119,11 @@ The boundaries between these regions are marked by short sequences in the DNA, n
 
 The positions count from the first transcribed base. The TATA box helps to place the start of transcription. The coding sequence runs from the start codon to the stop codon, and the introns are not counted in it. Shortly after `AATAAA` the RNA is cut and its tail is added. None of these sequences is enough by itself, since each also turns up in many places where it has no such function, and many genes have no TATA box. The boundaries in annotation files are therefore based mainly on RNA that has been sequenced and matched back to the genome.
 
-In the reference genome GRCh38 (hg38), HBB covers 1,608 base pairs of chromosome 11, on the minus strand:
+## Genes in a computer
+
+In a data file, a gene is described by a chromosome, a start position, an end position and a strand. The strand is needed because a gene can lie on either of the two strands, while the file with the sequence contains only one, called the plus strand. For a gene on the other strand, the minus strand, the sequence has to be reverse complemented first.
+
+HBB is on the minus strand of chromosome 11. The reference genome GRCh38, also called hg38, is a standard human sequence that others are compared with, and it can be downloaded in pieces:
 
 ```python
 import json
@@ -115,9 +139,11 @@ len(gene)   # 1608
 gene[:12]   # ACATTTGCTTCT
 ```
 
-If the strand is ignored, the code runs without an error but continues with the wrong sequence. Coordinates are another common source of error, because UCSC intervals count from 0 in this format while many other files count from 1.
+Mistakes here are easy to miss. If the strand is ignored, the code runs without an error but continues with the wrong sequence. Coordinates are another common source of trouble. Some files number the first base of a chromosome 0 and others number it 1, which shifts everything by one letter if the two are mixed up. The addresses used above count from 0.
 
-Genes vary enormously in length, so their distribution is drawn on a logarithmic scale:
+## Lengths of genes
+
+HBB is an unusually short gene. Human genes range from a few hundred base pairs to more than two million. To show them all in one drawing, the scale has to be logarithmic, so that each step to the right multiplies the length by the same factor:
 
 ![Histograms on a logarithmic scale of the lengths of 19,062 human protein-coding genes, their messenger RNAs and their coding parts, with medians of 22,710, 2,953 and 1,302 bases](files/dna-gene-lengths.svg)
 
@@ -129,17 +155,17 @@ Genes vary enormously in length, so their distribution is drawn on a logarithmic
 | Messenger RNA | 777 | 2,953 | 3,708 | 9,147 |
 | Coding part | 366 | 1,302 | 1,745 | 4,497 |
 
-The whole genes are spread much more widely than their coding parts. The difference is almost entirely introns. A median gene has 8 exons, and all exons together make up only 6% of the length of the genes.
+The coding parts are all fairly similar in length, most of them between about 400 and 4,500 bases. The whole genes differ far more. This is almost entirely because of the introns, which can be very long. The median gene has 8 exons, and all the exons together make up only 6% of the total length of the genes.
 
-The mean length is more than twice the median, because a few genes are extremely long. On the logarithmic scale the histogram is roughly bell-shaped, so the lengths are close to a log-normal distribution. If $\ln x$ has mean $\mu$ and standard deviation $\sigma$, then
+The mean length is more than twice the median, because a few extremely long genes pull it up. The shape of the histogram explains by how much. It is roughly bell-shaped on the logarithmic scale, so the logarithms of the lengths are close to normally distributed, and the lengths themselves are close to **log-normal**. If the logarithm $\ln x$ has mean $\mu$ and standard deviation $\sigma$, then
 
 $$
 \text{median} = e^{\mu}, \qquad \text{mean} = e^{\mu + \sigma^2/2}
 $$
 
-For the whole genes $\mu = 9.99$ and $\sigma = 1.47$, which gives a median of 22,000 and a mean of 64,000. Both are close to the measured values. The term $\sigma^2/2$ is what the long genes add. An average gene length is therefore a poor guide to a typical gene.
+For the whole genes $\mu = 9.99$ and $\sigma = 1.47$, which gives a median of 22,000 and a mean of 64,000. Both are close to the measured values. Without the term $\sigma^2/2$ the mean and the median would be equal. It grows with the spread of the lengths, and here it makes the mean about three times the median. The median is therefore the better description of a typical gene.
 
-A few examples across the range:
+Some examples:
 
 | Protein | Gene | Base pairs | Stretched out | mRNA bases | Amino acids |
 | --- | --- | --: | --: | --: | --: |
@@ -153,7 +179,11 @@ CD3 delta is part of the T-cell receptor complex, and titin and dystrophin are m
 
 ## The genome
 
-The genome is all of the DNA. Human nuclear DNA is divided among chromosomes, each with one long double-stranded molecule. One set of 23 has about 3.1 billion base pairs, and most cells have two sets, which makes 46 chromosomes and about 6.3 billion base pairs. Mitochondria have their own small DNA molecule, which is not included here.
+The **genome** is all of the DNA in a cell. In human cells almost all of it is in the nucleus, a compartment enclosed by a membrane. It is not one molecule but is divided among **chromosomes**. Each chromosome is one long double-stranded DNA molecule together with the proteins that package it.
+
+Most human cells have 46 chromosomes, 23 from the mother and 23 from the father. They form pairs. In 22 of the pairs, both members carry the same genes in the same order. These chromosomes are numbered 1 to 22 and called **autosomes**. The last pair are the sex chromosomes, usually XX or XY.
+
+One set of 23 is called **haploid** and has about 3.1 billion base pairs. A cell with both sets is **diploid** and has about 6.3 billion base pairs, or 12.6 billion nucleotides, since each base pair has two. The reference genome lists 24 different chromosomes because it includes both X and Y. Mitochondria, the parts of the cell that supply most of its energy, have their own small DNA molecule, which is not included in these numbers.
 
 ![The 24 human chromosomes drawn to scale with their banding patterns, from 249 million base pairs for chromosome 1 to 47 million for chromosome 21](files/dna-chromosome-lengths.svg)
 
@@ -189,27 +219,35 @@ The genome is all of the DNA. Human nuclear DNA is divided among chromosomes, ea
 > | X | 156,040,895 | 5.31 |
 > | Y | 57,227,415 | 1.95 |
 
-For the numbered chromosomes, a cell has two copies of each gene, one from each parent, and their sequences can differ.
+### Two copies of each gene
+
+A cell has two copies of every gene on the autosomes, one on the chromosome from the mother and one on the chromosome from the father. Their sequences are nearly the same but can differ in places.
 
 ![Two copies of chromosome 1, each a double strand of DNA, carrying the same gene with one base different](files/dna-parental-copies.svg)
 
 *The two copies of a gene on chromosome 1. Each copy has two strands. One base is different.*
 
-The two parental copies are separate molecules, and should not be confused with the two strands of one molecule.
+These two copies are easily confused with the two strands of DNA. The two strands belong to one molecule, are complementary, and contain the same information. The two parental copies are separate molecules, each with two strands of its own, and can contain different information. Both copies are often used, though not always equally, and sometimes one of them is switched off.
 
-Most of the genome does not code for protein. The protein-coding genes cover about 37% of it, but their coding parts add up to only 33 million bases, about 1%. The cell has to find the genes in the rest. In a random string of $N$ letters, a given pattern of $k$ letters is expected about
+### Finding the genes
+
+Most of the genome does not code for protein. The protein-coding genes, introns included, cover about 37% of it, but their coding sequences add up to only 33 million bases, about 1%. The cell needs some way to find where a gene starts.
+
+A short sequence cannot mark the place, because it turns up too often by chance. Suppose the genome were a random string of $N$ letters. A given pattern of $k$ letters has a chance of $1/4^k$ of appearing at any one position, so the expected number of times it appears on each strand is about
 
 $$
 \frac{N}{4^k}
 $$
 
-times on each strand. For $k = 9$ and $N = 3.1 \times 10^9$ that is about 12,000. A pattern needs at least 17 letters before it is expected less than once in both strands together, since $4^{16}$ is less than 6.2 billion and $4^{17}$ is more. The real genome is not random and has many repeats, so even 17 may not be enough.
+The start codon `ATG` has three letters and would appear about once every 64 positions. A pattern of nine letters would still appear about 12,000 times on each strand. Only at 17 letters does the expected number fall below one for both strands together, since $4^{16}$ is less than 6.2 billion and $4^{17}$ is more. The real genome is not random and contains many repeats, so even 17 letters may not be enough.
 
-A promoter is therefore not recognized by one short pattern. Proteins called **transcription factors** bind to promoters and to other regulatory DNA. Most of them recognize patterns much shorter than 17 letters, so several usually have to act together. Which of them are present and active differs between cell types. That is how cells with nearly the same DNA make different proteins.
+Cells solve this by combining several short patterns. Proteins called **transcription factors** each recognize a short DNA sequence. They bind to the promoter at the start of a gene and to other regulatory sequences called **enhancers**, which can be far away. Usually several have to be bound before the gene is transcribed. Different types of cell contain different transcription factors, which is how a nerve cell and a liver cell can have nearly the same DNA and make different proteins.
 
 ## Packaging
 
-Stretched out, the DNA of one cell would be about 2 m long, and the nucleus is only 5–10 µm across. The volume is not the difficulty. A double helix 2 nm wide and 2 m long takes up about 6 µm³, between 1% and 10% of a nucleus of that size. The difficulty is keeping such a long thread from tangling while leaving the genes accessible.
+The DNA of one haploid set, stretched out, would be about 1 m long. Both sets together would be about 2 m. This has to fit into a nucleus that is only 5–10 µm across, where a micrometer (µm) is a thousandth of a millimeter.
+
+Volume is not the problem. A double helix is only 2 nm wide, so even 2 m of it takes up about 6 µm³, between 1% and 10% of a nucleus of that size. The problem is to keep such a long, thin thread from tangling, while the cell can still get at the genes it needs.
 
 The DNA is wound around proteins called histones. About 147 base pairs wrap 1.65 times around a core of eight histones, and the DNA together with its core is a **nucleosome**. It is a disc about 11 nm across and 5.5 nm thick.
 
@@ -217,13 +255,15 @@ The DNA is wound around proteins called histones. About 147 base pairs wrap 1.65
 
 *One nucleosome, drawn to scale. The 11 nm is the width of the whole disc, including the DNA on both sides of the histones.*
 
-A short stretch of DNA leads from each nucleosome to the next, and the chain of nucleosomes is folded further. DNA with its packaging proteins is called **chromatin**.
+A short stretch of DNA leads from each nucleosome to the next, like the thread between beads on a string, and the chain of nucleosomes is folded further. DNA with its packaging proteins is called **chromatin**.
 
 ![DNA drawn at five scales: double helix, nucleosomes, folded chromatin, chromosomes in the nucleus and a condensed X-shaped chromosome](files/dna-packaging.svg)
 
 *DNA at increasing scales. Only seven of the 46 chromosomes are drawn in the nucleus. Not to scale.*
 
-Packaging affects transcription. DNA wound tightly in nucleosomes is harder for transcription factors and RNA polymerase to reach, and cells can loosen or tighten it in particular places. Knowing the sequence is therefore not enough to predict which genes are transcribed.
+Between cell divisions the chromosomes are long and loosely folded, and each stays mostly in its own region of the nucleus. The short, thick bodies seen in most pictures of chromosomes exist only around the time a cell divides.
+
+Packaging also affects which genes are used. DNA wound tightly in nucleosomes is harder for transcription factors to reach, and cells can loosen or tighten particular regions. Knowing the sequence is therefore not enough to predict which genes are transcribed.
 
 ![Sizes on a scale where each step is ten times the last, from a base pair at 0.34 nanometres to all the DNA of a cell at 2 metres](files/dna-sizes.svg)
 
@@ -231,21 +271,27 @@ Packaging affects transcription. DNA wound tightly in nucleosomes is harder for 
 
 ## Replication
 
-Before a cell divides, both sets of chromosomes have to be copied. The two strands separate, and each is used to build a new partner. Copying starts at places called origins and moves outwards in both directions. If a chromosome has $L$ base pairs and $n$ evenly spaced origins, and each of the two copying machines at an origin moves at speed $v$, the time needed is
+When a cell divides, each of the two new cells needs the whole genome, so all the DNA has to be copied first. This is **replication**. The two strands are separated, and a new partner is built on each of them by base pairing. The result is two double-stranded molecules with the same sequence, each with one old strand and one new one.
+
+Copying starts at many places along a chromosome, called origins, and moves away from each origin in both directions. Suppose a chromosome has $L$ base pairs and $n$ evenly spaced origins, and that copying moves at a speed $v$. Each origin has two points of copying, one in each direction, so there are $2n$ of them sharing the work:
 
 $$
 t = \frac{L}{2 n v}
 $$
 
-In human cells $v$ is about 50 base pairs per second. From a single origin, chromosome 1 with its 249 million base pairs would take 29 days. Copying the whole genome takes a cell about 8 hours, so chromosome 1 needs at least 86 origins. Cells use many more than this minimum, partly because the origins do not all start at the same time.
+In human cells $v$ is about 50 base pairs per second. From a single origin, chromosome 1 with its 249 million base pairs would take 29 days. Cells copy the whole genome in about 8 hours, so chromosome 1 needs at least 86 origins. The real number is much higher, partly because the origins do not all start at the same time.
 
-The result is two identical double-stranded molecules, called **sister chromatids** and held together at the centromere. When the chromosomes condense for the division, the arms of the chromatids can move apart, which gives the X shape seen in many pictures. Any chromosome can have this shape. It has nothing to do with the X chromosome.
+### Chromosomes during cell division
+
+After replication, the two copies of a chromosome stay attached to each other at a region called the **centromere**. While they are attached they are called **sister chromatids**, and together they still count as one chromosome. When the cell is about to divide, the chromatids condense into short, thick bodies. Their arms can move apart while the centromere holds them together, and the chromosome then looks like an X. During the division the sister chromatids are pulled apart, and one goes to each new cell.
 
 ![One chromosome, the same chromosome with two sister chromatids joined at the centromere, its X shape during cell division, and one chromosome in each of two cells](files/dna-replication.svg)
 
 *One chromosome before replication, after replication, during cell division and after it. It is drawn condensed throughout so that it can be seen. The cells contain the other 45 chromosomes too.*
 
-Each chromatid is one long side of the X, running through the centromere, and not one of its four arms. A chromosome with two chromatids still counts as one chromosome:
+Each chromatid is one long side of the X, running through the centromere, and not one of its four arms. The shape has nothing to do with the X chromosome, and any chromosome can have it. Sister chromatids are also not the same thing as the copies from the mother and the father. Sister chromatids are made by copying one molecule and are normally identical.
+
+The numbers for a human cell are:
 
 | Stage | Chromosomes | DNA molecules |
 | --- | :-: | :-: |
@@ -255,11 +301,19 @@ Each chromatid is one long side of the X, running through the centromere, and no
 
 ## Transcription
 
-Replication copies everything. Transcription copies one gene, and can do so again and again. The enzyme RNA polymerase II, which transcribes the protein-coding genes, separates the two strands over a short stretch and moves along one of them, the **template strand**, from its 3′ end towards its 5′ end. At each base it adds the RNA nucleotide that pairs with it, so the RNA grows from 5′ to 3′. The other strand is called the **coding strand**, because it has the same sequence as the RNA, with T in place of U.
+Replication copies the whole genome once. **Transcription** copies one gene into RNA, and can do so again and again. For protein-coding genes the work is done by an enzyme called **RNA polymerase II**.
+
+The polymerase binds at the promoter, separates the two DNA strands over a short stretch, and moves along the gene. It reads only one of the two strands, the **template strand**. For each base it passes, it takes a loose RNA nucleotide with the matching base from its surroundings and adds it to the end of the growing RNA. Opposite an A in the DNA it adds a U. The DNA closes again behind it and is not changed.
+
+The polymerase reads the template from its 3′ end towards its 5′ end, and the RNA is built from its 5′ end to its 3′ end. For a made-up gene of nine bases:
 
 ![The template strand is read from its 3 prime end and the RNA grows from its 5 prime end, matching the coding strand with U in place of T](files/dna-transcription.svg)
 
-*Transcription of a made-up gene of nine bases. The DNA is not changed.*
+*Transcription of the made-up gene.*
+
+The RNA is complementary to the template strand, so it has the same sequence as the other strand, with U in place of T. That is why the other strand is called the **coding strand**, although it is not the one that is read.
+
+If the polymerase read the other strand instead, it would have to move in the opposite direction, and the RNA would be `UUAAGCCAU`. This is a different sequence, and in this case it has no start codon. The cell does not pick a strand at random. The promoter determines where the polymerase starts and which way it faces, and so which strand is the template. Different genes on the same chromosome can have their templates on different strands.
 
 ```python
 def transcribe(template):  # written 5' to 3'
@@ -271,13 +325,25 @@ pre_mrna = transcribe(plus)
 len(pre_mrna)              # 1608
 ```
 
-HBB is on the minus strand, so the plus strand is its template.
+HBB is on the minus strand, so the plus strand is its template and goes into the function directly.
 
-The time to transcribe a gene is its length divided by the speed of the polymerase. For dystrophin the speed was measured at about 2,400 bases per minute. At that speed HBB takes 40 seconds, a gene of median length 9 minutes, and the 2.09 million bases of DMD take more than 14 hours.
+The time to transcribe a gene is its length divided by the speed of the polymerase. For dystrophin the speed was measured at about 2,400 bases per minute. At that speed HBB takes 40 seconds and a gene of median length takes 9 minutes. The 2.09 million bases of the dystrophin gene take more than 14 hours.
 
-## Splicing
+## RNA processing
 
-In bacteria the RNA can usually be translated as it is. Most human genes are interrupted. The first RNA copy, the **pre-mRNA**, still contains the introns. Cutting them out and joining the exons is called **splicing**. For HBB:
+In human cells the RNA is not ready to use when it comes off the DNA. The first copy of a protein-coding gene is called **pre-mRNA**, and three changes turn it into messenger RNA. Much of this happens while the rest of the gene is still being transcribed.
+
+- A modified G, called the **cap**, is added to the 5′ end.
+- The introns are cut out and the exons are joined, which is called **splicing**. This is done by the **spliceosome**, a large complex of RNA and proteins.
+- The 3′ end is cut, and a tail of about 200 A bases, the **poly-A tail**, is added.
+
+The cap and the tail protect the RNA from being broken down and help it to be translated.
+
+![A gene with three exons and two introns is transcribed into pre-mRNA, and the introns are removed to give mRNA with a cap and a poly-A tail](files/dna-splicing.svg)
+
+*RNA processing for a gene with three exons. Capping and the addition of the poly-A tail are not drawn separately.*
+
+In code, splicing keeps some intervals of the string and joins them. For HBB:
 
 ```python
 exons = [(0, 142), (272, 495), (1345, 1608)]
@@ -285,21 +351,21 @@ mrna = "".join(pre_mrna[a:b] for a, b in exons)
 len(mrna)  # 628
 ```
 
-Both introns start with GU and end with AG, as most human introns do. These two pairs of letters are much too common to mark an intron by themselves. GU occurs 87 times in this RNA alone. The splicing machinery relies on other signals as well.
+The poly-A tail is not part of the gene, so it is missing from `mrna`.
 
-![A gene with three exons and two introns is transcribed into pre-mRNA, and the introns are removed to give mRNA with a cap and a poly-A tail](files/dna-splicing.svg)
+Both introns of HBB start with GU and end with AG, as most human introns do. These pairs of letters are much too common to mark an intron by themselves. GU occurs 87 times in this RNA alone. The spliceosome also depends on the letters around them and on other signals in the RNA.
 
-*RNA processing for a gene with three exons. Capping and the addition of the poly-A tail are not drawn separately.*
+Many genes can be spliced in more than one way. An exon may be included in one mRNA and left out of another, so one gene can give several different proteins. There are exceptions in the other direction too. Some genes have no introns, and some RNAs never become mRNA because the RNA itself is the product.
 
-The ends of the RNA are changed too. A modified G, the cap, is added to the 5′ end, and a tail of about 200 A bases, the poly-A tail, to the 3′ end. The tail is not in the gene, so it is missing from `mrna` above. The result is the finished mRNA, which leaves the nucleus through a nuclear pore.
-
-Many genes can be spliced in more than one way, so one gene can give several different proteins.
+The finished mRNA leaves the nucleus through a **nuclear pore**, a channel in the membrane around the nucleus. From here on everything happens outside the nucleus.
 
 ## Codons
 
-An mRNA has 4 letters and a protein has 20. One letter for each amino acid would cover only 4 of them, and pairs give $4^2 = 16$. Groups of three give $4^3 = 64$, which is enough. In bits, choosing among 20 amino acids and a stop signal takes $\log_2 21 \approx 4.4$, and three letters hold up to 6.
+An mRNA is written with 4 letters and a protein with 20. If each letter stood for one amino acid, only 4 amino acids could be used. Pairs of letters give $4^2 = 16$ combinations, which is still not enough. Groups of three give $4^3 = 64$, which is more than enough. The same comparison can be made in bits. Choosing among 20 amino acids and a stop signal takes $\log_2 21 \approx 4.4$ bits, and three letters can hold up to 6.
 
-These groups of three are called **codons**. Of the 64, 61 stand for amino acids and three mean stop. The whole table fits in two strings:
+Cells use groups of three, called **codons**. Of the 64 codons, 61 stand for amino acids and three, UAA, UAG and UGA, mean stop. Because there are more codons than amino acids, most amino acids have several. Alanine, for example, has GCU, GCC, GCA and GCG. The table that gives the amino acid for each codon is the **genetic code**, and it is nearly the same in all living things.
+
+In the code below, each amino acid is written as one letter, as is usual in protein sequences. `M` is methionine, for example, and `A` is alanine:
 
 ```python
 BASES = "UCAG"
@@ -326,13 +392,17 @@ def translate(rna):
     return read(rna, start) if start >= 0 else ""
 ```
 
-There is nothing between the codons to show where one ends, so the result depends on where the reading starts. The three possible starting points are called **reading frames**.
+### Reading frames
+
+An mRNA has no spaces or commas between codons, so the result depends on where the reading starts. There are three possible starting points, called **reading frames**, and they give completely different proteins.
 
 ![The sequence AUGGCUUAA read in threes from its first, second and third base, giving Met-Ala-Stop, Trp-Leu and Gly-Leu](files/dna-frames.svg)
 
 *The three reading frames of the made-up sequence. Faded bases are not part of a complete codon.*
 
-Translation usually starts at an AUG, which sets the frame and also adds the amino acid methionine. Changing one base affects at most one codon, while inserting one shifts all the codons after it:
+The **start codon**, AUG, solves this. Translation usually starts at an AUG near the beginning of the mRNA, and this fixes how all the following letters are divided into groups. AUG also stands for methionine, so new proteins start with methionine.
+
+The reading frame explains why some mutations do more harm than others. Changing one letter affects one codon at most, and sometimes the new codon even stands for the same amino acid. Inserting or deleting one letter shifts the frame and changes every codon after it:
 
 | RNA | Change | Protein |
 | --- | --- | --- |
@@ -342,7 +412,9 @@ Translation usually starts at an AUG, which sets the frame and also adds the ami
 | `AUGGCUUCA` | A to C in the stop codon | Met-Ala-Ser, and no stop |
 | `AUGAGCUUAA` | A inserted after AUG | Met-Ser-Leu, and no stop |
 
-For HBB the function returns the 147 amino acids of beta-globin:
+### The protein from HBB
+
+For HBB, the first AUG comes after the 50 untranslated bases, and the function returns the 147 amino acids of beta-globin:
 
 ```python
 mrna.find("AUG")     # 50
@@ -351,7 +423,9 @@ len(protein)         # 147
 protein[:10]         # MVHLTPEEKS
 ```
 
-The first 50 bases come before the start codon and are not translated. The same is true of the bases after the stop codon. Small mistakes in the earlier steps give a wrong protein and no error message:
+The numbers can be checked against each other. A protein of 147 amino acids needs $3 \times 147 = 441$ bases, plus 3 for the stop codon, which gives the 444 bases of coding sequence. The mRNA has 628 because it also contains the untranslated regions.
+
+Small mistakes in the earlier steps give a wrong protein, and again no error message:
 
 ```python
 translate(pre_mrna)  # introns left in: 61 long
@@ -360,28 +434,37 @@ bad = "".join(pre_mrna[a:b] for a, b in off)
 translate(bad)       # one base off: 60 long
 ```
 
-A change of one base can also matter a great deal. In sickle cell disease, one A in HBB is a T, which turns the codon GAG into GUG and one glutamic acid (E) into valine (V):
+A change of a single letter in the DNA can have serious effects. In sickle cell disease, one A in HBB is replaced by T. The codon GAG becomes GUG, and beta-globin has valine (V) in place of one glutamic acid (E):
 
 ```python
 sickle = mrna[:69] + "U" + mrna[70:]
 translate(sickle)[:10]  # MVHLTPVEKS
 ```
 
-The table also shows why the flow is one-way. Most amino acids have several codons, and the number of coding sequences for a protein is the product of the numbers for each amino acid. For beta-globin that is about $10^{74}$ sequences, counting the three stop codons.
+The code also shows why the DNA sequence cannot be worked out from the protein. Since most amino acids have several codons, many different sequences give the same protein. Multiplying the number of codons for each of the 147 amino acids, and by three for the stop codons, gives about $10^{74}$ sequences that all code for beta-globin.
 
 ## Translation
 
-In a cell there is no table to look in. An amino acid does not pair with bases, so something has to connect each codon to its amino acid. This is done by **transfer RNA** (tRNA). One end of a tRNA has three bases, the anticodon, which pair with a codon, and the other end carries an amino acid.
+In the program, the genetic code is a table in memory. In a cell there is no such table, and an amino acid cannot recognize a codon by itself. The connection is made by a small RNA molecule called **transfer RNA** (tRNA). One end of it has three bases, the **anticodon**, that pair with a codon. The other end carries the amino acid that belongs to that codon.
 
-The **ribosome**, made of RNA and proteins, moves along the mRNA from 5′ to 3′, one codon at a time. When a tRNA with a matching anticodon is in place, the ribosome joins its amino acid to the chain. At a stop codon, proteins called release factors bind in place of a tRNA, and the chain is released.
+The mRNA is read by a **ribosome**, a large machine made of RNA and proteins. It works in a cycle:
+
+1. The ribosome starts at the start codon, with a tRNA that carries methionine.
+2. A tRNA whose anticodon pairs with the next codon binds next to it.
+3. The ribosome joins the growing chain to the new amino acid with a **peptide bond**, and moves on by one codon towards the 3′ end.
+4. Steps 2 and 3 repeat until a stop codon is reached. No tRNA pairs with it. A protein called a release factor binds instead, and the finished chain is let go.
 
 ![A ribosome holds two tRNAs whose anticodons pair with the codons AUG and GCU, joining methionine to alanine before the stop codon UAA](files/dna-translation.svg)
 
 *Translation of the made-up sequence. The anticodons are written from 3′ to 5′, so that they line up with the codons.*
 
-The ribosome checks that the anticodon matches the codon, but it does not check the amino acid. `CODE` is really set by enzymes called aminoacyl-tRNA synthetases, which attach each amino acid to the right tRNAs.
+The ribosome checks whether the anticodon fits the codon, but not whether the tRNA carries the right amino acid. That is decided earlier, by enzymes called **aminoacyl-tRNA synthetases**. They recognize both an amino acid and the tRNAs that belong to it, and join them, using energy from ATP. These enzymes are what the table in the program stands for. If one of them makes a mistake that is not corrected, the ribosome builds the wrong amino acid into the protein.
 
-A ribosome in a human cell adds about 2 amino acids per second and makes about one mistake in 10,000. With an error rate $e$ for each amino acid, the chance that a protein of $n$ amino acids has no mistakes is
+One mRNA is normally translated many times, often by several ribosomes at once, one behind the other.
+
+### Speed and mistakes
+
+A ribosome in a human cell adds about 2 amino acids per second. It makes about one mistake in every 10,000 amino acids. If $e$ is the chance of a mistake at each position, the chance that all $n$ positions of a protein are right is
 
 $$
 P = (1 - e)^n
@@ -393,13 +476,46 @@ $$
 | Dystrophin | 3,685 | 31 minutes | 69% |
 | Titin | 35,991 | 5 hours | 3% |
 
-Many single mistakes do little harm, but the last column shows what error rate a cell needs to make long proteins at all. At one mistake in 1,000, only 1 dystrophin in 40 would be free of them.
+Most single mistakes do little harm. The table shows why the error rate still has to be low. If it were one in 1,000, only 1 in 40 dystrophin molecules would be free of mistakes.
+
+### The source of the amino acids
+
+The mRNA determines the order of the amino acids but does not supply them. They are already in the cell when translation starts, and they come from three places. Proteins in food are broken down into amino acids in the stomach and intestine, which pass into the blood and are brought into cells by transport proteins in the cell membrane. The cell also breaks down its own old proteins and uses their amino acids again. And it can make some amino acids from other molecules. Humans cannot make nine of the 20 in sufficient amounts, and these essential amino acids have to come from food.
+
+### Folding and finishing
+
+The chain that leaves the ribosome is not yet a working protein. It folds into a particular shape, starting while it is still being made, sometimes with the help of other proteins called chaperones. Many proteins are then cut, modified chemically, or combined with other chains. In beta-globin the first methionine is removed, which leaves 146 amino acids, and two beta-globin chains combine with two alpha-globin chains to make hemoglobin.
+
+Proteins that will leave the cell take a different route. Antibodies are an example. Their chains are made by ribosomes on the surface of the endoplasmic reticulum, a system of membranes in the cell, and pass into it as they grow. There they are folded and assembled from four chains before the cell releases them.
+
+## From a signal to a protein
+
+The steps above fit together as follows when a cell responds to a signal, such as a hormone in the blood.
 
 ![In the nucleus a gene is transcribed to pre-mRNA and spliced to mRNA, which leaves through a nuclear pore to a ribosome that joins amino acids brought by tRNA into a protein](files/dna-cell-overview.svg)
 
 *The steps in a human cell. The signal can come from outside or inside the cell.*
 
-The chain then folds into a shape that depends on its sequence, sometimes with the help of other proteins. Many proteins are also cut or modified. In finished beta-globin the first methionine has been removed, which leaves 146 amino acids.
+1. The signal is detected, often by a receptor protein in the cell membrane. This sets off a series of reactions that change the activity of certain transcription factors.
+2. The transcription factors bind to the promoter and enhancers of a gene and help RNA polymerase II to start there.
+3. The polymerase makes pre-mRNA, which is capped, spliced and given its tail.
+4. The finished mRNA leaves the nucleus through a nuclear pore.
+5. Ribosomes translate it, using tRNAs that have been loaded with amino acids.
+6. The chain folds, and may be modified, and becomes a working protein.
+
+Each step has its own machinery and its own place in the cell:
+
+| Step | Carried out by | Place |
+| --- | --- | --- |
+| Regulation of the gene | Transcription factors and other regulatory proteins | Nucleus |
+| Transcription | RNA polymerase II | Nucleus |
+| RNA processing | Spliceosome and other enzymes | Nucleus |
+| Export | Nuclear pores and export factors | Membrane around the nucleus |
+| Loading of tRNA | Aminoacyl-tRNA synthetases | Cytosol, the fluid outside the nucleus |
+| Translation | Ribosomes, tRNA and other factors | Cytosol, or surface of the endoplasmic reticulum |
+| Folding and finishing | Chaperones and enzymes | Depends on the protein |
+
+No single part of the cell is in charge of all this. A ribosome does not choose which gene is used. It translates the mRNAs that reach it. Which mRNAs exist depends on the transcription factors, and these are proteins too, made from genes of their own. Not every gene waits for a signal, either. Many are transcribed all the time because every cell needs their products.
 
 ## Numbers of mRNA and protein molecules
 
@@ -417,13 +533,15 @@ $$
 
 The rate $\gamma$ is $\ln 2$ divided by the half-life. With made-up values of 2 mRNAs per hour, an mRNA half-life of 10 hours, 100 proteins per mRNA per hour and a protein half-life of 50 hours, this gives about 29 mRNAs and 210,000 proteins.
 
-Only the ratio $k_m / \gamma_m$ appears in the result. A gene that is transcribed twice as fast and one whose mRNA lasts twice as long end up with the same $m$, so counting mRNA cannot tell them apart. In the same way, $m$ alone does not give $p$. The model also assumes constant rates. In real cells many genes are transcribed in bursts, and small numbers of mRNA vary a lot from cell to cell.
+Two things follow from these formulas. The first is that only the ratio $k_m / \gamma_m$ matters for the number of mRNA molecules. A gene that is transcribed twice as fast and one whose mRNA lasts twice as long end up with the same $m$, so counting mRNA cannot tell them apart. The second is that the amount of mRNA alone does not tell us the amount of protein, because $p$ also depends on $k_p$ and $\gamma_p$, which differ from gene to gene.
+
+The model assumes that the rates are constant. In real cells many genes are transcribed in bursts, and small numbers of mRNA vary a lot from cell to cell.
 
 ## Exceptions and limits
 
-RNA can also be copied back into DNA, by an enzyme called reverse transcriptase that some viruses carry, and some viruses copy RNA into RNA. Neither breaks the central dogma. Crick's claim was that sequence information does not get out of protein once it is there.
+Information does not only pass from DNA to RNA. Some viruses, such as HIV, carry an enzyme called reverse transcriptase that copies RNA into DNA, and others copy RNA into RNA. Neither breaks the central dogma. Crick's claim was about protein: once sequence information is in a protein, it cannot get out again into DNA, RNA or another protein.
 
-The code above is simpler than a cell in several ways. Ribosomes do not always start at the first AUG. Mitochondria use a slightly different table, in which UGA stands for tryptophan and not for stop. Sequence databases usually write mRNA with T instead of U, and then `translate` finds no AUG and returns an empty string.
+The Python code is simpler than a cell in several ways. Ribosomes do not always start at the first AUG. Mitochondria use a slightly different table, in which UGA stands for tryptophan and not for stop. Sequence databases usually write mRNA with T instead of U, and then `translate` finds no AUG and returns an empty string.
 
 DNA, RNA and protein can each be measured, and each measurement misses something:
 
