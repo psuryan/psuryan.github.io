@@ -196,7 +196,7 @@ Spatial transcriptomics links RNA measurements to locations in tissue. Depending
 
 - [Zheng et al. (2017). Massively parallel digital transcriptional profiling of single cells. See Figure 1 for the early instrument.](https://www.nature.com/articles/ncomms14049)
 - [10x Genomics. Chromium Next GEM Single Cell 3′ v3.1 user guide. See GEM generation, barcoding and cell loading.](https://cdn.10xgenomics.com/image/upload/v1660261285/support-documents/CG000204_ChromiumNextGEMSingleCell3_v3.1_Rev_D.pdf)
-- [Cell Ranger gene expression algorithm](https://www.10xgenomics.com/support/software/cell-ranger/latest/algorithms-overview/cr-gex-algorithm)
-- [Cell Ranger count output files](https://www.10xgenomics.com/support/software/cell-ranger/9.0/analysis/cr-outputs-gex-overview)
-- [Feature-barcode matrices and the MEX file format](https://www.10xgenomics.com/support/software/cell-ranger/latest/analysis/cr-outputs-mex-matrices)
-- [AnnData matrix and metadata conventions](https://anndata.readthedocs.io/en/stable/generated/anndata.AnnData.html)
+- [Cell Ranger gene expression algorithm](https://web.archive.org/web/20230506024506/https://support.10xgenomics.com/single-cell-gene-expression/software/pipelines/latest/algorithms/overview)
+- [Cell Ranger count output files](https://web.archive.org/web/20230609153249/https://support.10xgenomics.com/single-cell-gene-expression/software/pipelines/latest/output/gex-outputs)
+- [Feature-barcode matrices and the MEX file format](https://web.archive.org/web/20230614080431/https://support.10xgenomics.com/single-cell-gene-expression/software/pipelines/latest/output/matrices)
+- [AnnData matrix and metadata conventions](https://web.archive.org/web/20230513170007/https://anndata.readthedocs.io/en/stable/generated/anndata.AnnData.html)
