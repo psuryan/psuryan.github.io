@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 480 226" width="480" height="226" role="img" aria-label="Two copies of chromosome 1, each a double strand of DNA, carrying the same gene with one base different">
+<style>
+svg{--tint:#f2e9da;--card:#fffdf9;--border:#e2d6c3;--text:#221e19;--muted:#665d51;--accent:#9c4221;--accent2:#2d5a7b;--a:#d5eee4;--t:#ffebbf;--g:#ebdef8;--c:#cfe6f5;--exon:#cfe6f5;--intron:#f2e9da;font:500 16px "Avenir Next","Nunito Sans","Helvetica Neue",Arial,sans-serif;fill:var(--text)}
+.m{fill:var(--muted);font-size:13.5px} .n{fill:var(--accent);font-size:13px} .q{font:600 17px "IBM Plex Mono",Menlo,Consolas,monospace}
+.l{stroke:var(--text);stroke-width:2;fill:none} .b{stroke:var(--accent2);stroke-width:3;fill:none} .r{stroke:var(--accent);stroke-width:2;fill:none} .f{fill:var(--tint);stroke:var(--accent2);stroke-width:1.5}
+@media (prefers-color-scheme:dark){svg{--tint:#3a2f24;--card:#2b241c;--border:#3a3229;--text:#efe8dd;--muted:#a89c8b;--accent:#e7a07a;--accent2:#8db8e8;--a:#2c4a3a;--t:#54441f;--g:#45355a;--c:#274a5c;--exon:#274a5c;--intron:#3a2f24}}
+</style>
+<defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" style="fill:var(--accent)"/></marker></defs>
+<rect x="-19.5" y="-19.5" width="479" height="225" rx="14" style="fill:var(--card);stroke:var(--border)"/>
+<text x="0" y="16" text-anchor="start">Chromosome 1 from the mother</text><rect x="0" y="28" width="440" height="40" rx="8" style="fill:var(--tint)"/><rect x="150" y="28" width="150" height="40" style="fill:var(--c)"/><path class="b" d="M8 36L432 36"/><path class="b" d="M8 60L432 60"/><text x="225" y="53" text-anchor="middle" class="q">… GCT …</text><text x="0" y="106" text-anchor="start">Chromosome 1 from the father</text><rect x="0" y="118" width="440" height="40" rx="8" style="fill:var(--tint)"/><rect x="150" y="118" width="150" height="40" style="fill:var(--c)"/><path class="b" d="M8 126L432 126"/><path class="b" d="M8 150L432 150"/><text x="225" y="143" text-anchor="middle" class="q">… GTT …</text><text x="225" y="184" text-anchor="middle" class="m">Same gene, one base different</text>
+</svg>
