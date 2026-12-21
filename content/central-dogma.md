@@ -1,5 +1,5 @@
 ---
-title: "The Central Dogma: From Nucleotides to Proteins"
+title: "How Cells Read the Genome"
 date: 2023-05-16
 ---
 
@@ -64,7 +64,28 @@ The second strand adds no information, since it can be computed from the first. 
 
 A **gene** is a region of DNA that is transcribed into a functional RNA, or into an RNA that is translated into protein. In a computer it is an interval: a chromosome, a start, an end and a strand. A gene can be on either strand, but sequence files store only one of them, called the plus strand.
 
-HBB is the gene for beta-globin, a part of hemoglobin, which carries oxygen in the blood. In the reference genome GRCh38 (hg38) it covers 1,608 base pairs of chromosome 11, on the minus strand:
+Only part of a gene ends up in the protein. HBB is the gene for beta-globin, a part of hemoglobin, which carries oxygen in the blood. The drawing shows how it is divided.
+
+![The beta-globin gene drawn to scale: a promoter, three exons with coding and untranslated parts, and two introns, with the messenger RNA and the protein below it](files/dna-gene-structure.svg)
+
+*The beta-globin gene, to scale, with its messenger RNA drawn larger. The circles stand for the chain of amino acids and are not counted out. The numbers are explained in the table.*
+
+The **exons** are kept in the messenger RNA (mRNA), and the **introns** between them are cut out. Within the exons, only the coding part is translated. The stretches before and after it are the **untranslated regions**. In HBB the coding part is 444 of 1,608 base pairs, or 28%, and it is spread over all three exons.
+
+Short sequences in the DNA mark where the regions begin and end:
+
+| No. | In HBB | Position | Marks |
+| --- | --- | --: | --- |
+| 1 | `CATAAAA` | −32 | Promoter (TATA box) |
+| 2 | `ATG` | 51 | Start codon |
+| 3 | `GT` | 143 and 496 | Start of an intron |
+| 4 | `AG` | 271 and 1,344 | End of an intron |
+| 5 | `TAA` | 1,472 | Stop codon |
+| 6 | `AATAAA` | 1,582 | Site for the tail |
+
+The positions count from the first transcribed base. The TATA box helps to place the start of transcription. The coding part runs from the start codon to the stop codon. Shortly after `AATAAA` the RNA is cut and its tail is added. None of these sequences is enough by itself, since each also turns up in many places where it has no such function, and many genes have no TATA box. The boundaries in annotation files are therefore based mainly on RNA that has been sequenced and matched back to the genome.
+
+In the reference genome GRCh38 (hg38), HBB covers 1,608 base pairs of chromosome 11, on the minus strand:
 
 ```python
 import json
@@ -82,7 +103,29 @@ gene[:12]   # ACATTTGCTTCT
 
 If the strand is ignored, the code runs without an error but continues with the wrong sequence. Coordinates are another common source of error, because UCSC intervals count from 0 in this format while many other files count from 1.
 
-Genes vary enormously in length, and much of the RNA copied from a gene is cut out to make the **messenger RNA** (mRNA) that is translated:
+Genes vary enormously in length, so their distribution is drawn on a logarithmic scale:
+
+![Histograms on a logarithmic scale of the lengths of 19,062 human protein-coding genes, their messenger RNAs and their coding parts, with medians of 22,710, 2,953 and 1,302 bases](files/dna-gene-lengths.svg)
+
+*Lengths of 19,062 human protein-coding genes, one version of each. Each bar is a range in which the longest is 1.8 times the shortest, and all three panels have the same vertical scale.*
+
+| Part | 5% are shorter than | Median | Mean | 5% are longer than |
+| --- | --: | --: | --: | --: |
+| Whole gene | 1,707 | 22,710 | 59,806 | 232,613 |
+| Messenger RNA | 777 | 2,953 | 3,708 | 9,147 |
+| Coding part | 366 | 1,302 | 1,745 | 4,497 |
+
+The whole genes are spread much more widely than their coding parts. The difference is almost entirely introns. A median gene has 8 exons, and all exons together make up only 6% of the length of the genes.
+
+The mean length is more than twice the median, because a few genes are extremely long. On the logarithmic scale the histogram is roughly bell-shaped, so the lengths are close to a log-normal distribution. If $\ln x$ has mean $\mu$ and standard deviation $\sigma$, then
+
+$$
+\text{median} = e^{\mu}, \qquad \text{mean} = e^{\mu + \sigma^2/2}
+$$
+
+For the whole genes $\mu = 9.99$ and $\sigma = 1.47$, which gives a median of 22,000 and a mean of 64,000. Both are close to the measured values. The term $\sigma^2/2$ is what the long genes add. An average gene length is therefore a poor guide to a typical gene.
+
+A few examples across the range:
 
 | Protein | Gene | Base pairs | Stretched out | mRNA bases | Amino acids |
 | --- | --- | --: | --: | --: | --: |
@@ -92,7 +135,7 @@ Genes vary enormously in length, and much of the RNA copied from a gene is cut o
 | Titin | TTN | 281,435 | 96 µm | 109,224 | 35,991 |
 | Dystrophin | DMD | 2,092,328 | 0.71 mm | 13,992 | 3,685 |
 
-CD3 delta is part of the T-cell receptor complex, and titin and dystrophin are muscle proteins. Many genes have several versions, and the table has one for each, taken from the RefSeq annotation of GRCh38.
+CD3 delta is part of the T-cell receptor complex, and titin and dystrophin are muscle proteins. HBB, at 1,608 base pairs, is shorter than about 95% of the genes. Many genes have several versions. The figures here use the one chosen for each gene in MANE Select, a set agreed on by the two main annotation projects.
 
 ## The genome
 
@@ -140,7 +183,7 @@ For the numbered chromosomes, a cell has two copies of each gene, one from each 
 
 The two parental copies are separate molecules, and should not be confused with the two strands of one molecule.
 
-Most of the genome does not code for protein. If the coding part of a gene is taken as 1,500 bases, 20,000 genes make 30 million bases, about 1% of the total. The cell has to find the genes in the rest. In a random string of $N$ letters, a given pattern of $k$ letters is expected about
+Most of the genome does not code for protein. The protein-coding genes cover about 37% of it, but their coding parts add up to only 33 million bases, about 1%. The cell has to find the genes in the rest. In a random string of $N$ letters, a given pattern of $k$ letters is expected about
 
 $$
 \frac{N}{4^k}
@@ -216,11 +259,11 @@ len(pre_mrna)              # 1608
 
 HBB is on the minus strand, so the plus strand is its template.
 
-The time to transcribe a gene is its length divided by the speed of the polymerase. For dystrophin the speed was measured at about 2,400 bases per minute. At that speed HBB takes 40 seconds, and the 2.09 million bases of DMD take more than 14 hours.
+The time to transcribe a gene is its length divided by the speed of the polymerase. For dystrophin the speed was measured at about 2,400 bases per minute. At that speed HBB takes 40 seconds, a gene of median length 9 minutes, and the 2.09 million bases of DMD take more than 14 hours.
 
 ## Splicing
 
-In bacteria the RNA can usually be translated as it is. Most human genes are interrupted. The first RNA copy, the **pre-mRNA**, contains stretches called **introns** that are cut out. The parts that are kept are called **exons**, and joining them is called **splicing**. HBB has three exons and two introns:
+In bacteria the RNA can usually be translated as it is. Most human genes are interrupted. The first RNA copy, the **pre-mRNA**, still contains the introns. Cutting them out and joining the exons is called **splicing**. For HBB:
 
 ```python
 exons = [(0, 142), (272, 495), (1345, 1608)]
@@ -386,9 +429,10 @@ Rare proteins are hard to detect because protein cannot be copied. RNA can be, o
 - [Alberts et al. (2002). Molecular Biology of the Cell, 4th edition. From DNA to RNA.](https://www.ncbi.nlm.nih.gov/books/NBK26887/)
 - [Alberts et al. (2002). Molecular Biology of the Cell, 4th edition. From RNA to protein.](https://www.ncbi.nlm.nih.gov/books/NBK26829/)
 - [Tennyson et al. (1995). The human dystrophin gene requires 16 hours to be transcribed and is cotranscriptionally spliced.](https://doi.org/10.1038/ng0295-184)
+- [Morales et al. (2022). A joint NCBI and EMBL-EBI transcript set for clinical genomics and research.](https://doi.org/10.1038/s41586-022-04558-8) The gene lengths are from [release 1.0](https://ftp.ncbi.nlm.nih.gov/refseq/MANE/MANE_human/release_1.0/) of this set.
 - [Luger et al. (1997). Crystal structure of the nucleosome core particle at 2.8 Å resolution.](https://doi.org/10.1038/38444)
 - [Schwanhäusser et al. (2011). Global quantification of mammalian gene expression control.](https://doi.org/10.1038/nature10098) Measures the rates in the model above for thousands of genes. Its protein numbers were [corrected in 2013](https://doi.org/10.1038/nature11848).
 - [Piovesan et al. (2019). On the length, weight and GC content of the human genome.](https://doi.org/10.1186/s13104-019-4137-z)
 - [Nurk et al. (2022). The complete sequence of a human genome.](https://doi.org/10.1126/science.abj6987)
 - [Genome Reference Consortium. Chromosome lengths in GRCh38.p14.](https://web.archive.org/web/20230131183525/https://www.ncbi.nlm.nih.gov/grc/human/data)
-- [UCSC Genome Browser. Chromosome bands for GRCh38, used in the drawing of the chromosomes.](https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/cytoBand.txt.gz) The gene lengths and coordinates are from its RefSeq track.
+- [UCSC Genome Browser. Chromosome bands for GRCh38, used in the drawing of the chromosomes.](https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/cytoBand.txt.gz)

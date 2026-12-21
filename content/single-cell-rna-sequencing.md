@@ -36,7 +36,7 @@ A second label, the **unique molecular identifier** (UMI), is attached to each m
 
 ## Genes and messenger RNA
 
-A gene is a region of DNA that the cell can copy into RNA, a process called **transcription**. The steps from gene to protein are described in [[central-dogma|The Central Dogma]]. A cell transcribes many genes at once and can make many RNA molecules from the same gene. Most mature mRNA molecules in human cells end in a tail of repeated adenines, written AAAAA, which is where the assay attaches its label.
+A gene is a region of DNA that the cell can copy into RNA, a process called **transcription**. The steps from gene to protein are described in [[central-dogma|How Cells Read the Genome]]. A cell transcribes many genes at once and can make many RNA molecules from the same gene. Most mature mRNA molecules in human cells end in a tail of repeated adenines, written AAAAA, which is where the assay attaches its label.
 
 The RNA molecules present in a cell at a given time are its **transcriptome**. This assay mainly samples RNA with a poly-A tail. How much of an RNA is present depends on how fast it is made and how fast it breaks down, so a count cannot be read as a rate of transcription. It also says little directly about the amount of protein.
 
