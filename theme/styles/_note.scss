@@ -389,3 +389,33 @@ section[data-footnotes] {
     padding: 14px;
   }
 }
+
+// on paper, keep a drawing, table or code block on one page, and a caption with its drawing
+@media print {
+  .page article {
+    img,
+    table,
+    pre,
+    .katex-display,
+    p:has(> em:only-child) {
+      break-inside: avoid;
+    }
+    // the engine skips images that are off the screen, which would leave them out on paper
+    img {
+      content-visibility: visible;
+      color-scheme: light !important;
+    }
+    img[src$=".svg"] {
+      max-height: 185mm;
+      object-fit: contain;
+      object-position: left;
+      min-width: 0;
+    }
+    .el-p:has(> p > .image-embed:only-child),
+    p:has(> img:only-child),
+    h2,
+    h3 {
+      break-after: avoid;
+    }
+  }
+}

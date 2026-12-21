@@ -3,30 +3,221 @@ title: "How Cells Read the Genome"
 date: 2023-05-16
 ---
 
-Most of the work in a living cell is done by proteins. Some of them speed up chemical reactions, some carry signals, and some hold the cell in shape. Every protein is a chain of smaller molecules called amino acids. There are 20 kinds of amino acid, and a protein is defined by which ones it contains and in what order they are joined. The order matters because it largely determines how the chain folds up, and the folded shape determines what the protein can do.
+If our bodies are capable of manufacturing proteins, why do we need to eat them?
 
-A human cell can make many thousands of different proteins, so it needs a record of many thousands of different orders. It also needs to pass that record on when it divides. The record is DNA, a very long molecule built from four kinds of unit. Because there are only four kinds, a DNA molecule can be written down as a string of four letters: A, C, G and T. The human version of the string has about 3.1 billion letters. At two bits per letter it would fill about 770 MB. Almost every cell in the body holds the whole string, and most cells hold two versions of it, one inherited from each parent.
+Consider what happens when you eat an egg. The egg contains many different proteins, and the most abundant one in the white is called ovalbumin. Your digestive system breaks these proteins down into smaller molecules, many of which enter your bloodstream and find their way into individual cells throughout your body. Some are used as fuel. Others are used as building material, so that part of a chicken's egg this morning may later be part of a human muscle, an enzyme in your liver or an antibody circulating in your blood.
 
-DNA contains no amino acids, so a cell cannot make a protein by cutting out a piece of DNA. Certain stretches of the DNA, called genes, describe proteins. They spell out in their letters which amino acid comes first, which comes second, and so on. To use the description, the cell has to read it, and the reading takes several steps. The cell first copies the gene into a related molecule called RNA. It then cuts some parts out of that copy and joins the rest. What remains is called messenger RNA. It leaves the nucleus, the compartment in which the DNA is kept, and a molecular machine reads it three letters at a time. Each group of three letters stands for one amino acid or for the end of the chain. This last step is a lookup in a table with 64 entries, because there are 64 ways to choose three letters from four.
+How does that happen? And what determines which of these molecules your body manufactures? To answer these questions, we first need to understand what a protein is.
 
-Each of these steps takes one string and produces another, so each can be described as an operation on strings. Copying the DNA itself, which happens before a cell divides, is included as well:
+## What exactly are we manufacturing?
 
-| Step | Input | Operation | Output |
-| --- | --- | --- | --- |
-| Replication | DNA | Build the complement of each strand | Two copies of the DNA |
-| Transcription | A gene, one interval of the DNA | Copy, with U in place of T | RNA |
-| Splicing | RNA | Delete some intervals, join the rest | Messenger RNA |
-| Translation | Part of the messenger RNA | Look up each group of three | Protein |
+Imagine that we could take a single protein molecule, carefully unfold it and stretch out one of its chains. Some proteins consist of one chain and others of several. If we could examine the chain at sufficiently high resolution, we would find a sequence of smaller units, each chemically bonded to the next. These units are derived from molecules called amino acids.
 
-The table shows sequence information passing from DNA to RNA and from RNA to protein. No process is known that goes the other way out of protein, by reading the order of the amino acids and writing it back into RNA or DNA. Francis Crick called this the **central dogma** of molecular biology.
+Our cells use 20 standard kinds of amino acids to manufacture proteins. They share a small group of atoms through which each one can be joined to its neighbors, and they differ in the rest of the molecule, called the side chain. The side chains give the amino acids their chemical properties. Some carry an electric charge, some interact favorably with water, and others are oily and tend to avoid it.
 
-Each of these operations takes only a few lines of Python. A cell has no program and no processor, and its operations are carried out by molecules that bump into one another and stick when their shapes fit. That DNA can be copied and read in this way at all is due to the shape of the units it is made of.
+For the moment, we can ignore most of this chemistry and assign a different letter to each amino acid. Consider a protein called beta-globin. It is one of the components of hemoglobin, the molecule with which red blood cells transport oxygen through the body. The first ten amino acids of a newly made beta-globin chain are the following.
 
-## Nucleotides
+| Position | Amino acid | Symbol |
+| :-: | --- | :-: |
+| 1 | Methionine | M |
+| 2 | Valine | V |
+| 3 | Histidine | H |
+| 4 | Leucine | L |
+| 5 | Threonine | T |
+| 6 | Proline | P |
+| 7 | Glutamic acid | E |
+| 8 | Glutamic acid | E |
+| 9 | Lysine | K |
+| 10 | Serine | S |
 
-A molecule that stores text has to meet two requirements. It needs parts that differ from one another, to act as letters. It also has to allow any letter to follow any other, since otherwise some texts could not be written. DNA meets both by building every unit from a part that is always the same and a part that varies.
+In a computer program, we could represent this portion of the protein as a string.
 
-The units are called **nucleotides**. Each one consists of a phosphate, a sugar called deoxyribose, and a base. The phosphate and the sugar are the same in every nucleotide, and they are the parts that link the units into a chain. The base varies. It can be adenine (A), thymine (T), guanine (G) or cytosine (C), and these are the four letters. Since the links are made only by the parts that never change, the chain can be continued with any base at any position.
+```python
+beta_globin = "MVHLTPEEKS..."
+```
+
+The complete chain initially contains 147 amino acids. To manufacture one copy of it, a cell must join those 147 amino acids in exactly this order.
+
+The order matters because of what happens to the chain once it has been made. The amino acids attract and repel one another, and they also interact with the surrounding water. Oily side chains tend to end up on the inside, away from the water, while charged ones tend to stay on the surface. As a result the chain folds into a compact three-dimensional structure. Stretched out, beta-globin would be about 50 nanometers long, where a nanometer (nm) is a billionth of a meter. Folded, it is less than 5 nm across. What the protein can do depends on this structure. Beta-globin, for example, folds around a flat, iron-containing group of atoms called heme, and it is the heme that binds oxygen.
+
+A single folded chain is not always a working protein. Hemoglobin consists of four chains, two of beta-globin and two of a similar protein called alpha-globin, each with its own heme.
+
+![The first ten amino acids of beta-globin as letters, the first four as a connected chain of atoms, and the folded beta-globin chain by itself and within a hemoglobin molecule of four chains](files/dna-intro-protein.svg)
+
+*From sequence to protein. The colors of the letters show the chemical character of each side chain. In the middle, each colored circle stands for a whole side chain, and the drawing is not to scale. The folded structures at the bottom are to scale and were determined with X-rays (PDB entry 1A3N). They are drawn as ribbons that follow the chain through space, with individual atoms left out except in the heme. The orange part is the beginning of the chain from the string above. Its first letter, M, is missing because the cell removes it.*
+
+We can see how sensitive the relationship between sequence and function can be by changing a single letter.
+
+```python
+normal = "MVHLTPEEKS..."
+mutant = "MVHLTPVEKS..."
+```
+
+At position seven, glutamic acid has been replaced with valine. Glutamic acid carries a negative charge under the conditions inside a cell, whereas valine has an oily side chain. The altered chain still folds in almost the same way, but a small region on the surface of hemoglobin that used to be charged is now oily.
+
+When hemoglobin has given up its oxygen, its shape shifts slightly, and a pocket lined with oily side chains becomes accessible on its surface. The new valine of one hemoglobin molecule fits into the pocket of another. The second molecule can bind a third in the same way, and as more join, the molecules form long, stiff fibers. These fibers can distort a red blood cell and make it rigid, so that it has difficulty passing through small blood vessels.
+
+This is the molecular basis of sickle cell disease. In the medical literature the substitution is often described as a change at position six, because the cell normally removes the initial methionine and the remaining 146 amino acids were traditionally counted from the valine that follows it.
+
+![Four scales of sickle cell disease: one amino acid changed in the sequence, two hemoglobin molecules touching where the new valine fits into a pocket, a fiber of many molecules, and a normal and a sickled red blood cell](files/dna-intro-sickle.svg)
+
+*One substitution at four scales, each with its own scale bar. The two molecules in contact are a crystal structure of sickle cell hemoglobin without oxygen (PDB entry 2HBS), with beta-globin in blue and alpha-globin in gray. The box shows the contact enlarged. A fiber contains 14 strands of hemoglobin molecules, each drawn here as a ball. A red blood cell is hundreds of times wider than a fiber, so the blue lines in the last drawing are not to scale.*
+
+A change to one amino acid out of 147 can thus make a person seriously ill. The cell's task is therefore more demanding than producing chains of amino acids. It has to produce particular chains, each with its amino acids in the right order, and it has to do so reliably.
+
+## Where do the instructions come from?
+
+Suppose we supply a cell with an adequate quantity of all 20 amino acids. We have provided the raw materials required to manufacture beta-globin. We have also provided the raw materials required to manufacture thousands of other proteins. How does the cell know which amino acid to select first, which one to select next, and when to stop?
+
+Even if we restrict ourselves to chains of exactly 147 amino acids, the number of possible sequences is enormous. At the first position, we could choose any one of 20 amino acids. For each of those choices, we could choose any of the 20 at the second position. There are therefore
+
+$$
+20 \times 20 = 400
+$$
+
+possible sequences of two amino acids. A third position increases the number to $20^3 = 8{,}000$, and continuing the argument to the length of beta-globin gives
+
+$$
+\underbrace{20\times20\times\cdots\times20}_{147\text{ positions}}
+=20^{147}
+\approx 1.78\times10^{191}.
+$$
+
+Most of these hypothetical chains would be of no use to a cell, and many would not fold into a stable structure at all. Still, a cell that has only the ingredients has nothing to tell it which of the chains to make. To single out one sequence among $20^{147}$ takes $\log_2 20^{147} \approx 635$ bits, and none of those bits are contained in a mixture of free amino acids.
+
+Somewhere inside the cell, there must be information that specifies the sequence of beta-globin. There must also be a physical mechanism that can use this information to assemble a chain. Since cells divide, the information also has to be kept in a form that can be copied and passed on.
+
+In human cells, this information is stored in deoxyribonucleic acid, more commonly known as DNA. DNA is also a long chain of small units, but the units are different from amino acids, and none of them end up in the protein. The DNA is only consulted, and it can be consulted again for the next protein.
+
+Before examining its chemical structure, it is useful to establish where all these molecules are located relative to one another.
+
+## A brief tour of a human cell
+
+Imagine that we could shrink ourselves down to a few nanometers, about the size of a hemoglobin molecule, and enter a typical human cell. Many human cells are approximately 10 to 30 micrometers across. One micrometer (µm) is 1,000 nm, so a cell measuring 20 µm across would span 20,000 nm. At our new size, crossing it would be like walking several kilometers.
+
+The first structure we would encounter is the cell membrane, a thin, oily layer that separates the interior of the cell from its surroundings. Most amino acids cannot pass through it on their own. Embedded in the membrane are proteins that let particular substances, including amino acids, enter and leave the cell.
+
+Once inside, we would find ourselves in water crowded with dissolved molecules, many of them proteins. Before long we would come to a large compartment with a boundary of its own, made of two membranes, one inside the other. This is the nucleus, where nearly all of the cell's DNA is stored. The DNA is divided among 46 separate molecules in most human cells. The nucleus is approximately 5 to 10 µm across, although its size varies considerably among cell types.
+
+Everything between the nucleus and the cell membrane is called the cytoplasm. It contains a number of smaller compartments, and the fluid around them is called the cytosol. Among the molecules dissolved in the cytosol is a supply of free amino acids, which are not part of any protein.
+
+Distributed throughout the cytoplasm are molecular machines called ribosomes. They are much smaller than the nucleus, measuring approximately 25 to 30 nm across, and a cell can contain millions of them. A ribosome joins amino acids together in a particular order and so manufactures a protein. Some ribosomes float freely in the cytosol. Others are attached to the rough endoplasmic reticulum, a system of folded membranes connected to the outer membrane of the nucleus. They make mostly proteins that will leave the cell or become part of a membrane.
+
+![Cross-section of a human cell 20 micrometers across, with a nucleus 8 micrometers across that contains the DNA, ribosomes and amino acids in the cytosol, ribosomes on the rough endoplasmic reticulum, a magnified nuclear pore and a magnified ribosome](files/dna-intro-cell.svg)
+
+*A simplified cross-section of a human cell. The outlines of the cell and the nucleus are to scale. At this scale a ribosome would be less than a thousandth of the width of the cell and could not be seen, so ribosomes, amino acids, pores and membranes are drawn far too large, and only a few of each are shown. Many other structures are left out. The circles below show a nuclear pore and a ribosome enlarged, each with its own scale bar. The shape of the ribosome was determined by electron microscopy (PDB entry 4UG0), and its two colors are its two parts.*
+
+This arrangement creates a problem. The instructions for manufacturing a protein reside inside the nucleus, while the machinery that assembles the protein operates outside it. How do the instructions get from one place to the other?
+
+The cell makes a separate molecular copy of the relevant portion of its DNA. The copy is made of a chemically related substance called ribonucleic acid, or RNA. The original DNA remains inside the nucleus and is not changed. The cell uses it as a pattern along which it assembles an entirely new molecule from small building blocks that are already present in the nucleus.
+
+After several processing steps, the resulting RNA molecule can leave the nucleus through one of the openings in the surrounding membranes, which are called nuclear pores. Because this type of RNA carries genetic information to the machinery that makes proteins, it is called messenger RNA, or mRNA. Once an mRNA reaches the cytosol, a ribosome can bind to it, and the sequence of the mRNA then determines the order in which amino acids are joined.
+
+The mRNA does not bring the amino acids with it. They arrive by an entirely different route.
+
+## Where do the amino acids come from?
+
+Suppose a ribosome is about to manufacture a protein containing 300 amino acids. The mRNA specifies which amino acid belongs at each of the 300 positions. But where are those 300 molecules physically located before the work begins?
+
+They are in the cytosol, in the supply of free amino acids mentioned above. The ribosome only joins amino acids and does not make them, so the supply has to be replenished continually as the cell manufactures proteins. Some of the molecules come from food, and others are recovered when the cell breaks down its own old proteins. The cell can also make several kinds of amino acids from other small molecules.
+
+The egg we started with takes the first of these routes. Digestive enzymes in the stomach and small intestine cut its proteins into short chains and individual amino acids. (An enzyme is a protein that makes a particular chemical reaction go faster.) Cells lining the intestine absorb these products and cut most of the remaining short chains into single amino acids, which then enter the bloodstream. The bloodstream distributes them throughout the body, and transport proteins in the cell membranes let them into individual cells.
+
+By this point nothing about an amino acid shows that it came from ovalbumin. The order in which the amino acids were joined in the egg was lost when the bonds between them were cut. A cell can use them in an entirely different protein, in an order determined by its own mRNA.
+
+The human body can make many of the amino acids it requires, but nine of the 20 standard ones cannot be made in sufficient quantities. These are known as essential amino acids, and they must be obtained through the diet.
+
+This answers the question with which we began. Our cells can manufacture proteins because they possess machinery that joins amino acids into chains, together with the information about the order. Eating protein supplies the raw materials, among them the nine kinds of amino acids that our cells cannot make for themselves.
+
+![Two pathways meet at the ribosome. Amino acids from egg protein pass through the small intestine, the bloodstream and the cell membrane into a pool in the cytosol. Sequence information passes from DNA to RNA to messenger RNA, which leaves the nucleus through a pore. Transfer RNA brings the amino acids to the ribosome on the messenger RNA](files/dna-intro-pathways.svg)
+
+*Matter and information on their way to a ribosome (schematic, not to scale). Solid arrows follow amino acids, drawn as small balls whose colors stand for different kinds. Dashed arrows follow the sequence, which is copied from DNA into RNA. The RNA is a physical molecule too, but none of its material becomes part of the protein. Transfer RNA, described later, is a small RNA molecule that carries a single amino acid to the ribosome.*
+
+Because the two pathways are largely separate, two cells can have access to essentially the same supply of amino acids and still manufacture very different proteins. A developing red blood cell in the bone marrow uses these amino acids mainly to manufacture hemoglobin, while a plasma cell, a type of immune cell, uses them to manufacture antibodies. The difference arises largely from which instructions each cell copies into mRNA and makes available to its ribosomes.
+
+Human red blood cells lose their nucleus while they mature, and soon afterwards their ribosomes. A mature red blood cell in the bloodstream therefore has neither the instructions nor the machinery, and it has to rely for the rest of its life on the hemoglobin it made earlier.
+
+## How does a molecule store information?
+
+If we were implementing protein synthesis in software, we might begin by storing the amino acid sequence of every protein in a collection of strings.
+
+```python
+proteins = {
+    "beta_globin": "MVHLTPEEKS...",
+    "insulin_precursor": "MALWMRLLPL...",
+}
+```
+
+Given the name of a protein, retrieving its sequence would be straightforward. The cell faces a related problem, but it does not store the sequence in the alphabet of the protein. Proteins are built from 20 standard amino acids, whereas DNA is built from only four kinds of units, which are written as four letters.
+
+$$
+\mathcal{A}_{\text{DNA}}=\{A,C,G,T\}
+$$
+
+The part of the DNA that corresponds to the beginning of beta-globin looks like this.
+
+```python
+dna = "ATGGTGCATCTGACTCCTGAGGAGAAGTCT"
+```
+
+The cell uses the information in these 30 letters to assemble the ten amino acids we encountered earlier. For the moment, we can write down the correspondence without worrying about the molecular steps in between.
+
+| Position | DNA triplet | Amino acid | Symbol |
+| :-: | :-: | --- | :-: |
+| 1 | `ATG` | Methionine | M |
+| 2 | `GTG` | Valine | V |
+| 3 | `CAT` | Histidine | H |
+| 4 | `CTG` | Leucine | L |
+| 5 | `ACT` | Threonine | T |
+| 6 | `CCT` | Proline | P |
+| 7 | `GAG` | Glutamic acid | E |
+| 8 | `GAG` | Glutamic acid | E |
+| 9 | `AAG` | Lysine | K |
+| 10 | `TCT` | Serine | S |
+
+Each amino acid corresponds to a group of three DNA letters. To see why the groups cannot be smaller, suppose we tried to represent each amino acid with a single letter. We could then distinguish only four amino acids. Two letters would give us $4^2 = 16$ combinations, which is still insufficient for 20. With three letters, we have
+
+$$
+4^3 = 64
+$$
+
+combinations. Three is therefore the smallest fixed number of letters from a four-letter alphabet that can represent all 20 amino acids. Since there are 64 combinations, some amino acids can have more than one, as glutamic acid does with `GAG` and `GAA`.
+
+This calculation establishes the capacity of the representation. It does not explain how the genetic code evolved, since evolution is not obliged to find the shortest code, and it does not explain how a cell physically implements one. This article is about the second question.
+
+In a program, we could implement the correspondence with a dictionary.
+
+```python
+genetic_code = {
+    "ATG": "M", "GTG": "V", "CAT": "H",
+    "CTG": "L", "ACT": "T", "CCT": "P",
+    "GAG": "E", "AAG": "K", "TCT": "S",
+}
+
+protein = "".join(
+    genetic_code[dna[i:i + 3]]
+    for i in range(0, len(dna), 3)
+)
+print(protein)
+```
+
+```text
+MVHLTPEEKS
+```
+
+The dictionary contains only the nine triplets that occur in this example, and it is written in the letters of DNA for convenience. A ribosome never reads DNA. It reads mRNA, in which a slightly different unit, written U, takes the place of T, so the triplets it encounters are `AUG`, `GUG`, `CAU` and so on. In RNA these groups of three are called codons.
+
+This small program reproduces the beginning of the beta-globin sequence, but it conceals almost the entire biological problem. The correct portion of the DNA had already been identified and was available as a continuous string. We knew where to begin reading, and therefore how to group the letters, and we supplied a dictionary that assigns an amino acid to each triplet.
+
+Inside a living cell, a physical mechanism has to do each of these things. How does the cell locate the relevant stretch of DNA among billions of other letters? How does it make a molecular copy, and how does it determine which parts of that copy to keep? How does it identify the correct starting position? And how can a group of three units in an mRNA cause one particular amino acid to be selected from the surrounding mixture? We will work through these questions using the DNA for beta-globin as a running example.
+
+The answers depend on what the letters are made of, which we have so far taken for granted. When we write the letter A in a Python string, we can describe how a computer represents it in memory. What does the letter A physically correspond to inside a living cell? What distinguishes it from the other three letters, and how are the letters connected to one another? These are questions about the structure of a single unit of DNA, which is called a nucleotide.
+
+## The chemical structure of a nucleotide
+
+Each letter of a DNA sequence stands for one **nucleotide**, a small molecule of a little over 30 atoms. It consists of a phosphate, a sugar called deoxyribose, and a base. The phosphate and the sugar are the same in every nucleotide, and they are the parts that link the nucleotides into a chain. The base varies. It can be adenine (A), thymine (T), guanine (G) or cytosine (C). An A in a DNA sequence therefore means that the nucleotide at that position has the base adenine.
+
+Since the links are made only by the parts that never change, any nucleotide can follow any other, and every possible sequence of letters can be built. A molecule that is to store arbitrary text needs this property.
 
 ![Structure of a DNA nucleotide: a phosphate bonded through oxygen to the 5 prime carbon of deoxyribose, and adenine on the 1 prime carbon](files/dna-nucleotide.svg)
 
@@ -52,7 +243,7 @@ Since DNA is both a text and an object, a stretch of it has an amount of informa
 
 To specify one letter out of four takes $\log_2 4 = 2$ bits, for example 00, 01, 10 and 11. A sequence of $n$ letters can therefore hold at most $2n$ bits. It holds less if parts of it are predictable from other parts, and real genomes do contain many repeats, which a compression program could exploit.
 
-For the length, a unit of suitable size is the nanometer (nm), which is a billionth of a meter or a millionth of a millimeter. A single nucleotide is roughly 1 nm across. In the double helix described in the next section, the bases lie flat on top of one another, and each one adds 0.34 nm to the length. Together:
+The length is best given in nanometers. A single nucleotide is roughly 1 nm across. In the double helix described in the next section, the bases lie flat on top of one another, and each one adds 0.34 nm to the length. Together:
 
 $$
 \text{information} \le 2n \text{ bits}, \qquad \text{length} = 0.34\, n \text{ nm}
@@ -112,7 +303,7 @@ So far a DNA molecule is one long text without any divisions. To make one partic
 
 The simplest design one could imagine for the gene of a protein would be a stretch that contains the code for its amino acids and nothing else. Real genes contain more, for reasons that come from how they are used. Something has to show where the copying should begin. The machine that reads the RNA needs some RNA in front of the code to attach to. And in most human genes, the code is interrupted by long stretches that do not belong to it and are removed from the RNA later.
 
-It helps to look at a real example. HBB is the gene for beta-globin, one of the proteins that make up hemoglobin, which carries oxygen in the blood. It is short enough to draw with all its parts to scale. In the drawing, the DNA is at the top, the messenger RNA made from it is in the middle, and the protein is at the bottom.
+The gene for beta-globin, which is called HBB, has all of these features and is short enough to draw with all its parts to scale. In the drawing, the DNA is at the top, the messenger RNA made from it is in the middle, and the protein is at the bottom.
 
 ![The beta-globin gene drawn to scale: a promoter, three exons with coding and untranslated parts, and two introns, with the messenger RNA and the protein below it](files/dna-gene-structure.svg)
 
@@ -229,11 +420,11 @@ HBB is shorter than about 95% of the genes. Many genes have several versions, an
 
 The **genome** is all of the DNA of a cell. In human cells almost all of it is in the nucleus, which is enclosed by a membrane.
 
-The 3.1 billion letters are not in one molecule. They are divided among separate ones, the **chromosomes**. A chromosome is one long double-stranded DNA molecule together with the proteins that package it. In a program, a genome is accordingly a list of separate strings of different lengths, and a gene is an interval in one of them.
+The human genome has about 3.1 billion letters, and almost every cell in the body contains all of them. They are not in one molecule but are divided among separate ones, the **chromosomes**. A chromosome is one long double-stranded DNA molecule together with the proteins that package it. In a program, a genome is accordingly a list of separate strings of different lengths, and a gene is an interval in one of them.
 
 Most human cells have 46 chromosomes. They received 23 from the mother and 23 from the father, and the two sets correspond to each other. Chromosome 1 from the mother and chromosome 1 from the father carry the same genes in the same order, and so on for the chromosomes numbered 1 to 22, which are called **autosomes**. The remaining pair are the sex chromosomes, usually XX or XY.
 
-The 3.1 billion letters refer to one set of 23, which is called **haploid**. A cell with both sets is **diploid** and has about 6.3 billion base pairs, or 12.6 billion nucleotides, since each pair consists of two. The reference genome lists 24 different chromosomes, not 23, because it includes both X and Y, and a single set has only one of them. Mitochondria, the parts of the cell that supply most of its energy, have a small DNA molecule of their own, which is not included in these numbers.
+The 3.1 billion letters refer to one set of 23, which is called **haploid**. At two bits per letter, this set would fill about 770 MB in a computer. A cell with both sets is **diploid** and has about 6.3 billion base pairs, or 12.6 billion nucleotides, since each pair consists of two. The reference genome lists 24 different chromosomes, not 23, because it includes both X and Y, and a single set has only one of them. Mitochondria, the parts of the cell that supply most of its energy, have a small DNA molecule of their own, which is not included in these numbers.
 
 ![The 24 human chromosomes drawn to scale with their banding patterns, from 249 million base pairs for chromosome 1 to 47 million for chromosome 21](files/dna-chromosome-lengths.svg)
 
@@ -301,7 +492,7 @@ Requiring a combination has another effect. Different types of cell contain diff
 
 ## Packaging
 
-The DNA of one haploid set, stretched out, would be about 1 m long, and both sets together about 2 m. All of it is inside a nucleus that is only 5–10 µm across, where a micrometer (µm) is a thousandth of a millimeter. The thread is several hundred thousand times longer than its container.
+The DNA of one haploid set, stretched out, would be about 1 m long, and both sets together about 2 m. All of it is inside a nucleus that is only 5–10 µm across. The thread is several hundred thousand times longer than its container.
 
 In spite of its length the DNA takes up little room, because it is so thin. A double helix is roughly a cylinder with a radius of 1 nm. Its volume is the area of the circle times the length, $\pi \times (1 \text{ nm})^2 \times 2 \text{ m}$, which is about 6 µm³. That is between 1% and 10% of the volume of a nucleus of this size.
 
@@ -373,7 +564,7 @@ Counting chromosomes and counting DNA molecules gives different results after re
 
 Replication copies everything once, and the copy is permanent. To make a protein, the cell needs only one gene, but it may need many copies of it, and only for a while. It makes these copies out of RNA, in a process called **transcription**.
 
-The cell could in principle read the gene itself, but the RNA copy has advantages. In human cells the DNA stays in the nucleus while proteins are made outside it, so something has to carry the sequence from one place to the other. Copies also multiply the output. A cell has only two copies of most genes, but it can make many RNA molecules from each, and many protein molecules from every RNA. And since the RNA is broken down after a while, the cell can stop making a protein by no longer transcribing its gene.
+Carrying the sequence out of the nucleus is only one advantage of making a copy. Copies also multiply the output. A cell has only two copies of most genes, but it can make many RNA molecules from each, and many protein molecules from every RNA. And since the RNA is broken down after a while, the cell can stop making a protein by no longer transcribing its gene.
 
 For protein-coding genes the copying is done by an enzyme called **RNA polymerase II**. With the help of transcription factors it binds at the promoter and separates the two DNA strands over a short stretch. It then moves along the gene and reads one of the two strands, the **template strand**. At each base it takes a matching RNA nucleotide from the many that float around in the nucleus, and attaches it to the 3′ end of the growing RNA. Opposite a G it adds a C, opposite a C a G, opposite a T an A, and opposite an A a U, since RNA has U in place of T.
 
@@ -497,13 +688,13 @@ The finished mRNA leaves the nucleus through a **nuclear pore**, a channel in th
 
 At this point the cell has an mRNA, a string of four letters, and needs a protein, a chain of 20 kinds of amino acid. Up to now every step has copied letters into letters by base pairing. That cannot work here, because there is no pairing between bases and amino acids. The step from one alphabet to the other needs a code, that is, an agreement about which letters stand for which amino acid.
 
-The first question is how many letters each amino acid needs. With one letter for each amino acid, only 4 could be used. Pairs of letters give $4^2 = 16$ combinations, still fewer than 20. Groups of three give $4^3 = 64$, which is enough. In bits, choosing among 20 amino acids and a stop signal takes $\log_2 21 \approx 4.4$ bits. Two letters hold at most 4 bits and three hold up to 6, so three is the smallest number that works.
+The opening showed that three letters is the smallest number that gives at least 20 combinations. The same comparison can be made in bits. Choosing among 20 amino acids and a stop signal takes $\log_2 21 \approx 4.4$ bits. Two letters hold at most 4 bits and three hold up to 6.
 
-Cells do use groups of three, and these are called **codons**. Of the 64 codons, 61 stand for amino acids and three, UAA, UAG and UGA, mean stop. The number of codons is much greater than the number of amino acids, so most amino acids have several. Alanine, for example, has GCU, GCC, GCA and GCG, and in this case the third letter makes no difference. The table that gives the amino acid for each codon is the **genetic code**. It is nearly the same in all living things, which is why a bacterium that is given a human gene without its introns can make the human protein.
+As mentioned, a group of three letters in mRNA is called a **codon**. Of the 64 codons, 61 stand for amino acids and three, UAA, UAG and UGA, mean stop. The number of codons is much greater than the number of amino acids, so most amino acids have several. Alanine, for example, has GCU, GCC, GCA and GCG, and in this case the third letter makes no difference. The table that gives the amino acid for each codon is the **genetic code**. It is nearly the same in all living things, which is why a bacterium that is given a human gene without its introns can make the human protein.
 
 The word "code" is used in two senses. The genetic code is the table, and it is the same for all genes. The sequence of a particular gene is a message written with it. When a gene has a mutation, the message has changed and the code has not.
 
-In the Python version, each amino acid is written as one letter, as is usual for protein sequences. `M` is methionine, for example, and `A` is alanine:
+The dictionary in the opening had nine entries and no stop signal. The version below has all 64 codons, written in RNA letters. The function `read` begins at a given position and ends at a stop codon, and `translate` looks for the position itself:
 
 ```python
 BASES = "UCAG"
@@ -576,14 +767,14 @@ translate(bad)       # one base off: 60 long
 
 Both results are much too short. Once the reading enters an intron or slips into another frame, the codons are effectively random. Three of the 64 mean stop, so a stop codon turns up after about 20 codons on average. As with the wrong strand, Python reports no error. A protein that is unexpectedly short is a typical sign of a mistake in the strand, the coordinates or the exon boundaries.
 
-A change of a single letter can also have serious effects, even though it changes only one amino acid. In sickle cell disease, one A in HBB is replaced by T. The codon GAG becomes GUG, and beta-globin has valine (V) in place of one glutamic acid (E):
+The substitution that causes sickle cell disease can now be traced to the DNA. One A in HBB is replaced by T, so the codon GAG becomes GUG, and the ribosome adds valine (V) in place of glutamic acid (E):
 
 ```python
 sickle = mrna[:69] + "U" + mrna[70:]
 translate(sickle)[:10]  # MVHLTPVEKS
 ```
 
-Glutamic acid carries an electric charge and mixes well with water, while valine is oily. The change lies on the surface of the protein. When oxygen is low, the oily patch makes hemoglobin molecules stick together in long fibers, and these bend the red blood cells into the curved shape that gave the disease its name. What a mutation does thus depends on where the amino acid sits in the folded protein, which the genetic code cannot tell us.
+If the G before that A is replaced by A instead, the codon becomes AAG, which stands for lysine. This variant is known as hemoglobin C, and its effects are much milder, although it alters the same amino acid. The genetic code tells us which amino acid changes. How much harm the change does depends on where the amino acid sits in the folded protein and on what replaces it.
 
 Translation also loses information. Given an mRNA, the protein is determined. Given a protein, the mRNA is not, because most amino acids have several codons. Multiplying the number of possible codons for each of the 147 amino acids, and by three for the stop codons, gives about $10^{74}$ sequences that all code for beta-globin.
 
@@ -636,11 +827,11 @@ Most single mistakes do little harm, so a molecule of titin with a few wrong ami
 
 ### The source of the amino acids
 
-The mRNA determines the order of the amino acids, but it does not supply them, and translation does not make them. They have to be in the cell already, in the fluid outside the nucleus, which is called the **cytosol**. The cell keeps a pool of free amino acids there, and it is filled in three ways.
+The opening described the three sources of the free amino acids in the cytosol, which are food, the breakdown of old proteins and manufacture inside the cell. Translation connects to this supply through the synthetases. They take amino acids from the pool and load them onto tRNA, and only loaded tRNA can be used by the ribosome.
 
-One is food. Proteins that we eat are broken down in the stomach and small intestine into amino acids and small peptides, which are chains of a few amino acids. The amino acids pass into the blood and are brought into cells by transport proteins in the cell membrane. (Human cells have a membrane but no cell wall, which plant cells do have.) Another is recycling, in which the cell breaks down its own old proteins and uses their amino acids again. The third is manufacture, since the cell can make some amino acids from other molecules.
+The nine essential amino acids are histidine, isoleucine, leucine, lysine, methionine, phenylalanine, threonine, tryptophan and valine. If one of them runs short, its tRNAs are no longer loaded fast enough, and ribosomes slow down or stop at the codons for it. Most proteins contain all 20 amino acids (beta-globin, which has no isoleucine, is an exception), so a shortage of one affects the production of almost every protein, however plentiful the other 19 are.
 
-This is also why we need to eat protein although our cells make their own. The protein in a meal is taken apart before it reaches our cells, which then put its amino acids together again in an order that our own mRNA determines. Humans cannot make nine of the 20 amino acids in sufficient amounts. These are called essential, and they have to come from food.
+Amino acids carry electric charges and cannot cross the oily cell membrane without help, which is why the transport proteins are needed. (Human cells have a membrane but no cell wall, which plant cells do have.)
 
 ![Dietary protein is digested, its amino acids pass from the blood through membrane transporters into the free amino acid pool in the cytosol, which protein recycling and metabolism also supply. Synthetases charge tRNA, and the ribosome joins the amino acids in the order given by mRNA from the nucleus](files/dna-amino-acid-supply.svg)
 
@@ -648,9 +839,9 @@ This is also why we need to eat protein although our cells make their own. The p
 
 ### Folding and finishing
 
-The chain that leaves the ribosome is not yet a working protein. It is flexible, and it folds up, beginning while it is still being made. A large part of what drives the folding is water. Some amino acids are oily and others mix well with water, and the chain tends to fold so that the oily ones end up inside. Since the order of the amino acids determines where the oily ones are along the chain, the order largely determines the shape. Some proteins need the help of other proteins, called **chaperones**, to fold correctly.
+The chain that leaves the ribosome is not yet a working protein. It is flexible, and it folds up, beginning while it is still being made. The chain tends to fold so that the oily amino acids end up inside, away from the water. The order of the amino acids determines where the oily ones are along the chain, and so it largely determines the shape. Some proteins need the help of other proteins, called **chaperones**, to fold correctly.
 
-Many proteins are then cut, modified chemically, or combined with other chains. In beta-globin the first methionine is removed, which leaves 146 amino acids. Two beta-globin chains then combine with two alpha-globin chains, which are made from another gene, to form hemoglobin.
+Many proteins are then cut, modified chemically, or combined with other chains. This is the stage at which beta-globin loses its first methionine and is left with 146 amino acids. Two beta-globin chains then combine with two alpha-globin chains, which are made from another gene, to form hemoglobin.
 
 Proteins that will leave the cell take a different route. Antibodies are an example. Their chains are made by ribosomes on the surface of the endoplasmic reticulum, a system of membranes in the cell, and pass into it as they grow. There they are folded and assembled from four chains, and they are processed further on their way out of the cell. This route is called the secretory pathway.
 
@@ -699,9 +890,36 @@ Insulin is an example. When blood sugar rises, certain cells in the pancreas tra
 
 Not every gene waits for a signal. Many are transcribed all the time because every cell needs their products.
 
+### The central dogma
+
+If we ignore the machinery and look only at the sequences, each step takes a string and produces another:
+
+| Step | Input | Operation | Output |
+| --- | --- | --- | --- |
+| Replication | DNA | Build the complement of each strand | Two copies of the DNA |
+| Transcription | A gene, one interval of the DNA | Copy, with U in place of T | RNA |
+| Splicing | RNA | Delete some intervals, join the rest | Messenger RNA |
+| Translation | Part of the messenger RNA | Look up each group of three | Protein |
+
+At every step the order of the units in the product is determined, unit by unit, by the order of the units in something that already exists. Francis Crick used the word information in exactly this sense, for the sequence of units in DNA, RNA or protein. With three kinds of molecule there are nine conceivable transfers from one kind to another or to the same kind. In 1970 Crick sorted them into three groups:
+
+| From | To DNA | To RNA | To protein |
+| --- | --- | --- | --- |
+| DNA | General | General | Special |
+| RNA | Special | Special | General |
+| Protein | Never observed | Never observed | Never observed |
+
+The general transfers can take place in all cells, while the special ones occur only under particular circumstances. Some viruses, such as HIV, carry an enzyme called reverse transcriptase that copies RNA into DNA, and other viruses copy RNA into RNA. Protein has been made directly from DNA only in laboratory experiments.
+
+The **central dogma** of molecular biology is Crick's statement about the last row. Once sequence information is in a protein, it does not get out again, neither into another protein nor into DNA or RNA. The central dogma is often quoted as the rule that DNA makes RNA and RNA makes protein. In that form reverse transcriptase would contradict it, but Crick's own statement allows the transfer from RNA to DNA.
+
+DNA and RNA are both read by base pairing, so copying in either direction between them is chemically similar. No comparable mechanism is known that would read a protein.
+
+The statement concerns only sequences. Proteins influence DNA in many other ways. Transcription factors decide which genes are copied, for example, and DNA polymerase is itself a protein. But neither of them passes the order of its own amino acids on to the DNA.
+
 ## Numbers of mRNA and protein molecules
 
-The previous section describes how a gene is turned on, but not how much protein results. A cell does not make a fixed amount and stop. It keeps making mRNA and protein while it also keeps breaking them down, and the amount present at any time is the balance between the two. The level of water in a sink with the tap running and the drain open is set in the same way.
+The previous sections describe how a gene is turned on, but not how much protein results. A cell does not make a fixed amount and stop. It keeps making mRNA and protein while it also keeps breaking them down, and the amount present at any time is the balance between the two. The level of water in a sink with the tap running and the drain open is set in the same way.
 
 To see what determines the level, let $m$ be the number of mRNA molecules from one gene and $p$ the number of protein molecules. Their rates of change are
 
@@ -731,9 +949,7 @@ The model assumes that the rates are constant. In real cells many genes are tran
 
 ## Exceptions and limits
 
-The description so far has followed sequence information from DNA to RNA to protein, but the step from DNA to RNA can also be reversed. Some viruses, such as HIV, carry an enzyme called reverse transcriptase that copies RNA into DNA, and others copy RNA into RNA. These cases are sometimes said to contradict the central dogma, but Crick's claim was about protein. DNA and RNA are both read by base pairing, so copying in either direction between them is chemically similar. No comparable mechanism is known that would read a protein. Once sequence information is in a protein, it does not get out again into DNA, RNA or another protein.
-
-It was also said at the beginning that almost every cell has the same DNA. The B cells of the immune system are the best-known exception. While a B cell develops, it cuts pieces out of its antibody genes and joins the remaining ones in a new combination. This resembles splicing, but splicing changes an RNA copy and leaves the gene as it was, while a B cell changes the DNA itself, permanently. Each B cell ends up with its own version of these genes, which is how the body can make a huge variety of antibodies from a limited number of gene segments.
+Almost every cell in the body has the same DNA, but there are exceptions. The B cells of the immune system are the best known. While a B cell develops, it cuts pieces out of its antibody genes and joins the remaining ones in a new combination. This resembles splicing, but splicing changes an RNA copy and leaves the gene as it was, while a B cell changes the DNA itself, permanently. Each B cell ends up with its own version of these genes, which is how the body can make a huge variety of antibodies from a limited number of gene segments.
 
 The Python code is simpler than a cell in several ways. Ribosomes do not always start at the first AUG. Mitochondria transcribe and translate their own DNA with their own machinery, and they use a slightly different table, in which UGA stands for tryptophan and not for stop. Sequence databases usually write mRNA with T instead of U, and then `translate` finds no AUG and returns an empty string.
 
@@ -750,6 +966,13 @@ The first gap follows from the fact that nearly all cells have the same genome, 
 ## References
 
 - [Crick (1970). Central dogma of molecular biology.](https://doi.org/10.1038/227561a0)
+- [Tame and Vallone (1998). Deoxy human hemoglobin. Protein Data Bank entry 1A3N.](https://doi.org/10.2210/pdb1a3n/pdb)
+- [Harrington et al. (1997). The high resolution crystal structure of deoxyhemoglobin S.](https://doi.org/10.1006/jmbi.1997.1253) Protein Data Bank entry 2HBS.
+- [Garrell et al. (1979). Cross-sectional views of hemoglobin S fibers by electron microscopy and computer modeling.](https://doi.org/10.1073/pnas.76.3.1140)
+- [Kato et al. (2018). Sickle cell disease.](https://doi.org/10.1038/nrdp.2018.10)
+- [Khatter et al. (2015). Structure of the human 80S ribosome.](https://doi.org/10.1038/nature14427) Protein Data Bank entry 4UG0.
+- [Milo and Phillips (2015). Cell Biology by the Numbers. How big is a human cell?](http://book.bionumbers.org/how-big-is-a-human-cell/)
+- [Alberts et al. (2002). Molecular Biology of the Cell, 4th edition. The compartmentalization of cells.](https://www.ncbi.nlm.nih.gov/books/NBK26907/)
 - [Alberts et al. (2002). Molecular Biology of the Cell, 4th edition. Chromosomal DNA and its packaging.](https://www.ncbi.nlm.nih.gov/books/NBK26834/)
 - [Alberts et al. (2002). Molecular Biology of the Cell, 4th edition. The initiation and completion of DNA replication in chromosomes.](https://www.ncbi.nlm.nih.gov/books/NBK26826/)
 - [Alberts et al. (2002). Molecular Biology of the Cell, 4th edition. From DNA to RNA.](https://www.ncbi.nlm.nih.gov/books/NBK26887/)
