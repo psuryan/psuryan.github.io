@@ -502,6 +502,12 @@ The mRNA is read by a **ribosome**, a large machine made of RNA and proteins. It
 
 *Translation of the made-up sequence. The anticodons are written from 3′ to 5′, so that they line up with the codons.*
 
+The next drawing shows the same events in order of time, from top to bottom. Each vertical line is one of the molecules involved, and each arrow shows what one of them passes to or does to another.
+
+![Sequence diagram of translation. The ribosome meets the start codon, receives methionine and then alanine from tRNAs, joins them, meets the stop codon, and releases the chain when a release factor binds](files/dna-translation-sequence.svg)
+
+*Sequence diagram of the translation of the made-up mRNA, AUG GCU UAA.*
+
 The ribosome checks whether the anticodon fits the codon, but not whether the tRNA carries the right amino acid. That is decided earlier, by enzymes called **aminoacyl-tRNA synthetases**. They recognize both an amino acid and the tRNAs that belong to it, and join them, using energy from ATP. These enzymes are what the table in the program stands for. If one of them makes a mistake that is not corrected, the ribosome builds the wrong amino acid into the protein.
 
 One mRNA is normally translated many times, often by several ribosomes at once, one behind the other.
@@ -526,6 +532,10 @@ Most single mistakes do little harm. The table shows why the error rate still ha
 
 The mRNA determines the order of the amino acids but does not supply them. They are already in the cell when translation starts, and they come from three places. Proteins in food are broken down into amino acids in the stomach and intestine, which pass into the blood and are brought into cells by transport proteins in the cell membrane. The cell also breaks down its own old proteins and uses their amino acids again. And it can make some amino acids from other molecules. Humans cannot make nine of the 20 in sufficient amounts, and these essential amino acids have to come from food. That is why we need protein in the diet even though our cells make their own proteins. The protein we eat is not used as it is. It supplies the parts.
 
+![Amino acids reach the free pool in a cell from food through the blood, from old proteins that are broken down and from other molecules. They are loaded onto tRNA and joined by a ribosome in the order given by the mRNA](files/dna-amino-acid-supply.svg)
+
+*Where the amino acids come from, and where they meet the mRNA.*
+
 ### Folding and finishing
 
 The chain that leaves the ribosome is not yet a working protein. It folds into a particular shape, starting while it is still being made, sometimes with the help of other proteins called chaperones. Many proteins are then cut, modified chemically, or combined with other chains. In beta-globin the first methionine is removed, which leaves 146 amino acids, and two beta-globin chains combine with two alpha-globin chains to make hemoglobin.
@@ -539,6 +549,12 @@ The steps above fit together as follows when a cell responds to a signal, such a
 ![In the nucleus a gene is transcribed to pre-mRNA and spliced to mRNA, which leaves through a nuclear pore to a ribosome that joins amino acids brought by tRNA into a protein](files/dna-cell-overview.svg)
 
 *The steps in a human cell. The signal can come from outside or inside the cell.*
+
+In order of time, the same steps are:
+
+![Sequence diagram from a signal to a protein. A receptor changes transcription factors, which start RNA polymerase at a gene. The pre-mRNA is processed, leaves the nucleus and is translated by a ribosome with amino acids brought by tRNA](files/dna-signal-sequence.svg)
+
+*Sequence diagram from a signal to a protein. Time runs from top to bottom.*
 
 1. The signal is detected, often by a receptor protein in the cell membrane. This sets off a series of reactions that change the activity of certain transcription factors.
 2. The transcription factors bind to the promoter and enhancers of a gene and help RNA polymerase II to start there.
