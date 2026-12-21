@@ -3,7 +3,9 @@ title: "DNA, RNA and protein"
 date: 2023-05-16
 ---
 
-A protein is a chain of amino acids, and the order of the amino acids is stored in DNA. In human cells nearly all of the DNA is in the nucleus, while proteins are made outside it. The sequence therefore has to be copied into RNA, carried out of the nucleus and translated from an alphabet of four bases into one of twenty amino acids. This post follows a short made-up sequence, `ATGGCTTAA`, through those steps. It assumes some programming but no biology.
+DNA is a sequence of nucleotides and contains no amino acids. Some stretches of it, the protein-coding genes, are transcribed into RNA. In human cells most of these RNAs are spliced, which removes parts of the sequence, and the resulting messenger RNA (mRNA) leaves the nucleus. A ribosome then reads a section of the mRNA three bases at a time. Each group of three specifies one amino acid or the end of the chain, and the amino acids are joined in that order to make a protein. Most human DNA does not code for protein.
+
+This post follows a short made-up coding sequence, `ATGGCTTAA`, through transcription and translation. It assumes some programming but no biology.
 
 ## Nucleotides
 
@@ -119,7 +121,7 @@ The enzyme RNA polymerase II copies protein-coding genes into RNA. It separates 
 
 *Transcription of the example. The DNA is not changed.*
 
-A DNA sequence near the start of the gene, the **promoter**, determines where the polymerase starts and in which direction it goes, and so which strand is the template. If the polymerase read the upper strand here, the RNA would be `UUAAGCCAU`, the reverse complement of `AUGGCUUAA`, which codes for something else.
+A DNA sequence near the start of the gene, the **promoter**, determines where the polymerase starts and in which direction it goes, and so which strand is the template. If the polymerase read the upper strand here, the RNA would be `UUAAGCCAU`, the reverse complement of `AUGGCUUAA`. It has no start codon.
 
 ## RNA processing
 
