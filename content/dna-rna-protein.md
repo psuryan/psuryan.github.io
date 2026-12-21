@@ -87,7 +87,13 @@ These are lengths in a reference sequence, and those of individual people differ
 
 ## Packaging
 
-Stretched out, the DNA in one cell would be about 2 m long, and the nucleus is only 5–10 µm across. The DNA is wound around proteins called histones, forming nucleosomes, and the chain of nucleosomes is folded further. DNA with its packaging proteins is called **chromatin**. When the cell is about to divide, the chromosomes condense into short, thick bodies that can be seen under a light microscope.
+Stretched out, the DNA in one cell would be about 2 m long, and the nucleus is only 5–10 µm across. The DNA is wound around proteins called histones. About 147 base pairs wrap 1.65 times around a core of eight histones, and the DNA together with its core is a **nucleosome**. It is a disc about 11 nm across and 5.5 nm thick.
+
+![One nucleosome drawn to scale from the front and the side: DNA 2 nanometres wide wrapped around eight histone proteins, forming a disc 11 nanometres across and 5.5 nanometres thick](files/dna-nucleosome.svg)
+
+*One nucleosome, drawn to scale. The 11 nm is the width of the whole disc, including the DNA on both sides of the histones.*
+
+A short stretch of DNA leads from each nucleosome to the next, and the chain of nucleosomes is folded further. DNA with its packaging proteins is called **chromatin**. When the cell is about to divide, the chromosomes condense into short, thick bodies that can be seen under a light microscope.
 
 ![DNA drawn at five scales: double helix, nucleosomes, folded chromatin, chromosomes in the nucleus and a condensed X-shaped chromosome](files/dna-packaging.svg)
 
@@ -217,6 +223,7 @@ The code also leaves out a lot. It ignores introns, so running it on the DNA of 
 - [Alberts et al. (2002). Molecular Biology of the Cell, 4th edition. Chromosomal DNA and its packaging.](https://www.ncbi.nlm.nih.gov/books/NBK26834/)
 - [Alberts et al. (2002). Molecular Biology of the Cell, 4th edition. From DNA to RNA.](https://www.ncbi.nlm.nih.gov/books/NBK26887/)
 - [Alberts et al. (2002). Molecular Biology of the Cell, 4th edition. From RNA to protein.](https://www.ncbi.nlm.nih.gov/books/NBK26829/)
+- [Luger et al. (1997). Crystal structure of the nucleosome core particle at 2.8 Å resolution.](https://doi.org/10.1038/38444)
 - [Piovesan et al. (2019). On the length, weight and GC content of the human genome.](https://doi.org/10.1186/s13104-019-4137-z)
 - [Nurk et al. (2022). The complete sequence of a human genome.](https://doi.org/10.1126/science.abj6987)
 - [Genome Reference Consortium. Chromosome lengths in GRCh38.p14.](https://web.archive.org/web/20230131183525/https://www.ncbi.nlm.nih.gov/grc/human/data)
