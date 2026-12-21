@@ -3,14 +3,34 @@ title: "Single-cell RNA sequencing"
 date: 2023-06-15
 ---
 
-Single-cell RNA sequencing starts with a tube of cells and ends with a table of how many RNA molecules of each gene were captured from each cell.
-
-A sequencer may read part of the same gene three times. Those reads could come from three RNA molecules in one cell, from one molecule in each of three cells, or from three copies of a single molecule, and the gene sequence does not say which.
-
-To tell them apart, the assay attaches two DNA labels to the RNA copies while the contents of each cell are still separate. After everything has been mixed, software uses the labels to sort the reads by cell and count distinct molecules.
+We want to know how many RNA molecules of each gene each cell contains. A sequencer cannot tell us that directly. It reads short pieces of DNA, and nothing in a piece of gene sequence says which cell it came from or whether it is a copy of a molecule that has already been counted.
 
 > [!note] Assay used here
 > The examples follow the droplet-based 10x Genomics Chromium 3′ gene expression assay, with the tag lengths of version 3.1. Other assays differ.
+
+## Counting reads
+
+The simplest thing to try is to break open all the cells in one tube, copy the RNA into DNA, sequence it and count the reads for each gene. For the small made-up example used in this post, that gives:
+
+| Gene | Reads |
+| --- | :-: |
+| CD3D | 3 |
+| MS4A1 | 4 |
+| ACTB | 4 |
+
+This is bulk sequencing. The three CD3D reads could come from one cell or from three, and the table cannot say which.
+
+The fix is to attach a label to the RNA copies while each cell is still on its own, with a different label for each cell. This is the **cell barcode**. The same reads can now be sorted by cell:
+
+| Gene | Cell A | Cell B | Cell C |
+| --- | :-: | :-: | :-: |
+| CD3D | 3 | 0 | 0 |
+| MS4A1 | 0 | 4 | 0 |
+| ACTB | 1 | 2 | 1 |
+
+MS4A1 now looks like the strongest gene in the table, but its four reads all come from one RNA molecule. The DNA has to be copied many times before there is enough to sequence, and each copy can be read. Dividing by an average number of copies does not help, because some molecules are copied and read more often than others. Here one molecule gave four reads and another gave one.
+
+So each molecule needs a label of its own, attached before the copying starts. Copies of a molecule then carry the same label and can be counted once. This is the **unique molecular identifier** (UMI). With both labels, MS4A1 in cell B drops from 4 to 1. The rest of the post covers how the labels get onto the RNA and what the counts still get wrong.
 
 ## Genes and messenger RNA
 
@@ -44,8 +64,30 @@ If two cells enter the same droplet, their RNA can receive the same label, and t
 
 *Theoretical percentages for equally sized droplets, independent cell arrivals and a mean of 0.1 cells per droplet. The last bar is too small to see. About 95% of the droplets that contain a cell contain exactly one.*
 
-> [!note]- Poisson calculation
-> If λ is the mean number of cells per droplet, the probability of exactly k cells is $P(k) = e^{-\lambda} \lambda^k / k!$. At λ = 0.1, the fraction of occupied droplets with one cell is P(1) / [1 − P(0)] ≈ 0.951. Cell clumps can violate the independence assumption.
+The percentages come from the Poisson distribution. Suppose there are $D$ droplets and $N$ cells, and each cell lands in a droplet at random. A given droplet receives any one cell with probability $1/D$, so it receives $\lambda = N/D$ cells on average. When $D$ is large, the probability of exactly $k$ cells is
+
+$$
+P(k) = \frac{\lambda^k e^{-\lambda}}{k!}
+$$
+
+The factor $\lambda^k$ is there because $k$ separate cells have to arrive. Dividing by $k!$ removes the order in which they arrive, since the same two cells make the same doublet either way. The factor $e^{-\lambda}$ is the probability that no other cell arrives, and it makes the probabilities add up to 1.
+
+Only droplets with a cell in them matter for the results. Among those, the fraction with more than one cell is
+
+$$
+1 - \frac{P(1)}{1 - P(0)} = 1 - \frac{\lambda e^{-\lambda}}{1 - e^{-\lambda}}
+$$
+
+| $\lambda$ | Empty | One cell | Doublets |
+| :-: | :-: | :-: | :-: |
+| 0.05 | 95.1% | 4.8% | 2.5% |
+| 0.1 | 90.5% | 9.0% | 4.9% |
+| 0.3 | 74.1% | 22.2% | 14.3% |
+| 1 | 36.8% | 36.8% | 41.8% |
+
+The last column is the share of occupied droplets with more than one cell. For small $\lambda$ it is close to $\lambda/2$.
+
+Loading more cells wastes fewer droplets and beads but makes more doublets, and there is no setting that avoids both. The formula also assumes that cells arrive independently. Cells that stick together break that assumption and give more doublets than it predicts.
 
 An early published system formed about 100,000 droplets per channel, with a single bead in about 80% of them. The later Chromium 3′ v3.1 kit aims to recover about 5,000 cells from 8,250 loaded, though not all of the recovered cells will necessarily pass quality checks.
 
@@ -55,11 +97,11 @@ The green bead in the drawing is a soft, water-filled polymer mesh carrying many
 
 ![Three primers share cell barcode ACGT and poly-T, with different UMIs GGCA, ATCG and CCTA.](files/single-cell-bead-primers.svg)
 
-*Each row is one continuous DNA strand from the same bead, with shortened sequences. The 3′ v3.1 assay uses a 16-base cell barcode, a 12-base unique molecular identifier (UMI) and a run of 30 T bases. Other primer segments are omitted.*
+*Each row is one continuous DNA strand from the same bead, with shortened sequences. The 3′ v3.1 assay uses a 16-base cell barcode, a 12-base UMI and a run of 30 T bases. Other primer segments are omitted.*
 
-All primers on a bead share a **cell barcode**. When one cell and one bead share a droplet, that barcode labels the cell. Occasionally two beads have the same barcode, which is called a barcode collision.
+All primers on a bead share a cell barcode. When one cell and one bead share a droplet, that barcode labels the cell. Occasionally two beads have the same barcode, which is called a barcode collision.
 
-The **UMI** varies from primer to primer. Within one cell and gene, it separates distinct captured molecules from copies made later, although two molecules occasionally receive the same UMI.
+The UMI varies from primer to primer. Within one cell and gene, it separates distinct captured molecules from copies made later, although two molecules occasionally receive the same UMI.
 
 The run of T bases (**poly-T**) pairs with the A bases in the RNA tail, so the same kind of primer can capture messages from many different genes.
 
@@ -77,7 +119,7 @@ Reads come in pairs. One read contains the cell barcode and UMI, and the other c
 
 ## Counting UMIs
 
-In this made-up example, the cells are called A, B and C. Each row is a group of read pairs already assigned to a gene, and the last column is the number of times the sequencer saw that combination.
+These are the reads behind the tables at the start, now with their UMIs. Each row is a group of read pairs already assigned to a gene, and the last column is the number of times the sequencer saw that combination.
 
 | Cell | Gene | UMI | Read pairs |
 | --- | :-: | :-: | :-: |
@@ -102,6 +144,64 @@ The eleven read pairs become six counted molecules in five nonzero entries. A ze
 
 > [!note] Reads and molecules
 > Cell A has three counted molecules from two genes. Cell B has more read pairs, six, but only two counted molecules. More reads do not necessarily mean more original RNA.
+
+### What each part of the primer does
+
+Leaving out one part of the primer at a time shows what it is for.
+
+| Left out | What happens in the example |
+| --- | --- |
+| Cell barcode | CD3D 2, MS4A1 1, ACTB 3. The molecules are counted correctly, but the cells are lost, as in bulk sequencing. |
+| UMI | MS4A1 in cell B is 4 instead of 1, and CD3D in cell A is 3 instead of 2. The counts now also depend on the copying. |
+| Poly-T | The primer has nothing to hold on to the RNA with, so almost nothing is copied. |
+
+### The same count in Python
+
+```python
+import numpy as np
+from scipy.sparse import coo_matrix
+
+# (cell, gene, UMI, read pairs), the table above
+rows = [
+    ("A", "CD3D", "GGCA", 2),
+    ("A", "CD3D", "ATCG", 1),
+    ("A", "ACTB", "CCTA", 1),
+    ("B", "MS4A1", "GGCA", 4),
+    ("B", "ACTB", "TGAC", 2),
+    ("C", "ACTB", "GGCA", 1),
+]
+genes = ["CD3D", "MS4A1", "ACTB"]
+cells = ["A", "B", "C"]
+
+# one entry per read pair, as they come off the sequencer: 11 of them
+reads = [(c, g, u) for c, g, u, n in rows for _ in range(n)]
+# one entry per (cell, gene, UMI): 6 of them
+molecules = set(reads)
+
+def matrix(items):
+    i = [genes.index(g) for c, g, u in items]
+    j = [cells.index(c) for c, g, u in items]
+    ones = np.ones(len(items), int)
+    shape = (len(genes), len(cells))
+    # coo_matrix adds up repeated (i, j) positions
+    return coo_matrix((ones, (i, j)), shape=shape)
+
+# both have shape (3 genes, 3 cells)
+by_read = matrix(reads).toarray()          # sums to 11
+by_molecule = matrix(molecules).toarray()  # sums to 6
+
+print(by_read)
+print(by_molecule)
+```
+
+`by_read` is the second table in this post and `by_molecule` is the count matrix above. The only difference between them is the `set`, which keeps one of each (cell, gene, UMI) combination.
+
+Some mistakes at this step give no error:
+
+- **Swapping rows and columns.** The example has three genes and three cells, so the swapped matrix has the same shape. Summing `by_molecule` over genes with `sum(axis=0)` gives 3, 2 and 1 molecules for cells A, B and C. Summing over the wrong axis gives 2, 1 and 3, which looks just as reasonable. Real data are rarely square, so check the shape.
+- **Losing repeated entries.** `coo_matrix` adds up repeated positions. Writing `m[i, j] = 1` in a loop keeps only the last one, and CD3D in cell A becomes 1.
+- **Indices that start at one.** The matrix file described below counts rows and columns from 1, and Python counts from 0. `scipy.io.mmread` handles this. Code that splits the lines by hand has to subtract 1, or every count can end up on the next gene and the next cell.
+- **Loading the raw matrix.** Cell Ranger writes a raw and a filtered matrix in the same format. The raw one also has a column for every empty droplet, so averages per cell come out far too low.
 
 ## Output files
 
@@ -184,6 +284,22 @@ Barcode sequences can recur between independent runs, so combined datasets need 
 > [!note] Cell Ranger and AnnData orientation
 > Cell Ranger stores features in rows and barcodes in columns. AnnData, a common analysis format, has cells in rows and genes in columns, with cells described in `obs` and genes in `var`. `X` may hold counts or transformed values, so check before reading an entry as a molecule count.
 
+## What the counts get wrong
+
+The main limit is that most RNA molecules are never captured. In the 2017 paper describing the early instrument, about 6.7–8.1% of known RNA molecules added as a control were counted. The value depends on the version of the kit. If each molecule is captured independently with probability $p$, a gene with $m$ molecules in a cell is missed completely with probability
+
+$$
+P(\text{count} = 0) = (1 - p)^m
+$$
+
+With $p = 0.07$ and $m = 10$, that is 0.48, so a gene with ten molecules in the cell shows up as zero about half the time. Sequencing more deeply does not help, because the molecules were lost before sequencing. This is why single cells are usually grouped with similar cells before their expression is compared.
+
+Some of the RNA in a droplet does not come from its cell. Damaged cells release RNA into the suspension, and every droplet takes in a little of it. This **ambient RNA** gives cells low counts of genes they do not express. Droplets without a cell contain only ambient RNA, so the raw matrix can be used to estimate it, which is what SoupX does. In a mixture of human and mouse cells, the 2017 paper found that 0.9% of the UMIs in a cell came from the other species on average.
+
+UMIs are sometimes read incorrectly, and one wrong base makes a new UMI and an extra molecule. Pipelines correct for this. When two UMIs in the same cell and gene differ by one base, Cell Ranger changes the one with fewer reads to match the other. The opposite error, two molecules with the same UMI, is rare. Twelve bases give $4^{12}$, or about 16.8 million, possible UMIs. If they are all equally likely, $n$ molecules of one gene in one cell lose about $n^2 / (2 \cdot 4^{12})$ to repeated UMIs, which is 0.03 molecules for $n = 1{,}000$ and 3 for $n = 10{,}000$.
+
+Doublets remain in the filtered matrix, because a droplet with two cells still has one barcode. Two cells of different types can look like a new cell type that expresses the genes of both.
+
 ## Bulk, single-cell and spatial
 
 Bulk RNA sequencing measures a pooled sample. A signal can come from a few cells expressing a gene strongly or from many cells expressing it weakly.
@@ -196,6 +312,7 @@ Spatial transcriptomics links RNA measurements to locations in tissue. Depending
 
 - [Zheng et al. (2017). Massively parallel digital transcriptional profiling of single cells. See Figure 1 for the early instrument.](https://www.nature.com/articles/ncomms14049)
 - [10x Genomics. Chromium Next GEM Single Cell 3′ v3.1 user guide. See GEM generation, barcoding and cell loading.](https://cdn.10xgenomics.com/image/upload/v1660261285/support-documents/CG000204_ChromiumNextGEMSingleCell3_v3.1_Rev_D.pdf)
+- [Young and Behjati (2020). SoupX removes ambient RNA contamination from droplet-based single-cell RNA sequencing data.](https://pmc.ncbi.nlm.nih.gov/articles/PMC7763177/)
 - [Cell Ranger gene expression algorithm](https://web.archive.org/web/20230506024506/https://support.10xgenomics.com/single-cell-gene-expression/software/pipelines/latest/algorithms/overview)
 - [Cell Ranger count output files](https://web.archive.org/web/20230609153249/https://support.10xgenomics.com/single-cell-gene-expression/software/pipelines/latest/output/gex-outputs)
 - [Feature-barcode matrices and the MEX file format](https://web.archive.org/web/20230614080431/https://support.10xgenomics.com/single-cell-gene-expression/software/pipelines/latest/output/matrices)
