@@ -546,7 +546,13 @@ Proteins that will leave the cell take a different route. Antibodies are an exam
 
 The steps above fit together as follows when a cell responds to a signal, such as a hormone in the blood.
 
-![A signal acts through a receptor and regulatory proteins on a gene in the nucleus. RNA polymerase II makes pre-mRNA, which becomes mature mRNA and leaves through a nuclear pore complex. Amino acids from the blood enter through transport proteins, join the free pool and are loaded onto tRNAs. The ribosome makes a polypeptide chain, which becomes a folded and processed protein](files/dna-cell-overview.svg)
+![A cell with its nucleus. An external chemical signal reaches the nucleus, where polymerase transcribes DNA into pre-mRNA with exons and introns, and RNA processing gives mature mRNA. The mRNA leaves through a nuclear pore into the cytoplasm, where a ribosome on the mRNA joins amino acids into a chain that is folded and processed further](files/dna-cell-places.svg)
+
+*Where the steps happen in a human cell. The three exons keep their colors after processing. The colors of the amino acids are not related to them. The dashed arrow leaves out the steps between the signal and the gene.*
+
+The next drawing adds the steps left out above: how the signal reaches the gene, and how amino acids get from the blood to the ribosome.
+
+![A signal acts through a receptor and regulatory proteins on a gene in the nucleus. RNA polymerase II makes pre-mRNA, which becomes mature mRNA and leaves through a nuclear pore complex. Amino acids from the blood enter through transport proteins, join the free pool in the cytoplasm and are loaded onto tRNAs. The ribosome makes a polypeptide chain, which becomes a folded and processed protein](files/dna-cell-overview.svg)
 
 *The steps in a human cell. The signal can come from outside or inside the cell.*
 
