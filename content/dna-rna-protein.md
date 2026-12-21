@@ -79,7 +79,11 @@ These are lengths in a reference sequence, and those of individual people differ
 
 ## Packaging
 
-Stretched out, the DNA in one cell would be about 2 m long, and the nucleus is only 5–10 µm across. The DNA is wound around proteins called histones, forming nucleosomes, and the chain of nucleosomes is folded further. DNA with its packaging proteins is called **chromatin**.
+Stretched out, the DNA in one cell would be about 2 m long, and the nucleus is only 5–10 µm across. The DNA is wound around proteins called histones, forming nucleosomes, and the chain of nucleosomes is folded further. DNA with its packaging proteins is called **chromatin**. When the cell is about to divide, the chromosomes condense into short, thick bodies that can be seen under a light microscope.
+
+![DNA drawn at five scales: double helix, nucleosomes, folded chromatin, chromosomes in the nucleus and a condensed X-shaped chromosome](files/dna-packaging.svg)
+
+*DNA at increasing scales. Only seven of the 46 chromosomes are drawn in the nucleus. Not to scale.*
 
 | Structure | Approximate size |
 | --- | --: |
