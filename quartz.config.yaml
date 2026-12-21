@@ -1,0 +1,106 @@
+# yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
+# The whole site configuration. Colours are repeated in theme/styles/_palette.scss.
+configuration:
+  pageTitle: The Invariant
+  pageTitleSuffix: " · The Invariant"
+  enableSPA: true
+  enablePopovers: true
+  prefetch: viewport
+  analytics: null
+  locale: en-US
+  baseUrl: psuryan.com
+  ignorePatterns: [private, templates, .obsidian]
+  theme:
+    fontOrigin: googleFonts
+    cdnCaching: true
+    typography:
+      # Avenir Next comes first on Apple devices, see theme/styles. This is the fallback.
+      header: { name: Nunito Sans, weights: [400, 600, 700], includeItalic: true }
+      body: { name: Nunito Sans, weights: [400, 600, 700], includeItalic: true }
+      code: IBM Plex Mono
+    colors:
+      lightMode:
+        light: "#FAF6EF"
+        lightgray: "#E2D6C3"
+        gray: "#665D51"
+        darkgray: "#221E19"
+        dark: "#221E19"
+        secondary: "#9C4221"
+        tertiary: "#2D5A7B"
+        highlight: "#F3E1D3"
+        textHighlight: "#F3E1D3"
+      darkMode:
+        light: "#1A1612"
+        lightgray: "#3A3229"
+        gray: "#A89C8B"
+        darkgray: "#EFE8DD"
+        dark: "#EFE8DD"
+        secondary: "#E7A07A"
+        tertiary: "#8DB8E8"
+        highlight: "#3A2A20"
+        textHighlight: "#3A2A20"
+  links:
+    markdownLinkResolution: shortest
+    externalLinkIcon: false
+  contentIndex:
+    enableSiteMap: true
+    enableRSS: true
+
+plugins:
+  # reading notes
+  - source: "@quartz-community/created-modified-date"
+    enabled: true
+    options: { defaultDateType: created, priority: [frontmatter, git, filesystem] }
+    order: 10
+  - source: "@quartz-community/syntax-highlighting"
+    enabled: true
+    options: { theme: { light: github-light, dark: github-dark }, keepBackground: false }
+    order: 20
+  - source: "@quartz-community/github-flavored-markdown"
+    enabled: true
+    order: 30
+  - source: "@quartz-community/obsidian-flavored-markdown"
+    enabled: true
+    order: 40
+  - source: "@quartz-community/description"
+    enabled: true
+    order: 70
+  - source: "@quartz-community/latex"
+    enabled: true
+    options: { renderEngine: katex }
+    order: 80
+
+  # what gets written
+  - source: "@quartz-community/content-page"
+    enabled: true
+  - source: "@quartz-community/tag-page"
+    enabled: true
+  - source: "@quartz-community/alias-redirects"
+    enabled: true
+  - source: "@quartz-community/favicon"
+    enabled: true
+  - source: "@quartz-community/og-image"
+    enabled: true
+  - source: "@quartz-community/cname"
+    enabled: true
+
+  # what shows on the page (theme/frame.tsx places these)
+  - source: "@quartz-community/search"
+    enabled: true
+    layout: { position: header, priority: 10 }
+  - source: "@quartz-community/darkmode"
+    enabled: true
+    layout: { position: header, priority: 20 }
+  - source: "@quartz-community/table-of-contents"
+    enabled: true
+    order: 50
+    layout: { position: right, priority: 20 }
+  - source: "@quartz-community/backlinks"
+    enabled: true
+    layout: { position: right, priority: 30 }
+
+layout:
+  byPageType:
+    content: { template: invariant }
+    tag: { template: invariant }
+    "404": { template: invariant }

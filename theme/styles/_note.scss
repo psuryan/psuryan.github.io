@@ -1,0 +1,347 @@
+@use "./mixins" as *;
+
+// Note pages: text column, margin for sidenotes, sidebar.
+.inv[data-kind="note"] .inv-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) $sidebar;
+  gap: 48px;
+  align-items: start;
+  padding-top: 40px;
+  & > main {
+    max-width: 780px;
+  }
+  @media (max-width: 960px) {
+    grid-template-columns: minmax(0, 1fr);
+    & > main {
+      max-width: 780px;
+    }
+  }
+}
+// The first menu link starts where the sidebar starts: the search and dark mode buttons (78px)
+// and the gap before them (24px) take the rest of the sidebar's width.
+@media (min-width: 961px) {
+  .inv[data-kind="note"] .inv-header nav {
+    min-width: calc(#{$sidebar} - 102px);
+  }
+}
+.inv:not([data-kind="home"]) h1.article-title {
+  margin: 0 0 12px;
+  font-size: 40px;
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.inv[data-kind="page"] main {
+  max-width: 640px;
+}
+.note-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-bottom: 32px;
+  font-size: 13px;
+  color: var(--muted);
+  .tag:hover {
+    color: var(--accent);
+  }
+}
+
+// Shared by the page, the hover preview and the search preview.
+a.internal,
+article a.external {
+  color: var(--accent);
+  font-weight: inherit;
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  line-height: inherit;
+  text-decoration: none;
+  border-bottom: 1px dotted var(--accent);
+  &:hover {
+    color: var(--text);
+    background: var(--hl);
+  }
+  &.broken {
+    color: var(--muted);
+    border-bottom-color: var(--border);
+    opacity: 1;
+  }
+}
+article a[role="anchor"],
+article a[data-footnote-ref],
+article a[data-footnote-backref] {
+  border-bottom: 0;
+}
+
+.inv[data-kind="home"] article {
+  font-size: 19px;
+}
+article {
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--text);
+
+  p {
+    margin: 0 0 20px;
+  }
+  h2,
+  h3,
+  h4 {
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--text);
+  }
+  h2 {
+    margin: 40px 0 14px;
+    font-size: 26px;
+  }
+  h3 {
+    margin: 32px 0 10px;
+    font-size: 21px;
+  }
+  ul,
+  ol {
+    padding-left: 1.3em;
+    margin: 0 0 20px;
+  }
+  li {
+    margin: 6px 0;
+    &::marker {
+      color: var(--muted);
+    }
+  }
+  img {
+    @include squircle(16px);
+    max-width: 100%;
+  }
+  // a whole web page shown inside a post, at the height the post gives it
+  iframe.page {
+    display: block;
+    width: 100%;
+    border: 1px solid var(--border);
+    background: #fff;
+    color-scheme: light;
+    @include squircle(16px);
+  }
+  hr {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 40px 0;
+    background: none;
+  }
+  blockquote {
+    margin: 0 0 20px;
+    padding: 0 0 0 20px;
+    border-left: 2px solid var(--border);
+    color: var(--text2);
+  }
+  code {
+    font-size: 0.85em;
+    background: var(--tint);
+    border: 0;
+    @include squircle(7px);
+    padding: 0.1em 0.35em;
+    text-shadow: none;
+  }
+  pre {
+    background: var(--tint);
+    border: 1px solid var(--border);
+    @include squircle(16px);
+    code {
+      background: none;
+    }
+  }
+  td code {
+    white-space: nowrap;
+  }
+  .katex {
+    font-size: 1.08em;
+    color: inherit;
+    text-shadow: none;
+  }
+  .math-display,
+  .math-block {
+    margin: 12px 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    .math-display {
+      border: 0;
+      margin: 0;
+      padding: 0;
+    }
+    // inside the clipped box, so tall symbols are not cut off
+    .katex-display {
+      margin: 0;
+      padding: 12px 0;
+    }
+  }
+}
+
+figure.interactive {
+  margin: 28px 0;
+  padding: 22px;
+  border: 1px solid var(--border);
+  background: var(--tint);
+  @include squircle(22px);
+  iframe {
+    display: block;
+    width: 100%;
+    height: 420px;
+    border: 0;
+  }
+  figcaption {
+    margin-top: 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+    p {
+      margin: 0;
+      font-size: inherit;
+      line-height: inherit;
+    }
+  }
+}
+
+// Footnotes: in the margin on wide screens, at the end of the note elsewhere.
+sup {
+  line-height: 0;
+}
+sup a[data-footnote-ref] {
+  font-size: 12px;
+  color: var(--accent);
+}
+.sidenote {
+  display: none;
+}
+.sidenote-p {
+  display: inline;
+  & + .sidenote-p {
+    display: block;
+    margin-top: 8px;
+  }
+}
+section.footnotes,
+section[data-footnotes] {
+  margin-top: 48px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 15px;
+  color: var(--text2);
+  h2 {
+    @include eyebrow;
+  }
+}
+@media #{$margin-notes} {
+  .inv[data-kind="note"] {
+    .sidenote {
+      display: block;
+      float: right;
+      clear: right;
+      width: 220px;
+      margin: 4px -260px 16px 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .sidenote-number {
+      font-size: 12px;
+      color: var(--accent);
+    }
+    section.footnotes,
+    section[data-footnotes] {
+      display: none;
+    }
+    blockquote .sidenote,
+    li .sidenote {
+      margin-right: -260px;
+    }
+  }
+}
+
+// Sidebar
+.inv-body > aside {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  font-size: 16px;
+  line-height: 1.45;
+  @media (min-width: 961px) {
+    position: sticky;
+    top: 24px;
+  }
+  .eyebrow {
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  .maps a {
+    display: block;
+    padding: 4px 0;
+    color: var(--text2);
+    &[aria-current] {
+      font-weight: 600;
+      color: var(--text);
+    }
+    &:hover {
+      color: var(--accent);
+    }
+  }
+  .toc h3,
+  .backlinks h3 {
+    @include eyebrow;
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+  .toc h3 {
+    font-size: 0;
+    &::before {
+      content: "On this page";
+      font-size: 13px;
+    }
+  }
+  .toc {
+    overflow: visible;
+    .fold {
+      display: none;
+    }
+    ul.toc-content a {
+      color: var(--text2);
+      opacity: 1;
+      transition: color 0.2s;
+      &:hover {
+        color: var(--accent);
+      }
+      &.in-view {
+        color: var(--text);
+      }
+    }
+  }
+  .toc ul,
+  .backlinks ul {
+    margin: 0;
+    max-height: none;
+    overflow: visible;
+    mask-image: none;
+    li {
+      padding: 4px 0;
+      &.overflow-end {
+        display: none;
+      }
+    }
+  }
+  .backlinks a.internal {
+    border-bottom: 0;
+  }
+}
+
+@media #{$phone} {
+  .inv:not([data-kind="home"]) h1.article-title {
+    font-size: 32px;
+  }
+  article {
+    font-size: 17px;
+  }
+  figure.interactive {
+    padding: 14px;
+  }
+}

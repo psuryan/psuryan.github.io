@@ -1,0 +1,17 @@
+// Squircle where the browser can draw one (Chrome, Edge), rounded corners elsewhere.
+@mixin squircle($r) {
+  border-radius: $r;
+  corner-shape: squircle;
+}
+@mixin eyebrow {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+$phone: "(max-width: 700px)";
+$margin-notes: "(min-width: 1440px)";
+$sidebar: 280px;

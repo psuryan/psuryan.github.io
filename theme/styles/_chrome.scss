@@ -1,0 +1,296 @@
+@use "./mixins" as *;
+
+// Header, footer and homepage.
+html {
+  width: auto;
+  background: var(--bg);
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  text-shadow: var(--press-soft);
+  -webkit-font-smoothing: antialiased;
+}
+.page[data-frame="invariant"] {
+  max-width: none;
+  & > #quartz-body {
+    display: block;
+    padding: 0;
+    margin: 0;
+  }
+}
+.inv {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+
+  p,
+  ul,
+  li,
+  a {
+    color: inherit;
+    font-weight: inherit;
+  }
+  h1,
+  h2,
+  h3,
+  a,
+  nav {
+    text-shadow: var(--press);
+  }
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    @include squircle(8px);
+  }
+}
+// "html" outranks the fallback font a plugin stylesheet sets on headings.
+html :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font);
+}
+.eyebrow {
+  @include eyebrow;
+}
+.skip {
+  position: absolute;
+  left: -9999px;
+  &:focus {
+    left: 16px;
+    top: 8px;
+    z-index: 10;
+    background: var(--surface);
+    padding: 8px 12px;
+  }
+}
+.chip {
+  border: 1px solid var(--border);
+  background: var(--tint);
+  @include squircle(10px);
+  padding: 1px 8px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text2);
+}
+
+.inv-header,
+.inv-body,
+.inv-footer > div {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-left: 32px;
+  padding-right: 32px;
+  box-sizing: border-box;
+}
+.inv[data-kind="home"],
+.inv[data-kind="page"] {
+  .inv-header,
+  .inv-body,
+  .inv-footer > div {
+    max-width: 1184px;
+  }
+}
+
+.inv-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  padding-top: 24px;
+  font-size: 15px;
+
+  // not every link: the search results and their preview live in the header too
+  .inv-path a,
+  nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--muted);
+    &:hover {
+      color: var(--accent);
+    }
+  }
+  .inv-path {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 10px;
+    flex: 1 1 280px;
+    min-width: 0;
+  }
+  .inv-path a.wordmark {
+    color: var(--text);
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: -0.01em;
+  }
+  .sep {
+    color: var(--border);
+  }
+  nav {
+    display: flex;
+    gap: 24px;
+    a[aria-current] {
+      color: var(--text);
+    }
+  }
+  .inv-tools {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-right: -12px;
+  }
+}
+
+.inv-body {
+  flex: 1;
+  padding-top: 56px;
+  padding-bottom: 80px;
+}
+
+.inv-footer {
+  border-top: 1px solid var(--border);
+  background: var(--tint);
+  font-size: 13px;
+  color: var(--muted);
+  & > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 32px;
+    justify-content: space-between;
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+  }
+  a {
+    color: var(--accent);
+    &:hover {
+      color: var(--text);
+    }
+  }
+}
+
+.inv[data-kind="home"] {
+  h1.article-title {
+    margin: 0 0 12px;
+    font-size: 52px;
+    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .tagline {
+    margin: 0;
+    max-width: 640px;
+    font-size: 21px;
+    line-height: 1.5;
+    color: var(--text2);
+    b {
+      font-weight: 600;
+      color: var(--text);
+    }
+    i,
+    [lang="sa"] {
+      color: var(--muted);
+    }
+  }
+  main > section {
+    margin-top: 56px;
+  }
+  #graph {
+    margin-top: 64px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+  }
+  .eyebrow {
+    margin-bottom: 22px;
+  }
+  .inv-graph {
+    height: 340px;
+    background: var(--tint);
+    @include squircle(22px);
+  }
+}
+.recent {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(320px, 40%)), 1fr));
+  gap: 32px 56px;
+  li {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+  }
+  a.internal {
+    font-size: 19px;
+  }
+  p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--text2);
+  }
+  time {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .chips {
+    display: flex;
+    gap: 8px;
+  }
+}
+
+.inv-graph {
+  position: relative;
+  box-sizing: border-box;
+  height: 200px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  @include squircle(18px);
+  overflow: hidden;
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    touch-action: pan-y;
+  }
+}
+
+@media #{$phone} {
+  .inv-header,
+  .inv-body,
+  .inv-footer > div {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .inv-header {
+    padding-top: 12px;
+    gap: 0 16px;
+    .inv-path {
+      flex-basis: 100%;
+    }
+    nav {
+      flex: 1;
+      gap: 20px;
+    }
+  }
+  .inv-body {
+    padding-top: 32px;
+  }
+  .inv[data-kind="home"] h1.article-title {
+    font-size: 40px;
+  }
+  .inv[data-kind="home"] .tagline {
+    font-size: 19px;
+  }
+}

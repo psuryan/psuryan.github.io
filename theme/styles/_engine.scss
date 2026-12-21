@@ -1,0 +1,189 @@
+@use "./mixins" as *;
+
+// The engine's own widgets, restyled: search, dark mode, hover previews.
+.inv-tools {
+  .search {
+    min-width: 0;
+    max-width: none;
+    flex: none;
+  }
+  .search > .search-button,
+  .darkmode {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+    &:hover {
+      color: var(--accent);
+    }
+  }
+  .search-button p {
+    display: none;
+  }
+  .search-button svg,
+  .darkmode svg {
+    position: static;
+    width: 18px;
+    height: 18px;
+    min-width: 0;
+    margin: 0;
+  }
+  .search-button svg .search-path {
+    stroke: currentColor !important;
+    stroke-width: 1.5px;
+  }
+  // Outline sun and moon in place of the engine's solid ones.
+  .darkmode svg {
+    display: none !important;
+  }
+  .darkmode::before {
+    content: "";
+    width: 18px;
+    height: 18px;
+    background: currentColor;
+    mask: var(--mode-icon) center / contain no-repeat;
+  }
+}
+:root {
+  --mode-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8'%3E%3Cpath d='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z'/%3E%3C/svg%3E");
+}
+:root[saved-theme="dark"] {
+  --mode-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/%3E%3C/svg%3E");
+}
+
+.search .search-container {
+  text-shadow: none;
+  .search-space .search-prompt > input {
+    @include squircle(18px);
+    background: var(--surface);
+    border-color: var(--border);
+    box-shadow: 0 8px 24px var(--shadow);
+    margin-bottom: 14px;
+  }
+  .search-space .search-prompt > .search-layout,
+  .search-space > .search-preview {
+    background: var(--surface);
+    border-color: var(--border);
+    box-shadow: 0 8px 24px var(--shadow);
+    border-radius: 18px;
+    overflow: hidden;
+  }
+  .result-card:hover,
+  .result-card:focus,
+  .result-card.focus {
+    background: var(--tint);
+  }
+  .highlight {
+    background: var(--hl);
+    color: inherit;
+  }
+}
+
+.popover {
+  text-shadow: none;
+  & > .popover-inner {
+    width: 26rem;
+    max-height: 18rem;
+    padding: 18px 22px;
+    background: var(--surface);
+    border-color: var(--border);
+    @include squircle(22px);
+    box-shadow: 0 8px 24px var(--shadow);
+    font-family: var(--font);
+    h1.article-title {
+      margin: 0 0 8px;
+      font-size: 18px;
+      line-height: 1.3;
+      font-weight: 600;
+    }
+    .note-meta {
+      margin-bottom: 12px;
+    }
+    article,
+    article p {
+      font-size: 15px;
+      line-height: 1.55;
+    }
+    h2 {
+      font-size: 17px;
+      margin: 16px 0 8px;
+    }
+    .sidenote {
+      display: none;
+    }
+    figure.interactive {
+      display: none;
+    }
+  }
+}
+
+// Label and folder listings: titles and labels only, no dates.
+ul.section-ul {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  li.section-li {
+    margin: 0 0 10px;
+    list-style: none;
+    &::marker {
+      content: "";
+    }
+  }
+  .section {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 16px;
+  }
+  .section > .meta {
+    display: none;
+  }
+  .section .desc > h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .section > ul.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+    li {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      &::before,
+      &::marker {
+        content: none;
+      }
+    }
+    a {
+      border: 0;
+      text-decoration: none;
+      background: none;
+      color: inherit;
+    }
+  }
+}
+
+// collapsible answers, written as <details><summary>…</summary>
+article details {
+  margin: -0.4rem 0 1.8rem;
+}
+article summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+article details[open] > summary {
+  margin-bottom: 0.6rem;
+}

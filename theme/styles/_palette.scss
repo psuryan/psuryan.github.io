@@ -1,0 +1,36 @@
+// The approved "warm" palette. Figures receive the same names.
+:root {
+  --bg: #faf6ef;
+  --surface: #fffdf9;
+  --tint: #f2e9da;
+  --border: #e2d6c3;
+  --text: #221e19;
+  --text2: #423b33;
+  --muted: #665d51;
+  --accent: #9c4221;
+  --accent2: #2d5a7b;
+  --hl: #f3e1d3;
+  --shadow: rgba(0, 0, 0, 0.1);
+  --font: "Avenir Next", "Nunito Sans", "Helvetica Neue", sans-serif;
+  --press: 0 1px 0 rgba(255, 255, 255, 0.95), 0 -1px 0 rgba(0, 0, 0, 0.1);
+  --press-soft: 0 1px 0 rgba(255, 255, 255, 0.8);
+  --titleFont: var(--font);
+  --headerFont: var(--font);
+  --bodyFont: var(--font);
+}
+
+:root[saved-theme="dark"] {
+  --bg: #1a1612;
+  --surface: #221d18;
+  --tint: #2b241c;
+  --border: #3a3229;
+  --text: #efe8dd;
+  --text2: #d4cabb;
+  --muted: #a89c8b;
+  --accent: #e7a07a;
+  --accent2: #8db8e8;
+  --hl: #3a2a20;
+  --shadow: rgba(0, 0, 0, 0.45);
+  --press: 0 -1px 0 rgba(0, 0, 0, 0.75), 0 1px 0 rgba(255, 255, 255, 0.07);
+  --press-soft: 0 -1px 0 rgba(0, 0, 0, 0.5);
+}
