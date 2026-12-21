@@ -392,11 +392,21 @@ section[data-footnotes] {
 
 // on paper, keep a drawing, table or code block on one page, and a caption with its drawing
 @media print {
+  @page {
+    margin: 14mm 14mm 16mm;
+  }
   .page article {
+    font-size: 10.5pt;
+    line-height: 1.45;
+    pre,
+    code {
+      font-size: 8.5pt;
+    }
     img,
     table,
     pre,
     .katex-display,
+    .callout,
     p:has(> em:only-child) {
       break-inside: avoid;
     }
@@ -411,11 +421,31 @@ section[data-footnotes] {
       object-position: left;
       min-width: 0;
     }
-    .el-p:has(> p > .image-embed:only-child),
-    p:has(> img:only-child),
+    // keep a heading, and a figure, together with what follows: the empty block needs room on
+    // the same page and then gives the room back, so neither is left alone at the foot of a page
     h2,
-    h3 {
+    h3,
+    h4,
+    p:has(> img:only-child) {
+      break-inside: avoid;
       break-after: avoid;
+      &::after {
+        content: "";
+        display: block;
+        height: 28mm;
+        margin-bottom: -28mm;
+      }
+    }
+    // questions print with their answers
+    .callout.is-collapsed .callout-content > * {
+      height: auto;
+    }
+    .callout.is-collapsed .callout-content {
+      padding-top: 1.1rem;
+      padding-bottom: 0.6rem;
+    }
+    .callout .fold-callout-icon {
+      display: none;
     }
   }
 }
