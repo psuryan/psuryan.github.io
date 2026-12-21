@@ -8,12 +8,12 @@
   align-items: start;
   padding-top: 40px;
   & > main {
-    max-width: 780px;
+    max-width: 920px;
   }
   @media (max-width: 960px) {
     grid-template-columns: minmax(0, 1fr);
     & > main {
-      max-width: 780px;
+      max-width: 920px;
     }
   }
 }
@@ -124,6 +124,15 @@ article {
     display: block;
     width: 100%;
     max-width: 640px;
+  }
+  // a drawing named *-wide.svg fills the column, and scrolls sideways where the column is too narrow to read it
+  p:has(> img[src$="-wide.svg"]),
+  p:has(> .image-embed > img[src$="-wide.svg"]) {
+    overflow-x: auto;
+  }
+  img[src$="-wide.svg"] {
+    max-width: none;
+    min-width: 860px;
   }
   // an italic line right under an image is its caption (the engine puts each paragraph in .el-p)
   .el-p:has(> p > .image-embed:only-child) {

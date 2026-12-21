@@ -552,7 +552,7 @@ The steps above fit together as follows when a cell responds to a signal, such a
 
 The next drawing shows the same steps in order of time. Three of its terms are new: nascent pre-mRNA is RNA that is still being made, polyadenylation is the addition of the poly-A tail, and a polypeptide is a chain of amino acids.
 
-![Sequence diagram from a cell signal to a functional protein, with eight participants: cell signal or receptor, transcription factors, nuclear DNA and promoter, RNA polymerase II, RNA processing machinery, nuclear pore, cytoplasmic ribosome and charged tRNA](files/dna-signal-sequence.svg)
+![Sequence diagram from a cell signal to a functional protein, with eight participants: cell signal or receptor, transcription factors, nuclear DNA and promoter, RNA polymerase II, RNA processing machinery, nuclear pore, cytoplasmic ribosome and charged tRNA](files/dna-signal-sequence-wide.svg)
 
 *Sequence diagram from a signal to a protein. Time runs from top to bottom.*
 
