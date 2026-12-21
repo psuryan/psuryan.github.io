@@ -3,7 +3,7 @@ title: "Single-cell RNA sequencing"
 date: 2023-06-15
 ---
 
-A tissue contains many types of cells, and different types use different genes. One way to see which genes a cell is using is to count its messenger RNA, the copies it makes of those genes. If we grind up a piece of tissue and measure all of its RNA together, we get an average over all the cells, and a rare cell type can go unnoticed. Single-cell RNA sequencing counts the RNA of each cell separately.
+Nearly all the cells in a body carry the same genes, but each cell type transcribes a different set of them into RNA, and in different amounts. A gene that is being transcribed is said to be **expressed**. The number of messenger RNA (mRNA) molecules from a gene in a cell is a measure of how strongly the cell expresses it. If we grind up a piece of tissue and measure all of its RNA together, we get the average expression over all the cells, and a rare cell type can go unnoticed. Single-cell RNA sequencing estimates the number of mRNA molecules from each gene in each cell.
 
 Thousands of cells are sequenced together, since preparing and sequencing them one at a time would be slow and expensive. We therefore need a way to tell which cell each piece of RNA came from. A single cell also contains very little RNA, so it is converted to DNA and copied many times before sequencing, and we need a way to avoid counting the copies as separate molecules.
 
@@ -36,7 +36,7 @@ A second label, the **unique molecular identifier** (UMI), is attached to each m
 
 ## Genes and messenger RNA
 
-A gene is a region of DNA that the cell can copy into RNA, a process called **transcription**. A cell transcribes many genes at once and can make many copies of the same message. Most mature messenger RNA (mRNA) molecules in human cells end in a tail of repeated adenines, written AAAAA, which is where the assay attaches its label.
+A gene is a region of DNA that the cell can copy into RNA, a process called **transcription**. A cell transcribes many genes at once and can make many RNA molecules from the same gene. Most mature mRNA molecules in human cells end in a tail of repeated adenines, written AAAAA, which is where the assay attaches its label.
 
 The RNA molecules present in a cell at a given time are its **transcriptome**. This assay mainly samples RNA with a poly-A tail. How much of an RNA is present depends on how fast it is made and how fast it breaks down, so a count cannot be read as a rate of transcription. It also says little directly about the amount of protein.
 
@@ -105,7 +105,7 @@ All primers on a bead share a cell barcode. When one cell and one bead share a d
 
 The UMI varies from primer to primer. Within one cell and gene, it separates distinct captured molecules from copies made later, although two molecules occasionally receive the same UMI.
 
-The run of T bases (**poly-T**) pairs with the A bases in the RNA tail, so the same kind of primer can capture messages from many different genes.
+The run of T bases (**poly-T**) pairs with the A bases in the RNA tail, so the same kind of primer can capture mRNA from many different genes.
 
 ## Lysis and reverse transcription
 
