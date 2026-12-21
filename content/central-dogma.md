@@ -183,7 +183,7 @@ The **genome** is all of the DNA in a cell. In human cells almost all of it is i
 
 Most human cells have 46 chromosomes, 23 from the mother and 23 from the father. They form pairs. In 22 of the pairs, both members carry the same genes in the same order. These chromosomes are numbered 1 to 22 and called **autosomes**. The last pair are the sex chromosomes, usually XX or XY.
 
-One set of 23 is called **haploid** and has about 3.1 billion base pairs. A cell with both sets is **diploid** and has about 6.3 billion base pairs, or 12.6 billion nucleotides, since each base pair has two. The reference genome lists 24 different chromosomes because it includes both X and Y. Mitochondria, the parts of the cell that supply most of its energy, have their own small DNA molecule, which is not included in these numbers.
+One set of 23 is called **haploid** and has about 3.1 billion base pairs. A cell with both sets is **diploid** and has about 6.3 billion base pairs, or 12.6 billion nucleotides, since each base pair has two. In a program, one set is therefore best thought of as 23 separate strings of different lengths, and a gene as an interval in one of them. The reference genome lists 24 different chromosomes because it includes both X and Y. Mitochondria, the parts of the cell that supply most of its energy, have their own small DNA molecule, which is not included in these numbers.
 
 ![The 24 human chromosomes drawn to scale with their banding patterns, from 249 million base pairs for chromosome 1 to 47 million for chromosome 21](files/dna-chromosome-lengths.svg)
 
@@ -313,7 +313,13 @@ The polymerase reads the template from its 3′ end towards its 5′ end, and th
 
 The RNA is complementary to the template strand, so it has the same sequence as the other strand, with U in place of T. That is why the other strand is called the **coding strand**, although it is not the one that is read.
 
-If the polymerase read the other strand instead, it would have to move in the opposite direction, and the RNA would be `UUAAGCCAU`. This is a different sequence, and in this case it has no start codon. The cell does not pick a strand at random. The promoter determines where the polymerase starts and which way it faces, and so which strand is the template. Different genes on the same chromosome can have their templates on different strands.
+If the polymerase read the other strand instead, it would have to move in the opposite direction, and the RNA would be `UUAAGCCAU`. This is a different sequence, and in this case it has no start codon.
+
+![The upper strand of the made-up gene used as the template. RNA polymerase moves from right to left and the RNA reads UUAAGCCAU from its 5 prime end](files/dna-other-strand.svg)
+
+*The same gene with the other strand as the template.*
+
+The cell does not pick a strand at random. The promoter determines where the polymerase starts and which way it faces, and so which strand is the template. Different genes on the same chromosome can have their templates on different strands.
 
 ```python
 def transcribe(template):  # written 5' to 3'
@@ -353,9 +359,47 @@ len(mrna)  # 628
 
 The poly-A tail is not part of the gene, so it is missing from `mrna`.
 
-Both introns of HBB start with GU and end with AG, as most human introns do. These pairs of letters are much too common to mark an intron by themselves. GU occurs 87 times in this RNA alone. The spliceosome also depends on the letters around them and on other signals in the RNA.
+Splicing changes only the RNA. The gene in the DNA keeps all of its 1,608 base pairs, introns included, and can be transcribed again.
 
-Many genes can be spliced in more than one way. An exon may be included in one mRNA and left out of another, so one gene can give several different proteins. There are exceptions in the other direction too. Some genes have no introns, and some RNAs never become mRNA because the RNA itself is the product.
+### Recognizing introns
+
+Introns are not fixed separators, like the special tokens that mark the beginning and end of a sentence in a language model. They are stretches of sequence, as exons are, and they differ in length and in content from one to the next. No fixed word marks where an intron begins or ends. The spliceosome recognizes them by several short signals together:
+
+![An intron in RNA begins with GU, contains a branch point A followed by a stretch rich in U and C, and ends with AG](files/dna-intron-signals.svg)
+
+*The signals in a typical human intron. The distances are not to scale.*
+
+Most human introns begin with GU and end with AG. Somewhat before the end is an A called the **branch point**, to which the front end of the intron is joined while it is being cut out. Between the branch point and the final AG there is usually a stretch made up mostly of U and C. In the two introns of HBB, 16 and 17 of the 20 bases just before the final AG are U or C.
+
+GU and AG alone would be useless as markers, because they are everywhere:
+
+```python
+starts = [i for i in range(len(pre_mrna)) if pre_mrna[i:i+2] == "GU"]
+ends = [i for i in range(len(pre_mrna)) if pre_mrna[i:i+2] == "AG"]
+
+len(starts), len(ends)                              # (87, 81)
+sum(e - s >= 60 for s in starts for e in ends)      # 3114
+```
+
+Counting only pairs that are at least 60 bases apart, there are 3,114 ways to choose a GU and a later AG in this one RNA, and two of them are the real introns. The other signals, the bases around them and proteins that bind to the exons narrow the choice down. The signals also vary from one intron to the next, so finding introns is closer to recognizing a statistical pattern than to searching for a word.
+
+### Differences between exons and introns
+
+Exons and introns also differ on average, which a program can use to tell them apart. The clearest difference is length:
+
+![Histograms on a logarithmic scale of the lengths of human exons and introns. Exons cluster around a median of 133 bases, introns are spread widely around a median of 1,554](files/dna-exon-intron-lengths.svg)
+
+*Lengths of the 201,090 exons and 182,028 introns in the same set of 19,062 genes. The heights show the share of exons or introns in each interval.*
+
+Nearly 80% of exons are between 50 and 250 bases long. Introns are spread from under a hundred bases to more than a million, and 61% are longer than 1,000. A typical gene is therefore mostly intron. If a gene had five exons of 200 bases and four introns of 5,000, its first RNA copy would have 21,000 bases and its mRNA, before the tail is added, only 1,000.
+
+The composition differs too. In HBB, 51% of the bases in the exons are G or C, but only 33% of those in the introns. Coding sequence also has a pattern that repeats every three bases, because it is read in groups of three and some of these groups are used more often than others. Introns do not have this pattern.
+
+None of these differences is reliable for a single stretch of sequence, since the two groups overlap. Saying whether a given stretch looks more like an exon or an intron is also the easier problem. Finding the exact base where one ends and the other begins is harder, and an error of a single base there can ruin the protein, as the section on codons shows.
+
+### Alternative splicing and exceptions
+
+Many genes can be spliced in more than one way. An exon may be included in one mRNA and left out of another, so one gene can give several different proteins. There are exceptions in the other direction too. About 5% of the genes in the set above have no introns, and some RNAs never become mRNA because the RNA itself is the product.
 
 The finished mRNA leaves the nucleus through a **nuclear pore**, a channel in the membrane around the nucleus. From here on everything happens outside the nucleus.
 
@@ -400,7 +444,7 @@ An mRNA has no spaces or commas between codons, so the result depends on where t
 
 *The three reading frames of the made-up sequence. Faded bases are not part of a complete codon.*
 
-The **start codon**, AUG, solves this. Translation usually starts at an AUG near the beginning of the mRNA, and this fixes how all the following letters are divided into groups. AUG also stands for methionine, so new proteins start with methionine.
+The **start codon**, AUG, solves this. The ribosome usually attaches near the cap and moves along the untranslated region until it meets an AUG. Translation starts there, and this fixes how all the following letters are divided into groups. AUG also stands for methionine, so new proteins start with methionine.
 
 The reading frame explains why some mutations do more harm than others. Changing one letter affects one codon at most, and sometimes the new codon even stands for the same amino acid. Inserting or deleting one letter shifts the frame and changes every codon after it:
 
@@ -480,7 +524,7 @@ Most single mistakes do little harm. The table shows why the error rate still ha
 
 ### The source of the amino acids
 
-The mRNA determines the order of the amino acids but does not supply them. They are already in the cell when translation starts, and they come from three places. Proteins in food are broken down into amino acids in the stomach and intestine, which pass into the blood and are brought into cells by transport proteins in the cell membrane. The cell also breaks down its own old proteins and uses their amino acids again. And it can make some amino acids from other molecules. Humans cannot make nine of the 20 in sufficient amounts, and these essential amino acids have to come from food.
+The mRNA determines the order of the amino acids but does not supply them. They are already in the cell when translation starts, and they come from three places. Proteins in food are broken down into amino acids in the stomach and intestine, which pass into the blood and are brought into cells by transport proteins in the cell membrane. The cell also breaks down its own old proteins and uses their amino acids again. And it can make some amino acids from other molecules. Humans cannot make nine of the 20 in sufficient amounts, and these essential amino acids have to come from food. That is why we need protein in the diet even though our cells make their own proteins. The protein we eat is not used as it is. It supplies the parts.
 
 ### Folding and finishing
 
@@ -515,7 +559,7 @@ Each step has its own machinery and its own place in the cell:
 | Translation | Ribosomes, tRNA and other factors | Cytosol, or surface of the endoplasmic reticulum |
 | Folding and finishing | Chaperones and enzymes | Depends on the protein |
 
-No single part of the cell is in charge of all this. A ribosome does not choose which gene is used. It translates the mRNAs that reach it. Which mRNAs exist depends on the transcription factors, and these are proteins too, made from genes of their own. Not every gene waits for a signal, either. Many are transcribed all the time because every cell needs their products.
+No single part of the cell is in charge of all this. A ribosome does not choose which gene is used. It translates the mRNAs that reach it. When blood sugar rises, for example, certain cells in the pancreas transcribe the insulin gene more often, and their ribosomes make more insulin because there is more insulin mRNA. Which mRNAs exist depends on the transcription factors, and these are proteins too, made from genes of their own. Not every gene waits for a signal, either. Many are transcribed all the time because every cell needs their products.
 
 ## Numbers of mRNA and protein molecules
 
@@ -540,6 +584,8 @@ The model assumes that the rates are constant. In real cells many genes are tran
 ## Exceptions and limits
 
 Information does not only pass from DNA to RNA. Some viruses, such as HIV, carry an enzyme called reverse transcriptase that copies RNA into DNA, and others copy RNA into RNA. Neither breaks the central dogma. Crick's claim was about protein: once sequence information is in a protein, it cannot get out again into DNA, RNA or another protein.
+
+Not every cell has exactly the same DNA. The B cells of the immune system are the best-known exception. While a B cell develops, it cuts pieces out of its antibody genes and joins the remaining ones in a new combination. Unlike splicing, this changes the DNA itself, and it is permanent. Each B cell ends up with its own version of these genes, which is how the body can make a huge variety of antibodies from a limited number of gene segments.
 
 The Python code is simpler than a cell in several ways. Ribosomes do not always start at the first AUG. Mitochondria use a slightly different table, in which UGA stands for tryptophan and not for stop. Sequence databases usually write mRNA with T instead of U, and then `translate` finds no AUG and returns an empty string.
 
