@@ -32,13 +32,13 @@ The sugar has five carbon atoms, numbered 1′ to 5′. The prime mark distingui
 
 *The bases. A and G have two rings, the others have one. The line at the bottom of each is the bond to the 1′ carbon of the sugar.*
 
-When nucleotides are joined, the phosphate of one is bonded to the 3′ carbon of the one before it. The result is a long **backbone** of alternating sugars and phosphates, with one base sticking out from each sugar. The backbone looks the same everywhere, so the only thing that distinguishes one piece of DNA from another is the order of its bases. That order is the **sequence**.
+When nucleotides are joined, the phosphate of one is also bonded to the oxygen on the 3′ carbon of the one before it. The link through the phosphate, from the 3′ oxygen of one sugar to the 5′ oxygen of the next, is called a **phosphodiester bond**. The result is a long **backbone** of alternating sugars and phosphates, with one base sticking out from each sugar. The backbone looks the same everywhere, so the only thing that distinguishes one piece of DNA from another is the order of its bases. That order is the **sequence**.
 
 Every nucleotide is attached the same way round. The two ends of the chain are therefore different. At one end is a 5′ carbon that is not linked to another nucleotide, and at the other end a 3′ carbon. The ends are called 5′ and 3′ after them. This gives the chain a direction, in the way that text has one. Sequences are written from the 5′ end to the 3′ end unless something else is stated, and `ATG` and `GTA` are different sequences.
 
 RNA is built in the same way, with two differences. Its sugar is ribose, which has an OH group on the 2′ carbon where deoxyribose has only a hydrogen atom, and it has the base uracil (U) in place of thymine.
 
-The sizes are easy to work out from the sequence. With four possible letters, each position can hold at most $\log_2 4 = 2$ bits. In the double helix described below, neighboring letters are 0.34 nm apart, where a nanometer (nm) is a millionth of a millimeter. A sequence of $n$ letters therefore has
+A single nucleotide is roughly 1 nm across. A nanometer (nm) is a billionth of a meter, or a millionth of a millimeter. The length of a whole piece of DNA is easy to work out from its sequence. With four possible letters, each position can hold at most $\log_2 4 = 2$ bits. In the double helix described below, neighboring letters are 0.34 nm apart. A sequence of $n$ letters therefore has
 
 $$
 \text{information} \le 2n \text{ bits}, \qquad \text{length} = 0.34\, n \text{ nm}
@@ -48,7 +48,7 @@ One millimeter of DNA is about 2.9 million letters, or 735 kB. The information i
 
 ## Base pairs
 
-DNA normally consists of two chains, called strands, wound around each other. The bases point inwards and hold the strands together in pairs. A always pairs with T, and G always pairs with C.
+DNA normally consists of two chains, called strands, wound around each other. The double helix is 2 nm wide and makes one full turn about every 10.5 base pairs, or 3.6 nm. The bases point inwards and hold the strands together in pairs. A always pairs with T, and G always pairs with C.
 
 The reason is the shape of the bases. A and T can form two hydrogen bonds with each other, and G and C can form three. The widths also have to fit. Each pair combines a base with two rings and a base with one ring, so all pairs are equally wide. Two large bases would not fit between the backbones, and two small ones would leave a gap.
 
@@ -279,11 +279,11 @@ $$
 t = \frac{L}{2 n v}
 $$
 
-In human cells $v$ is about 50 base pairs per second. From a single origin, chromosome 1 with its 249 million base pairs would take 29 days. Cells copy the whole genome in about 8 hours, so chromosome 1 needs at least 86 origins. The real number is much higher, partly because the origins do not all start at the same time.
+In human cells $v$ is about 50 base pairs per second. From a single origin, chromosome 1 with its 249 million base pairs would take 29 days. Cells copy the whole genome in about 8 hours, a period called the **S phase**, so chromosome 1 needs at least 86 origins. The real number is much higher, partly because the origins do not all start at the same time.
 
 ### Chromosomes during cell division
 
-After replication, the two copies of a chromosome stay attached to each other at a region called the **centromere**. While they are attached they are called **sister chromatids**, and together they still count as one chromosome. When the cell is about to divide, the chromatids condense into short, thick bodies. Their arms can move apart while the centromere holds them together, and the chromosome then looks like an X. During the division the sister chromatids are pulled apart, and one goes to each new cell.
+After replication, the two copies of a chromosome stay attached to each other at a region called the **centromere**. While they are attached they are called **sister chromatids**, and together they still count as one chromosome. When the cell is about to divide, the chromatids condense into short, thick bodies. Their arms can move apart while the centromere holds them together, and the chromosome then looks like an X. In the division of the nucleus, called **mitosis**, the sister chromatids are pulled apart, and one goes to each new cell.
 
 ![One chromosome, the same chromosome with two sister chromatids joined at the centromere, its X shape during cell division, and one chromosome in each of two cells](files/dna-replication.svg)
 
@@ -303,7 +303,7 @@ The numbers for a human cell are:
 
 Replication copies the whole genome once. **Transcription** copies one gene into RNA, and can do so again and again. For protein-coding genes the work is done by an enzyme called **RNA polymerase II**.
 
-The polymerase binds at the promoter, separates the two DNA strands over a short stretch, and moves along the gene. It reads only one of the two strands, the **template strand**. For each base it passes, it takes a loose RNA nucleotide with the matching base from its surroundings and adds it to the end of the growing RNA. Opposite an A in the DNA it adds a U. The DNA closes again behind it and is not changed.
+The polymerase binds at the promoter, separates the two DNA strands over a short stretch, and moves along the gene. It reads only one of the two strands, the **template strand**. For each base it passes, it takes a loose RNA building block with the matching base from its surroundings and adds it to the end of the growing RNA. These building blocks are nucleotides with three phosphates, called ribonucleoside triphosphates. Opposite an A in the DNA it adds a U. The DNA closes again behind it and is not changed.
 
 The polymerase reads the template from its 3′ end towards its 5′ end, and the RNA is built from its 5′ end to its 3′ end. For a made-up gene of nine bases:
 
@@ -345,9 +345,9 @@ In human cells the RNA is not ready to use when it comes off the DNA. The first 
 
 The cap and the tail protect the RNA from being broken down and help it to be translated.
 
-![A gene with three exons and two introns is transcribed into pre-mRNA, and the introns are removed to give mRNA with a cap and a poly-A tail](files/dna-splicing.svg)
+![DNA with three exons and two introns is transcribed by RNA polymerase II into pre-mRNA. The spliceosome removes the introns, and the mature mRNA with a 5 prime cap and a poly-A tail leaves through a nuclear pore complex into the cytoplasm](files/dna-splicing.svg)
 
-*RNA processing for a gene with three exons. Capping and the addition of the poly-A tail are not drawn separately.*
+*From DNA to a finished mRNA, for a gene with three exons.*
 
 In code, splicing keeps some intervals of the string and joins them. For HBB:
 
@@ -467,7 +467,7 @@ len(protein)         # 147
 protein[:10]         # MVHLTPEEKS
 ```
 
-The numbers can be checked against each other. A protein of 147 amino acids needs $3 \times 147 = 441$ bases, plus 3 for the stop codon, which gives the 444 bases of coding sequence. The mRNA has 628 because it also contains the untranslated regions.
+The numbers can be checked against each other. A protein of 147 amino acids needs $3 \times 147 = 441$ bases, plus 3 for the stop codon, which gives the 444 bases of coding sequence. The mRNA has 628 because it also contains the untranslated regions. In the same way, a protein of 900 amino acids needs 2,700 bases plus 3 for the stop codon, and its mRNA is longer still.
 
 Small mistakes in the earlier steps give a wrong protein, and again no error message:
 
@@ -491,7 +491,7 @@ The code also shows why the DNA sequence cannot be worked out from the protein. 
 
 In the program, the genetic code is a table in memory. In a cell there is no such table, and an amino acid cannot recognize a codon by itself. The connection is made by a small RNA molecule called **transfer RNA** (tRNA). One end of it has three bases, the **anticodon**, that pair with a codon. The other end carries the amino acid that belongs to that codon.
 
-The mRNA is read by a **ribosome**, a large machine made of RNA and proteins. It works in a cycle:
+The mRNA is read by a **ribosome**, a large machine made of proteins and its own kind of RNA, ribosomal RNA. It works in a cycle:
 
 1. The ribosome starts at the start codon, with a tRNA that carries methionine.
 2. A tRNA whose anticodon pairs with the next codon binds next to it.
@@ -502,9 +502,9 @@ The mRNA is read by a **ribosome**, a large machine made of RNA and proteins. It
 
 *Translation of the made-up sequence. The anticodons are written from 3′ to 5′, so that they line up with the codons.*
 
-The next drawing shows the same events in order of time, from top to bottom. Each vertical line is one of the molecules involved, and each arrow shows what one of them passes to or does to another.
+The next drawing shows the same events in order of time, from top to bottom. Each vertical line is one of the molecules involved, and each arrow shows what one of them passes to or does to another. A **charged** tRNA is one that carries its amino acid.
 
-![Sequence diagram of translation. The ribosome meets the start codon, receives methionine and then alanine from tRNAs, joins them, meets the stop codon, and releases the chain when a release factor binds](files/dna-translation-sequence.svg)
+![Sequence diagram of translation with the participants mRNA, ribosome, charged tRNA and release factor, for the mRNA AUG GCU UAA](files/dna-translation-sequence.svg)
 
 *Sequence diagram of the translation of the made-up mRNA, AUG GCU UAA.*
 
@@ -530,9 +530,9 @@ Most single mistakes do little harm. The table shows why the error rate still ha
 
 ### The source of the amino acids
 
-The mRNA determines the order of the amino acids but does not supply them. They are already in the cell when translation starts, and they come from three places. Proteins in food are broken down into amino acids in the stomach and intestine, which pass into the blood and are brought into cells by transport proteins in the cell membrane. The cell also breaks down its own old proteins and uses their amino acids again. And it can make some amino acids from other molecules. Humans cannot make nine of the 20 in sufficient amounts, and these essential amino acids have to come from food. That is why we need protein in the diet even though our cells make their own proteins. The protein we eat is not used as it is. It supplies the parts.
+The mRNA determines the order of the amino acids but does not supply them. They are already in the cell when translation starts, and they come from three places. Proteins in food are broken down in the stomach and small intestine into amino acids and small peptides, which are chains of a few amino acids. The amino acids pass into the blood and are brought into cells by transport proteins in the cell membrane. (Human cells have a membrane but no cell wall, which plant cells do have.) The cell also breaks down its own old proteins and uses their amino acids again. And it can make some amino acids from other molecules. Humans cannot make nine of the 20 in sufficient amounts, and these essential amino acids have to come from food. That is why we need protein in the diet even though our cells make their own proteins. The protein we eat is not used as it is. It supplies the parts.
 
-![Amino acids reach the free pool in a cell from food through the blood, from old proteins that are broken down and from other molecules. They are loaded onto tRNA and joined by a ribosome in the order given by the mRNA](files/dna-amino-acid-supply.svg)
+![Dietary protein is digested, its amino acids pass from the blood through membrane transporters into the free amino acid pool in the cytosol, which protein recycling and metabolism also supply. Synthetases charge tRNA, and the ribosome joins the amino acids in the order given by mRNA from the nucleus](files/dna-amino-acid-supply.svg)
 
 *Where the amino acids come from, and where they meet the mRNA.*
 
@@ -540,19 +540,19 @@ The mRNA determines the order of the amino acids but does not supply them. They 
 
 The chain that leaves the ribosome is not yet a working protein. It folds into a particular shape, starting while it is still being made, sometimes with the help of other proteins called chaperones. Many proteins are then cut, modified chemically, or combined with other chains. In beta-globin the first methionine is removed, which leaves 146 amino acids, and two beta-globin chains combine with two alpha-globin chains to make hemoglobin.
 
-Proteins that will leave the cell take a different route. Antibodies are an example. Their chains are made by ribosomes on the surface of the endoplasmic reticulum, a system of membranes in the cell, and pass into it as they grow. There they are folded and assembled from four chains before the cell releases them.
+Proteins that will leave the cell take a different route. Antibodies are an example. Their chains are made by ribosomes on the surface of the endoplasmic reticulum, a system of membranes in the cell, and pass into it as they grow. There they are folded and assembled from four chains and processed on their way out of the cell. This route is called the secretory pathway.
 
 ## From a signal to a protein
 
 The steps above fit together as follows when a cell responds to a signal, such as a hormone in the blood.
 
-![In the nucleus a gene is transcribed to pre-mRNA and spliced to mRNA, which leaves through a nuclear pore to a ribosome that joins amino acids brought by tRNA into a protein](files/dna-cell-overview.svg)
+![A signal acts through a receptor and regulatory proteins on a gene in the nucleus. RNA polymerase II makes pre-mRNA, which becomes mature mRNA and leaves through a nuclear pore complex. Amino acids from the blood enter through transport proteins, join the free pool and are loaded onto tRNAs. The ribosome makes a polypeptide chain, which becomes a folded and processed protein](files/dna-cell-overview.svg)
 
 *The steps in a human cell. The signal can come from outside or inside the cell.*
 
-In order of time, the same steps are:
+The next drawing shows the same steps in order of time. Three of its terms are new: nascent pre-mRNA is RNA that is still being made, polyadenylation is the addition of the poly-A tail, and a polypeptide is a chain of amino acids.
 
-![Sequence diagram from a signal to a protein. A receptor changes transcription factors, which start RNA polymerase at a gene. The pre-mRNA is processed, leaves the nucleus and is translated by a ribosome with amino acids brought by tRNA](files/dna-signal-sequence.svg)
+![Sequence diagram from a cell signal to a functional protein, with eight participants: cell signal or receptor, transcription factors, nuclear DNA and promoter, RNA polymerase II, RNA processing machinery, nuclear pore, cytoplasmic ribosome and charged tRNA](files/dna-signal-sequence.svg)
 
 *Sequence diagram from a signal to a protein. Time runs from top to bottom.*
 
@@ -575,7 +575,7 @@ Each step has its own machinery and its own place in the cell:
 | Translation | Ribosomes, tRNA and other factors | Cytosol, or surface of the endoplasmic reticulum |
 | Folding and finishing | Chaperones and enzymes | Depends on the protein |
 
-No single part of the cell is in charge of all this. A ribosome does not choose which gene is used. It translates the mRNAs that reach it. When blood sugar rises, for example, certain cells in the pancreas transcribe the insulin gene more often, and their ribosomes make more insulin because there is more insulin mRNA. Which mRNAs exist depends on the transcription factors, and these are proteins too, made from genes of their own. Not every gene waits for a signal, either. Many are transcribed all the time because every cell needs their products.
+No single part of the cell is in charge of all this. A ribosome does not choose which gene is used. It translates the mRNAs that reach it. When blood sugar rises, for example, certain cells in the pancreas transcribe the insulin gene more often, and their ribosomes make more insulin because there is more insulin mRNA. Cells also regulate how often each mRNA is translated. Which mRNAs exist depends on the transcription factors, and these are proteins too, made from genes of their own. Not every gene waits for a signal, either. Many are transcribed all the time because every cell needs their products.
 
 ## Numbers of mRNA and protein molecules
 
@@ -603,7 +603,7 @@ Information does not only pass from DNA to RNA. Some viruses, such as HIV, carry
 
 Not every cell has exactly the same DNA. The B cells of the immune system are the best-known exception. While a B cell develops, it cuts pieces out of its antibody genes and joins the remaining ones in a new combination. Unlike splicing, this changes the DNA itself, and it is permanent. Each B cell ends up with its own version of these genes, which is how the body can make a huge variety of antibodies from a limited number of gene segments.
 
-The Python code is simpler than a cell in several ways. Ribosomes do not always start at the first AUG. Mitochondria use a slightly different table, in which UGA stands for tryptophan and not for stop. Sequence databases usually write mRNA with T instead of U, and then `translate` finds no AUG and returns an empty string.
+The Python code is simpler than a cell in several ways. Ribosomes do not always start at the first AUG. Mitochondria transcribe and translate their own DNA with their own machinery, and they use a slightly different table, in which UGA stands for tryptophan and not for stop. Sequence databases usually write mRNA with T instead of U, and then `translate` finds no AUG and returns an empty string.
 
 DNA, RNA and protein can each be measured, and each measurement misses something:
 
