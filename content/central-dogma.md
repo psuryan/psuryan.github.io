@@ -64,15 +64,29 @@ The second strand adds no information, since it can be computed from the first. 
 
 A **gene** is a region of DNA that is transcribed into a functional RNA, or into an RNA that is translated into protein. In a computer it is an interval: a chromosome, a start, an end and a strand. A gene can be on either strand, but sequence files store only one of them, called the plus strand.
 
-Only part of a gene ends up in the protein. HBB is the gene for beta-globin, a part of hemoglobin, which carries oxygen in the blood. The drawing shows how it is divided.
+A protein-coding gene contains more than the code for its protein. Some of it controls when the gene is transcribed, some is copied into RNA and then thrown away, and some stays in the finished RNA without being translated. HBB, the gene for beta-globin, is short enough to draw with all its parts to scale. Beta-globin is a part of hemoglobin, which carries oxygen in the blood.
 
 ![The beta-globin gene drawn to scale: a promoter, three exons with coding and untranslated parts, and two introns, with the messenger RNA and the protein below it](files/dna-gene-structure.svg)
 
-*The beta-globin gene, to scale, with its messenger RNA drawn larger. The circles stand for the chain of amino acids and are not counted out. The numbers are explained in the table.*
+*The beta-globin gene, to scale, with its messenger RNA drawn larger. The circles stand for the chain of amino acids and are not counted out. The numbers are explained in the second table.*
 
-The **exons** are kept in the messenger RNA (mRNA), and the **introns** between them are cut out. Within the exons, only the coding part is translated. The stretches before and after it are the **untranslated regions**. In HBB the coding part is 444 of 1,608 base pairs, or 28%, and it is spread over all three exons.
+The **promoter** lies just before the first transcribed base. The proteins that start transcription bind to it, and it is not copied into the RNA itself. Transcription then copies everything to the right of the arrow, all 1,608 bases, whether they are needed for the protein or not.
 
-Short sequences in the DNA mark where the regions begin and end:
+The copy consists of **exons** and **introns**. The two introns, with 130 and 850 bases, are cut out. The three exons are joined to make the messenger RNA (mRNA), which has 628 bases.
+
+Exons are not the same as coding sequence. The first 50 bases of exon 1 and the last 134 bases of exon 3 are in the mRNA but are never translated. They are the **untranslated regions**. The **coding sequence** lies between them. It is in three pieces, 92 bases at the end of exon 1, all 223 bases of exon 2 and the first 129 bases of exon 3. Together they make 444 bases, or 148 groups of three: one for each of the 147 amino acids and one for the stop signal. The first piece is not a multiple of three, so intron 1 falls in the middle of a group, and the group is only complete after splicing.
+
+| Region of HBB | Base pairs | In the mRNA | In the protein |
+| --- | --: | --- | --- |
+| Untranslated, before the code | 50 | Yes | No |
+| Coding sequence | 444 | Yes | Yes |
+| Introns | 980 | No | No |
+| Untranslated, after the code | 134 | Yes | No |
+| Whole gene | 1,608 | 628 bases | 147 amino acids |
+
+So 72% of this gene is non-coding, which does not mean that it does nothing. The untranslated regions affect how long the mRNA lasts and how often it is translated. Introns make it possible to join the exons of a gene in different combinations, and some contain sequences that regulate transcription. Other regulatory sequences lie outside the gene. HBB depends on a group of them that is tens of thousands of base pairs away. There are also genes that have no coding sequence at all, because the RNA itself is the product. The RNA in ribosomes, for example, comes from such genes.
+
+The boundaries between these regions are marked by short sequences in the DNA, numbered in the drawing:
 
 | No. | In HBB | Position | Marks |
 | --- | --- | --: | --- |
@@ -83,7 +97,7 @@ Short sequences in the DNA mark where the regions begin and end:
 | 5 | `TAA` | 1,472 | Stop codon |
 | 6 | `AATAAA` | 1,582 | Site for the tail |
 
-The positions count from the first transcribed base. The TATA box helps to place the start of transcription. The coding part runs from the start codon to the stop codon. Shortly after `AATAAA` the RNA is cut and its tail is added. None of these sequences is enough by itself, since each also turns up in many places where it has no such function, and many genes have no TATA box. The boundaries in annotation files are therefore based mainly on RNA that has been sequenced and matched back to the genome.
+The positions count from the first transcribed base. The TATA box helps to place the start of transcription. The coding sequence runs from the start codon to the stop codon, and the introns are not counted in it. Shortly after `AATAAA` the RNA is cut and its tail is added. None of these sequences is enough by itself, since each also turns up in many places where it has no such function, and many genes have no TATA box. The boundaries in annotation files are therefore based mainly on RNA that has been sequenced and matched back to the genome.
 
 In the reference genome GRCh38 (hg38), HBB covers 1,608 base pairs of chromosome 11, on the minus strand:
 
@@ -191,7 +205,7 @@ $$
 
 times on each strand. For $k = 9$ and $N = 3.1 \times 10^9$ that is about 12,000. A pattern needs at least 17 letters before it is expected less than once in both strands together, since $4^{16}$ is less than 6.2 billion and $4^{17}$ is more. The real genome is not random and has many repeats, so even 17 may not be enough.
 
-Transcription starts at a **promoter**, a stretch of DNA near the start of the gene. Proteins called **transcription factors** bind to promoters and to other regulatory DNA. Most of them recognize patterns much shorter than 17 letters, so several usually have to act together. Which of them are present and active differs between cell types. That is how cells with nearly the same DNA make different proteins.
+A promoter is therefore not recognized by one short pattern. Proteins called **transcription factors** bind to promoters and to other regulatory DNA. Most of them recognize patterns much shorter than 17 letters, so several usually have to act together. Which of them are present and active differs between cell types. That is how cells with nearly the same DNA make different proteins.
 
 ## Packaging
 
