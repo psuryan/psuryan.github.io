@@ -9,9 +9,15 @@ A protein is a chain of amino acids, and the order of the amino acids is stored 
 
 DNA is a chain of nucleotides. Each one consists of a phosphate, a sugar (deoxyribose) and one of four bases: adenine (A), thymine (T), guanine (G) or cytosine (C). RNA has the sugar ribose, which has an OH group where deoxyribose has only H, and it has uracil (U) in place of thymine.
 
-![A phosphate joined to the 5 prime carbon of a sugar ring, a base on the 1 prime carbon and a hydroxyl on the 3 prime carbon](files/dna-nucleotide.svg)
+![Structure of a DNA nucleotide: a phosphate bonded through oxygen to the 5 prime carbon of deoxyribose, and adenine on the 1 prime carbon](files/dna-nucleotide.svg)
 
-*A DNA nucleotide. The carbon atoms of the sugar are numbered from 1′ to 5′; the prime distinguishes them from the atoms of the base.*
+*A DNA nucleotide with the base adenine. The carbon atoms of the sugar are numbered from 1′ to 5′. Unlabeled corners are carbon atoms, and most hydrogen atoms are left out.*
+
+The sugar and phosphate are the same in every DNA nucleotide, and only the base differs. A and G have two rings, while C, T and U have one.
+
+![Chemical structures of adenine, guanine, cytosine, thymine and uracil](files/dna-bases.svg)
+
+*The bases. The line at the bottom of each one is the bond to the 1′ carbon of the sugar.*
 
 In a strand, the phosphate on the 5′ carbon of each nucleotide is bonded to the 3′ carbon of the one before it, through oxygen atoms. The sugars and phosphates form the backbone, and the bases stick out from it. Since every nucleotide is attached the same way round, a strand has a direction. One end is called 5′ and the other 3′, and sequences are written from 5′ to 3′.
 
@@ -19,13 +25,13 @@ In a strand, the phosphate on the 5′ carbon of each nucleotide is bonded to th
 
 DNA normally has two strands wound around each other. A pairs with T through two hydrogen bonds, and G pairs with C through three. The strands run in opposite directions.
 
-![Two DNA strands running in opposite directions, with A paired to T by two hydrogen bonds and G paired to C by three](files/dna-strands.svg)
+![On the left a double helix 2 nanometres wide. On the right four base pairs drawn flat, with sugar and phosphate backbones running in opposite directions, two hydrogen bonds between A and T and three between G and C](files/dna-strands.svg)
 
-*Two paired strands, drawn flat. The arrows point from 5′ to 3′.*
+*Left: the double helix. Right: four base pairs drawn flat, with phosphates (P), sugars (pentagons) and hydrogen bonds (dashed). The arrows point from 5′ to 3′.*
 
 The hydrogen bonds are much weaker than the bonds in the backbone, so the strands can be pulled apart without breaking either one. Much of the stability of the double helix comes from the stacking of neighboring base pairs.
 
-The upper strand in the drawing is `ATGC`. The lower strand, also read from 5′ to 3′, is `GCAT`. This is the **reverse complement** of the first: replace each base with its partner and reverse the order. Either strand can be worked out from the other, so sequence files store only one of them.
+The left strand in the flat drawing is `ATGC`, read from 5′ to 3′. The right strand, also read from 5′ to 3′, is `GCAT`. This is the **reverse complement** of the first: replace each base with its partner and reverse the order. Either strand can be worked out from the other, so sequence files store only one of them.
 
 ## Chromosomes and genes
 
@@ -41,9 +47,9 @@ The two parental copies are separate molecules. They should not be confused with
 
 One set of 23 chromosomes has about 3.1 billion base pairs, and a cell with both sets has about 6.3 billion. At two bits per base, one set takes about 770 MB. Mitochondria have their own small DNA molecule, which is not included in these numbers.
 
-![Length of each human chromosome in millions of base pairs, from 249 for chromosome 1 to 47 for chromosome 21](files/dna-chromosome-lengths.svg)
+![The 24 human chromosomes drawn to scale with their banding patterns, from 249 million base pairs for chromosome 1 to 47 million for chromosome 21](files/dna-chromosome-lengths.svg)
 
-*Chromosome lengths in the human reference genome GRCh38, in millions of base pairs.*
+*Human chromosomes drawn to scale, with lengths in millions of base pairs in the reference genome GRCh38. The purple bands are the pattern seen when chromosomes are stained, and the centromere is red.*
 
 These are lengths in a reference sequence, and those of individual people differ somewhat. GRCh38 also has gaps where the sequence was not known. The first complete sequence of a human genome was published in 2022 (Nurk et al.).
 
@@ -85,24 +91,17 @@ Stretched out, the DNA in one cell would be about 2 m long, and the nucleus is o
 
 *DNA at increasing scales. Only seven of the 46 chromosomes are drawn in the nucleus. Not to scale.*
 
-| Structure | Approximate size |
-| --- | --: |
-| Width of the double helix | 2 nm |
-| Length per base pair | 0.34 nm |
-| One turn of the helix (about 10.5 base pairs) | 3.6 nm |
-| Width of a nucleosome | 11 nm |
-| Chromosome condensed for cell division | 1–10 µm |
-| Nucleus | 5–10 µm |
-| Chromosome 21, stretched out | 1.6 cm |
-| Chromosome 1, stretched out | 8.5 cm |
+![Sizes on a scale where each step is ten times the last, from a base pair at 0.34 nanometres to all the DNA of a cell at 2 metres](files/dna-sizes.svg)
+
+*Approximate sizes. Each mark on the scale is ten times the one above it. The pictures themselves are not to scale.*
 
 ## Replication and cell division
 
-Before a cell divides, it copies its DNA. The two strands separate, and each is used as the template for a new partner. The chromosome then consists of two identical DNA molecules, the **sister chromatids**, held together at the centromere. This is the X shape seen in most pictures of chromosomes. It is only visible around cell division, when the chromosomes are condensed.
+Before a cell divides, it copies its DNA. The two strands separate, and each is used as the template for a new partner. The chromosome then consists of two identical DNA molecules, the **sister chromatids**, held together at the centromere. When the chromosomes condense for cell division, the arms of the chromatids can move apart while the centromere still holds them together, which gives the X shape seen in many pictures. The shape has nothing to do with the X chromosome. Any of the chromosomes can have it.
 
-![One chromosome is copied into two sister chromatids joined at the centromere, which separate into two cells](files/dna-replication.svg)
+![One chromosome, the same chromosome with two sister chromatids joined at the centromere, its X shape during cell division, and one chromosome in each of two cells](files/dna-replication.svg)
 
-*One chromosome before replication, after replication and after cell division. The cells contain the other 45 chromosomes too.*
+*One chromosome before replication, after replication, during cell division and after it. It is drawn condensed throughout so that it can be seen. The cells contain the other 45 chromosomes too.*
 
 Each chromatid is one long side of the X, running through the centromere, and not one of its four arms. A chromosome with two chromatids still counts as one chromosome:
 
@@ -219,3 +218,4 @@ The code also leaves out a lot. It ignores introns, so running it on the DNA of 
 - [Piovesan et al. (2019). On the length, weight and GC content of the human genome.](https://doi.org/10.1186/s13104-019-4137-z)
 - [Nurk et al. (2022). The complete sequence of a human genome.](https://doi.org/10.1126/science.abj6987)
 - [Genome Reference Consortium. Chromosome lengths in GRCh38.p14.](https://web.archive.org/web/20230131183525/https://www.ncbi.nlm.nih.gov/grc/human/data)
+- [UCSC Genome Browser. Chromosome bands for GRCh38, used in the drawing of the chromosomes.](https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/cytoBand.txt.gz)
