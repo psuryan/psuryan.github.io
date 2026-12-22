@@ -12,15 +12,63 @@ How does that happen? And what determines which of these molecules your body man
 
 ## Part 1. Proteins and the information to make them
 
-### What exactly are we manufacturing?
+### What is a protein?
 
-Imagine that we could take a single protein molecule, carefully unfold it and stretch out one of its chains. Some proteins consist of one chain and others of several. If we could examine the chain at sufficiently high resolution, we would find a sequence of smaller units, each chemically bonded to the next. These units are derived from molecules called amino acids.
+Imagine that we could take a single protein molecule, carefully unfold it and stretch out one of its chains. Some proteins consist of one chain and others of several. If we could examine the chain at sufficiently high resolution, we would find a row of smaller units, each chemically bonded to the next. Each unit was once a separate small molecule called an amino acid.
 
-Our cells use 20 standard kinds of amino acids to manufacture proteins. They share a small group of atoms through which each one can be joined to its neighbors, and they differ in the rest of the molecule, called the side chain. The side chains give the amino acids their chemical properties. Some carry an electric charge, some interact favorably with water, and others are hydrophobic, which means that they tend to avoid it.
+The drawing below shows this for beta-globin, a protein that we will follow through the whole article. It is one of the components of hemoglobin, the molecule with which red blood cells carry oxygen through the body. Folded, a beta-globin chain is a compact object less than 5 nanometers across, where a nanometer (nm) is a billionth of a meter. Stretched out, the same chain would be about 50 nm long and would consist of 147 amino acids in a row.
 
-The difference comes from the water itself. A water molecule has a slight negative charge on its oxygen atom and slight positive charges on its two hydrogen atoms, and neighboring molecules attract one another through these charges. An attraction of this kind, between a hydrogen atom bonded to oxygen or nitrogen and an oxygen or nitrogen atom of another molecule, is called a hydrogen bond. In liquid water such bonds are broken and formed again all the time as the molecules move. Charged side chains, and side chains that contain oxygen or nitrogen atoms, can take part in this exchange, and water surrounds them readily. A side chain built only of carbon and hydrogen, such as that of valine or leucine, cannot. The water molecules next to it can keep their hydrogen bonds with one another only by adopting a narrower range of arrangements than they would have in open water. When two such side chains come together, less of their surface faces the water, fewer water molecules are constrained, and the system as a whole has more possible arrangements. Side chains of this kind therefore tend to cluster. They are called hydrophobic, from the Greek for water-fearing, although water does not repel them. They are pushed together because the water around them is less constrained when they are.
+![A folded beta-globin chain and a hemoglobin molecule of four chains, the same beta-globin chain stretched out to about 50 nanometers as a row of 147 units, and its first ten units enlarged, each one an amino acid](files/dna-intro-protein.svg)
 
-For the moment, we can ignore most of this chemistry and assign a different letter to each amino acid. Consider a protein called beta-globin. It is one of the components of hemoglobin, the molecule with which red blood cells transport oxygen through the body. The first ten amino acids of a newly made beta-globin chain are the following.
+*From folded protein to amino acids. The folded structures at the top are to scale and were determined with X-rays (PDB entry 1A3N). They are drawn as ribbons that follow the chain through space, with individual atoms left out except in the heme, which is described below. The orange part is the beginning of the chain. Its first amino acid is missing from the folded structure because the cell removes it after the chain has been made. The stretched-out chain is drawn at a smaller scale, with its own scale bar.*
+
+To see why the order of these units matters, we first need to know what one unit is.
+
+### What is an amino acid?
+
+An amino acid is a small molecule of between 10 and 27 atoms. Its atoms are held together by **covalent bonds**, in which two neighboring atoms share a pair of electrons. Covalent bonds are strong. At body temperature they practically never break by themselves, and making or breaking one is a chemical reaction. In the drawings below, each line between two atoms is a covalent bond, and a double line is a double bond, in which two pairs of electrons are shared. The letters are the usual chemical symbols: C for carbon, H for hydrogen, N for nitrogen, O for oxygen and S for sulfur. A label such as CH₃ is shorthand for a carbon atom with three hydrogen atoms attached to it.
+
+Every amino acid is built around one carbon atom, called the central carbon or alpha carbon. A carbon atom forms four covalent bonds, and the central carbon uses them to bond to four partners:
+
+![The general structure of an amino acid: an amino group, a central carbon carrying a hydrogen atom and a side chain R, and a carboxyl group](files/dna-amino-acid.svg)
+
+*The parts of an amino acid. R stands for the side chain, which is different in each kind of amino acid.*
+
+On one side the central carbon is bonded to an **amino group**, a nitrogen atom with two hydrogen atoms, written H₂N. On the other side it is bonded to a **carboxyl group**, a carbon atom with a double bond to one oxygen atom and a single bond to an OH group. The third bond goes to a single hydrogen atom. The fourth goes to the **side chain**, which is written R when we want to speak of any amino acid at once. The side chain is the part that differs from one amino acid to another. Two of the 20 standard amino acids depart slightly from this pattern. In glycine the side chain is itself a hydrogen atom, so its central carbon carries two hydrogens. In proline the side chain bends back and is bonded to the nitrogen of the amino group, forming a ring.
+
+The name comes from the two groups. The carboxyl group is an acid, which means that in water it tends to release the hydrogen of its OH group as a positively charged ion, and is left with a negative charge. The amino group tends to take up such an ion and becomes positively charged. In a cell the groups of a free amino acid usually carry these charges, but the drawings show the uncharged form, in which the atoms are easier to follow.
+
+Cells use 20 standard kinds of amino acid to make proteins. Four of them are drawn below.
+
+![Glycine, alanine, valine and glutamic acid drawn side by side. The amino group, central carbon with its hydrogen and carboxyl group are the same in all four and shaded blue. The side chains, shaded amber, are a hydrogen atom, a methyl group, a branched group of three carbons, and a chain ending in a second carboxyl group](files/dna-amino-acids-four.svg)
+
+*Four of the 20 amino acids. The part shaded blue is the same in all of them. The side chain, shaded amber, takes the place of R.*
+
+In glycine the side chain is a single hydrogen atom, which makes glycine the smallest amino acid. In alanine it is a CH₃ group. Valine has a branched side chain of three carbon atoms and their hydrogens. Glutamic acid has a chain of two carbon atoms that ends in a second carboxyl group, and in the cell this group carries a negative charge. Across the 20 amino acids the side chains differ in size, in shape, in electric charge and in how they behave towards water. These differences are the reason why the order of amino acids in a chain matters, as we will see shortly.
+
+### How are amino acids joined?
+
+Amino acids are joined through the parts that they share, not through their side chains. The carbon atom of the carboxyl group of one amino acid forms a covalent bond with the nitrogen atom of the amino group of the next. The OH of the carboxyl group and one hydrogen atom of the amino group are released, and together they form a molecule of water:
+
+![Methionine and valine are joined by a peptide bond between the carbon of the carboxyl group of methionine and the nitrogen of the amino group of valine, and an OH and an H are released as water](files/dna-peptide-bond.svg)
+
+*Methionine and valine, the first two amino acids of beta-globin, joined into a chain of two. The red line is the new bond. The drawing shows only the net change, as explained below.*
+
+The new bond is called a **peptide bond**. The chain of two again has a free amino group at one end and a free carboxyl group at the other, so a third amino acid can be added in the same way, then a fourth, and so on. The result is a **polypeptide**, a chain whose backbone repeats the same three atoms, nitrogen, central carbon and carboxyl carbon, with one side chain attached to each central carbon. The two ends of the chain are different, one with a free amino group and the other with a free carboxyl group, so the chain has a direction. Inside the chain, the amino and carboxyl groups have become part of peptide bonds and no longer carry the charges of a free amino acid. Charges remain at the two ends and on side chains such as that of glutamic acid.
+
+The drawing shows the starting materials and the products, but not how the cell gets from one to the other. In a cell, two free amino acids never react with each other like this. The bond is made by a molecular machine called the ribosome, which receives each amino acid already attached to a carrier molecule. The energy for the bond was supplied when the amino acid was attached to the carrier. Both steps are described in Part 5. The peptide bond that results is the same.
+
+Peptide bonds are covalent and hold the chain together. When the chain folds, parts of it that are far apart along the chain come into contact, and these contacts are held by much weaker attractions, which can come apart without breaking the chain. Cooking an egg breaks such contacts and unfolds the proteins of the white, but leaves the chains intact. Digestion breaks the peptide bonds themselves.
+
+### How can a protein be written as a sequence?
+
+Since the backbone has the same repeating form throughout, a chain is described completely by listing its side chains in order, beginning at the end with the free amino group. Each of the 20 amino acids has a conventional one-letter symbol, for example G for glycine, A for alanine and V for valine. Not every symbol is an initial, because several names begin with the same letter. Glutamic acid is E, for example, because G was already taken by glycine.
+
+![The first four amino acids of a new beta-globin chain drawn as atoms, methionine, valine, histidine and leucine, joined by peptide bonds, with their names, their one-letter symbols M, V, H and L, and the Python string that begins MVHL](files/dna-chain-to-string.svg)
+
+*The beginning of a newly made beta-globin chain at four levels of description. In the chain, CH and CH₂ stand for a carbon atom with one or two hydrogen atoms, and NH for a nitrogen atom with one. In the ring of histidine, the corners without a letter are carbon atoms, whose hydrogens are left out. The dashed line is where the chain continues with 143 more amino acids.*
+
+The first ten amino acids of a newly made beta-globin chain are the following.
 
 | Position | Amino acid | Symbol |
 | :-: | --- | :-: |
@@ -41,15 +89,19 @@ In a computer program, we could represent this portion of the protein as a strin
 beta_globin = "MVHLTPEEKS..."
 ```
 
+Each character stands for one amino acid in the chain, that is, for one central carbon with its hydrogen, its share of the backbone, and the side chain that the letter names. The string leaves out everything that is the same at every position and keeps only what differs, which is the kind of side chain and its place in the order. That two letters are neighbors in the string means that the two amino acids are joined by a peptide bond. The first character is the end with the free amino group.
+
 The complete chain initially contains 147 amino acids. To manufacture one copy of it, a cell must join those 147 amino acids in exactly this order.
 
-The order matters because of what happens to the chain once it has been made. The amino acids attract and repel one another, and they also interact with the surrounding water. Hydrophobic side chains tend to end up on the inside, away from the water, while charged ones tend to stay on the surface. As a result the chain folds into a compact three-dimensional structure. Stretched out, beta-globin would be about 50 nanometers long, where a nanometer (nm) is a billionth of a meter. Folded, it is less than 5 nm across. What the protein can do depends on this structure. Beta-globin, for example, folds around a flat, iron-containing group of atoms called heme, and it is the heme that binds oxygen.
+### Why does the order matter?
 
-A single folded chain is not always a working protein. Hemoglobin consists of four chains, two of beta-globin and two of a similar protein called alpha-globin, each with its own heme.
+The side chains of amino acids differ in how they interact with their surroundings. Some, such as the side chain of glutamic acid, carry an electric charge. Others contain oxygen or nitrogen atoms and interact readily with water. Others again, such as those of valine and leucine, consist entirely of carbon and hydrogen. These side chains tend to cluster together when surrounded by water. They are called **hydrophobic**, from the Greek for water-fearing.
 
-![The first ten amino acids of beta-globin as letters, the first four as a connected chain of atoms, and the folded beta-globin chain by itself and within a hemoglobin molecule of four chains](files/dna-intro-protein.svg)
+When a chain has been made, these differences decide how it arranges itself. Hydrophobic side chains tend to end up on the inside, away from the water, while charged ones tend to stay on the surface. As a result the chain folds into a compact three-dimensional structure. Which side chains end up inside depends on where they are along the chain, so the order of the amino acids largely determines the shape. What the protein can do depends on this shape. Beta-globin, for example, folds around a flat, iron-containing group of atoms called heme, and it is the heme that binds oxygen.
 
-*From sequence to protein. The colors of the letters show the chemical character of each side chain. In the middle, each colored circle stands for a whole side chain, and the drawing is not to scale. The folded structures at the bottom are to scale and were determined with X-rays (PDB entry 1A3N). They are drawn as ribbons that follow the chain through space, with individual atoms left out except in the heme. The orange part is the beginning of the chain from the string above. Its first letter, M, is missing because the cell removes it.*
+A single folded chain is not always a working protein. Hemoglobin consists of four chains, two of beta-globin and two of a similar protein called alpha-globin, each with its own heme, as the first drawing of this part shows.
+
+### One wrong amino acid
 
 We can see how sensitive the relationship between sequence and function can be by changing a single letter.
 
@@ -58,7 +110,7 @@ normal = "MVHLTPEEKS..."
 mutant = "MVHLTPVEKS..."
 ```
 
-At position seven, glutamic acid has been replaced with valine. Glutamic acid carries a negative charge under the conditions inside a cell, whereas valine has a hydrophobic side chain. The altered chain still folds in almost the same way, but a small region on the surface of hemoglobin that used to be charged is now hydrophobic.
+At position seven, glutamic acid has been replaced with valine. The drawing of four amino acids above shows what this means for the molecule. The side chain of glutamic acid ends in a carboxyl group that is negatively charged in the cell and surrounded by water. The side chain of valine is of similar size, but it consists only of carbon and hydrogen, has no charge and is hydrophobic. Position seven lies on the surface of the folded chain. The altered chain still folds in almost the same way, but a small region on the surface of hemoglobin that used to be charged is now hydrophobic.
 
 When hemoglobin has given up its oxygen, its shape shifts slightly, and a hydrophobic pocket, formed mainly by the side chains of a phenylalanine and a leucine, becomes accessible on its surface. The new valine of one hemoglobin molecule fits into the pocket of another. The second molecule can bind a third in the same way, and as more join, the molecules form long, stiff fibers. These fibers can distort a red blood cell and make it rigid, so that it has difficulty passing through small blood vessels.
 
@@ -66,7 +118,7 @@ This is the molecular basis of sickle cell disease. In the medical literature th
 
 ![Four scales of sickle cell disease: one amino acid changed in the sequence, two hemoglobin molecules touching where the new valine fits into a pocket, a fiber of many molecules, and a normal and a sickled red blood cell](files/dna-intro-sickle.svg)
 
-*One substitution at four scales, each with its own scale bar. The two molecules in contact are a crystal structure of sickle cell hemoglobin without oxygen (PDB entry 2HBS), with beta-globin in blue and alpha-globin in gray. The box shows the contact enlarged. A fiber contains 14 strands of hemoglobin molecules, each drawn here as a ball. A red blood cell is hundreds of times wider than a fiber, so the blue lines in the last drawing are not to scale.*
+*One substitution at four scales, each with its own scale bar. In the sequence, amber letters are hydrophobic amino acids, blue ones interact readily with water, and purple ones are charged. The two molecules in contact are a crystal structure of sickle cell hemoglobin without oxygen (PDB entry 2HBS), with beta-globin in blue and alpha-globin in gray. The box shows the contact enlarged. A fiber contains 14 strands of hemoglobin molecules, each drawn here as a ball. A red blood cell is hundreds of times wider than a fiber, so the blue lines in the last drawing are not to scale.*
 
 A change to one amino acid out of 147 can thus make a person seriously ill. The cell's task is therefore more demanding than producing chains of amino acids. It has to produce particular chains, each with its amino acids in the right order, and it has to do so reliably.
 
@@ -304,11 +356,11 @@ The strands are wound around each other in a **double helix**, with the backbone
 
 Two properties of the bases explain why. The first is width. A and G have two rings and are wide, while C and T have one ring and are narrow. If two wide bases met, they would not fit between the backbones, and two narrow ones would leave a gap. One wide base and one narrow base always give the same total width, so the helix can keep a constant diameter whatever its sequence.
 
-Width alone would also allow A with C, or G with T. These are excluded by the second property. Along the edge of each base there are atoms that can form **hydrogen bonds**, the weak attractions that also hold water molecules together. The bond forms only if the hydrogen on one side lies opposite a suitable atom on the other side. The edges of A and T match in this way at two places, and those of G and C at three. In the other combinations the atoms do not line up.
+Width alone would also allow A with C, or G with T. These are excluded by the second property. Along the edge of each base there are atoms that can form **hydrogen bonds**. A hydrogen bond is not a covalent bond, since no electrons are shared between the two bases. It is a much weaker electrical attraction. Nitrogen and oxygen atoms pull the shared electrons of their covalent bonds towards themselves, so a hydrogen atom bonded to one of them is left with a slight positive charge, and the nitrogen or oxygen atom itself carries a slight negative charge. A slightly positive hydrogen on one base is attracted to a slightly negative nitrogen or oxygen atom on the base opposite, and this attraction is a hydrogen bond. It forms well only if the two atoms are close and the hydrogen points almost straight at its partner. In the standard geometry of the double helix, the edges of A and T match in this way at two places, and those of G and C at three. A with C, or G with T, would put two hydrogen atoms, or two atoms without a hydrogen, opposite each other in that geometry, so these pairs fit poorly.
 
 ![On the left a double helix 2 nanometres wide. On the right four base pairs drawn flat, with sugar and phosphate backbones running in opposite directions, two hydrogen bonds between A and T and three between G and C](files/dna-strands.svg)
 
-*Left: the double helix. Right: four base pairs drawn flat, with phosphates (P), sugars (pentagons) and hydrogen bonds (dashed). The arrows point from 5′ to 3′.*
+*Left: the double helix. Right: four base pairs drawn flat, with phosphates (P) and sugars (pentagons). Solid lines are covalent bonds and dashed lines are hydrogen bonds. The arrows point from 5′ to 3′.*
 
 Two strands joined by these rules are called **complementary**. Wherever one has A the other has T, and wherever one has G the other has C. As the drawing shows, they are different sequences. If they were identical copies, A would have to face A along the whole molecule.
 
@@ -338,7 +390,7 @@ Since either strand can be computed from the other, a data file needs to store o
 
 In the cell, where nothing is computed, the second strand has two uses. If one strand is damaged, the other still shows which letters belong there, so the damage can be repaired. And if the two strands are separated, each can serve as a **template**. Loose nucleotides pair with its bases, A with T and G with C, and when they are linked together they form a new strand whose sequence is fixed by the old one. Copying DNA works like this, and so does making RNA from it.
 
-For that to be practical, it must be possible to separate the strands without breaking them, and the bonds in DNA have the right strengths. The links along a backbone are covalent bonds, in which atoms share electrons. They are far stronger than the forces between the strands, so the strands can be pulled apart while each stays whole. The width of the bases and the hydrogen bonds between them, described above, decide which bases pair. They do less for the stability of the helix than their number suggests, because separated bases form hydrogen bonds with water instead, and pairing gains little over that. Most of the stability comes from stacking. The flat base pairs lie on top of one another like coins, and the attraction between neighboring pairs, together with the hydrophobic effect that keeps their flat faces out of water, holds the helix together. Each of these interactions is weak on its own, but a long helix has millions of them. A long double helix is therefore stable as a whole, and can still be opened locally.
+For that to be practical, it must be possible to separate the strands without breaking them, and the bonds in DNA have the right strengths. The links along a backbone are covalent bonds, in which atoms share electrons. They are far stronger than the forces between the strands, so the strands can be pulled apart while each stays whole. The width of the bases and the hydrogen bonds between them, described above, decide which bases pair. They do less for the stability of the helix than their number suggests, because water molecules, whose hydrogen atoms are also bonded to oxygen, form hydrogen bonds with the separated bases instead, and pairing gains little over that. Most of the stability comes from stacking. The flat base pairs lie on top of one another like coins. Neighboring pairs attract each other, and their flat faces, like hydrophobic side chains, tend to stay together rather than face the surrounding water. This holds the helix together. Each of these interactions is weak on its own, but a long helix has millions of them. A long double helix is therefore stable as a whole, and can still be opened locally.
 
 The helix is 2 nm wide and makes one full turn about every 10.5 base pairs, or 3.6 nm.
 
@@ -847,7 +899,7 @@ This program solves a classification problem. It receives a window and returns o
 
 A classifier applied to windows cannot do this well. A window that straddles a boundary has no correct answer, and a classifier that is wrong for one window in five would put boundaries in many impossible places. The labels of neighboring bases are far from independent, however. An intron begins with GU and ends with AG, exons and introns alternate, the coding pieces of all the exons together must have a length divisible by three, and they must not contain a stop codon in the reading frame before the end. A labeling program considers only labelings that obey such rules and looks for the one with the highest total score, adding up scores like those of the Markov models within each region and scores for the signals at each boundary. The number of possible labelings grows exponentially with the length of the sequence, but when the score is a sum of local terms, dynamic programming finds the best one without listing them, in time that grows roughly in proportion to the length. Gene finders based on hidden Markov models, such as GENSCAN (Burge and Karlin, 1997), work in this way, and they also use the length distributions of exons and introns shown above.
 
-The spliceosome solves the same labeling problem with molecules. It reads the signals at both ends of an intron and the branch point, proteins bound to the exons mark them, and the splicing of one intron affects the splicing of its neighbors. It has to be exact, because an error of one base at a boundary shifts the reading frame of everything that follows.
+The spliceosome faces a narrower version of this problem. It does not label every base, and it does not decide which exonic bases code for amino acids. It only has to find each intron in the precursor RNA and remove it. To do this it reads the signals at both ends of an intron and the branch point, proteins bound to the exons mark them, and the splicing of one intron affects the splicing of its neighbors. It has to be exact, because an error of one base at a boundary shifts the reading frame of everything that follows.
 
 ### Alternative splicing and exceptions
 
@@ -859,7 +911,7 @@ Since the exons are separate pieces, they do not have to be joined in the same w
 
 One gene can then give several different proteins, and the cell can control which one it makes. The first case to be found was the gene for calcitonin, a hormone made in the thyroid. In nerve cells the RNA of the same gene is processed differently and gives an mRNA for a different peptide, called CGRP (Amara et al., 1982). The number of genes is therefore lower than the number of different proteins.
 
-Whether a variant gives a sensible protein depends on the reading frame. If an exon whose length is a multiple of three is left out, the protein loses the amino acids of that exon and is otherwise unchanged. If its length is not a multiple of three, every codon after the join is read out of step. Exon 2 of HBB, with 223 bases, is of the second kind, and the section on the protein from HBB shows what skipping it would do.
+Whether a variant gives a sensible protein depends on the reading frame. The ribosome reads the mRNA in consecutive groups of three bases from the start codon, so the grouping of every later base depends on how many bases come before it. This grouping is called the reading frame, and Part 5 describes it in detail. If an internal coding exon whose length is a multiple of three is left out, the codons after the join keep their grouping, and the protein loses the amino acids of that exon. A new codon formed across the join can still change one amino acid. If the exon's length is not a multiple of three, every codon after the join is read out of step. Exon 2 of HBB, with 223 bases, is of the second kind, and the section on the protein from HBB shows what skipping it would do.
 
 There are exceptions in the other direction too. About 5% of the genes in the set above have no introns, so there is nothing to splice. And some RNAs never become mRNA, because the RNA itself is the product.
 
@@ -923,7 +975,7 @@ An mRNA has no spaces or commas between its codons. Nothing in the string `AUGGU
 
 The ribosome needs a way to pick the right frame, and the **start codon** provides it. The ribosome usually attaches near the cap and moves along the 5′ UTR until it meets an AUG. Translation starts there, and this fixes how all the following letters are divided into groups. AUG is also the codon for methionine, so every new protein begins with methionine. Further AUGs inside the coding sequence do not start anything. They are read as ordinary codons for methionine.
 
-Reading frames explain why some mutations do more harm than others. If one letter is replaced by another, all other codons stay as they were, and only one amino acid can change. Often not even that happens, because the new codon stands for the same amino acid. If a letter is inserted or deleted, every codon after it is divided differently, and the rest of the protein is wrong:
+Reading frames explain why some mutations do more harm than others. If one letter is replaced by another, only the codon that contains it changes, and all other codons stay as they were. The new codon may stand for the same amino acid, for a different one, or for stop, which ends the chain early. The table shows all three. If a letter is inserted or deleted, every codon after it is divided differently, and the rest of the protein is wrong:
 
 | RNA, codons 6 to 11 of HBB | Change | Protein |
 | --- | --- | --- |
@@ -1028,7 +1080,7 @@ The ribosome checks whether the anticodon fits the codon. It does not check whet
 
 The correct pairing has to be made earlier, when the tRNA is loaded, or charged. This is done by enzymes called **aminoacyl-tRNA synthetases**, one kind for each amino acid. These enzymes are what the dictionary in the program corresponds to, and the genetic code is the set of pairings that they make.
 
-Every tRNA ends at its 3′ end with the bases CCA, and the amino acid is attached to the final A, at the OH group on its 2′ or 3′ carbon. An amino acid and a tRNA do not join by themselves in water, because the bond between them costs energy. The synthetase supplies it in two steps, both in the same pocket of the enzyme. First the amino acid reacts with ATP, the molecule that carries energy in the cell, which has three phosphates in a row. Two of the phosphates are split off together as pyrophosphate, and the amino acid is left attached to the rest, which is called AMP. Then the amino acid is passed from the AMP to the tRNA (Ibba and Söll, 2000):
+Every tRNA ends at its 3′ end with the bases CCA, and the amino acid is attached to the final A, at the OH group on its 2′ or 3′ carbon. An amino acid and a tRNA do not join by themselves in water, because the bond between them costs energy. The synthetase supplies it in two steps, both in the same pocket of the enzyme. First the amino acid reacts with ATP. ATP is a nucleotide like those of RNA, with the base A and three phosphates in a row instead of one. Splitting off its phosphates releases energy, and enzymes use this energy to drive reactions that would not happen by themselves. Two of the phosphates are split off together as pyrophosphate, and the amino acid is left attached to the rest, which is called AMP. Then the amino acid is passed from the AMP to the tRNA (Ibba and Söll, 2000):
 
 $$
 \begin{aligned}
