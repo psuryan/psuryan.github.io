@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="204" viewBox="0 0 480 204" role="img" aria-labelledby="title">
+  <title id="title">Valine on a tRNA whose CAC anticodon pairs with GUG on messenger RNA</title>
+  <style>
+svg {
+  --card:#fffdf9; --border:#e2d6c3; --text:#221e19; --muted:#665d51;
+  --accent:#9c4221; --blue:#2d5a7b; --sugar:#cfe6f5; --amber:#ffebbf;
+  --green:#d5eee4; --purple:#ebdef8; --tint:#f2e9da;
+  font:500 16px "Avenir Next","Nunito Sans","Helvetica Neue",Arial,sans-serif;
+  fill:var(--text);
+}
+@media (prefers-color-scheme:dark) {
+  svg {
+    --card:#2b241c; --border:#3a3229; --text:#efe8dd; --muted:#b9ad9e;
+    --accent:#e7a07a; --blue:#8db8e8; --sugar:#274a5c; --amber:#54441f;
+    --green:#2c4a3a; --purple:#45355a; --tint:#3a2f24;
+  }
+}
+.heading { font-weight:700; }
+.small { font-size:14px; fill:var(--muted); }
+.base { font:600 16px "IBM Plex Mono",Menlo,Consolas,monospace; }
+.stroke { fill:none; stroke:var(--text); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.blue { stroke:var(--blue); }
+.accent { stroke:var(--accent); }
+.split { stroke:var(--border); stroke-width:1; }
+.point { fill:var(--accent); }
+</style>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--accent)"/></marker></defs>
+  <rect x="1" y="1" width="478" height="202" rx="14" fill="var(--card)" stroke="var(--border)"/>
+<circle cx="194" cy="39" r="27" fill="var(--amber)"/>
+  <text x="194" y="45" class="heading" text-anchor="middle">Valine</text>
+  <path d="M194 66V81" class="stroke accent"/>
+  <path d="M181 82H207M194 82V105" class="stroke"/>
+  <text x="137" y="87" class="small" text-anchor="end">tRNA</text>
+  <path d="M144 83H177" class="stroke blue"/>
+  <text x="277" y="122" class="small" text-anchor="start">Anticodon on tRNA</text>
+  <path d="M109 169H279" class="stroke blue"/>
+  <text x="101" y="175" class="small" text-anchor="end">5′</text>
+  <text x="289" y="175" class="small" text-anchor="start">3′</text>
+  <text x="322" y="174" class="small" text-anchor="start">Codon on mRNA</text>
+  <rect x="140" y="105" width="32" height="25" rx="4" fill="var(--sugar)"/>
+  <text x="156" y="123" class="base" text-anchor="middle">C</text>
+  <path d="M156 134v20" class="stroke" stroke-dasharray="3 4"/>
+  <rect x="140" y="156" width="32" height="26" rx="4" fill="var(--purple)"/>
+  <text x="156" y="175" class="base" text-anchor="middle">G</text>
+  <rect x="178" y="105" width="32" height="25" rx="4" fill="var(--green)"/>
+  <text x="194" y="123" class="base" text-anchor="middle">A</text>
+  <path d="M194 134v20" class="stroke" stroke-dasharray="3 4"/>
+  <rect x="178" y="156" width="32" height="26" rx="4" fill="var(--amber)"/>
+  <text x="194" y="175" class="base" text-anchor="middle">U</text>
+  <rect x="216" y="105" width="32" height="25" rx="4" fill="var(--sugar)"/>
+  <text x="232" y="123" class="base" text-anchor="middle">C</text>
+  <path d="M232 134v20" class="stroke" stroke-dasharray="3 4"/>
+  <rect x="216" y="156" width="32" height="26" rx="4" fill="var(--purple)"/>
+  <text x="232" y="175" class="base" text-anchor="middle">G</text>
+</svg>

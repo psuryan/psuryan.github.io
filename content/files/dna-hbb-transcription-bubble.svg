@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="253" viewBox="0 0 560 253" role="img" aria-labelledby="title">
+  <title id="title">RNA polymerase holds a short stretch of DNA open and extends RNA at its 3 prime end</title>
+  <style>
+svg {
+  --card:#fffdf9; --border:#e2d6c3; --text:#221e19; --muted:#665d51;
+  --accent:#9c4221; --blue:#2d5a7b; --sugar:#cfe6f5; --amber:#ffebbf;
+  --green:#d5eee4; --purple:#ebdef8; --tint:#f2e9da;
+  font:500 16px "Avenir Next","Nunito Sans","Helvetica Neue",Arial,sans-serif;
+  fill:var(--text);
+}
+@media (prefers-color-scheme:dark) {
+  svg {
+    --card:#2b241c; --border:#3a3229; --text:#efe8dd; --muted:#b9ad9e;
+    --accent:#e7a07a; --blue:#8db8e8; --sugar:#274a5c; --amber:#54441f;
+    --green:#2c4a3a; --purple:#45355a; --tint:#3a2f24;
+  }
+}
+.heading { font-weight:700; }
+.small { font-size:14px; fill:var(--muted); }
+.base { font:600 16px "IBM Plex Mono",Menlo,Consolas,monospace; }
+.stroke { fill:none; stroke:var(--text); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.blue { stroke:var(--blue); }
+.accent { stroke:var(--accent); }
+.split { stroke:var(--border); stroke-width:1; }
+.point { fill:var(--accent); }
+</style>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--accent)"/></marker></defs>
+  <rect x="1" y="1" width="558" height="251" rx="14" fill="var(--card)" stroke="var(--border)"/>
+<text x="22" y="32" class="heading" text-anchor="start">RNA polymerase moves along the template</text>
+  <path d="M313 53H496" class="stroke accent" marker-end="url(#arrow)"/>
+  <rect x="172" y="66" width="220" height="143" rx="34" fill="var(--tint)"/>
+  <text x="276" y="87" class="small" text-anchor="middle">RNA polymerase II</text>
+  <path d="M42 123H143Q170 123 191 106Q217 89 243 102L317 105Q359 104 379 116Q395 123 420 123H517" class="stroke blue"/>
+  <path d="M42 145H143Q167 145 191 166Q208 181 238 178H329Q361 178 379 154Q389 145 420 145H517" class="stroke blue"/>
+  <path d="M57 123V145M74 123V145M91 123V145M108 123V145M125 123V145M420 123V145M437 123V145M454 123V145M471 123V145M488 123V145M505 123V145" class="stroke blue"/>
+  <path d="M129 205C193 205 192 157 240 157H337" class="stroke accent"/>
+  <path d="M249 158V177M267 158V177M285 158V177M303 158V177M321 158V177" class="stroke accent"/>
+  <circle cx="337" cy="157" r="4" fill="var(--accent)"/>
+  <text x="35" y="115" class="small" text-anchor="start">5′</text>
+  <text x="35" y="164" class="small" text-anchor="start">3′</text>
+  <text x="513" y="115" class="small" text-anchor="start">3′</text>
+  <text x="513" y="164" class="small" text-anchor="start">5′</text>
+  <text x="115" y="222" class="small" text-anchor="start">5′ RNA</text>
+  <path d="M341 156L417 182H479" class="stroke accent"/>
+  <text x="410" y="205" class="small" text-anchor="start">Growing RNA 3′ end</text>
+  <text x="213" y="237" class="small" text-anchor="middle">Template strand runs 3′ to 5′</text>
+  <path d="M204 223L219 181" class="stroke blue"/>
+</svg>

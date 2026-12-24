@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="312" viewBox="0 0 560 312" role="img" aria-labelledby="title">
+  <title id="title">The HBB template span, precursor with an early cap and final mRNA with joined exons</title>
+  <style>
+svg {
+  --card:#fffdf9; --border:#e2d6c3; --text:#221e19; --muted:#665d51;
+  --accent:#9c4221; --blue:#2d5a7b; --sugar:#cfe6f5; --amber:#ffebbf;
+  --green:#d5eee4; --purple:#ebdef8; --tint:#f2e9da;
+  font:500 16px "Avenir Next","Nunito Sans","Helvetica Neue",Arial,sans-serif;
+  fill:var(--text);
+}
+@media (prefers-color-scheme:dark) {
+  svg {
+    --card:#2b241c; --border:#3a3229; --text:#efe8dd; --muted:#b9ad9e;
+    --accent:#e7a07a; --blue:#8db8e8; --sugar:#274a5c; --amber:#54441f;
+    --green:#2c4a3a; --purple:#45355a; --tint:#3a2f24;
+  }
+}
+.heading { font-weight:700; }
+.small { font-size:14px; fill:var(--muted); }
+.base { font:600 16px "IBM Plex Mono",Menlo,Consolas,monospace; }
+.stroke { fill:none; stroke:var(--text); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.blue { stroke:var(--blue); }
+.accent { stroke:var(--accent); }
+.split { stroke:var(--border); stroke-width:1; }
+.point { fill:var(--accent); }
+</style>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--accent)"/></marker></defs>
+  <rect x="1" y="1" width="558" height="310" rx="14" fill="var(--card)" stroke="var(--border)"/>
+<text x="22" y="31" class="heading" text-anchor="start">HBB in DNA</text>
+  <text x="538" y="31" class="small" text-anchor="end">1,608 bp in the annotated span</text>
+  <text x="107" y="55" class="small" text-anchor="middle">Intron 1</text>
+  <text x="301" y="55" class="small" text-anchor="middle">Intron 2</text>
+  <rect x="45" y="64" width="14.3" height="24" rx="0" fill="var(--purple)"/>
+  <rect x="59.3" y="64" width="26.3" height="24" rx="0" fill="var(--sugar)"/>
+  <text x="65.3" y="81" class="base" text-anchor="middle">1</text>
+  <path d="M85.6 76h37.2" class="stroke"/>
+  <rect x="122.8" y="64" width="63.8" height="24" rx="0" fill="var(--sugar)"/>
+  <text x="154.7" y="81" class="base" text-anchor="middle">2</text>
+  <path d="M186.6 76h243.1" class="stroke"/>
+  <rect x="429.7" y="64" width="36.9" height="24" rx="0" fill="var(--sugar)"/>
+  <rect x="466.6" y="64" width="38.3" height="24" rx="0" fill="var(--purple)"/>
+  <text x="467.3" y="81" class="base" text-anchor="middle">3</text>
+  <text x="23" y="82" class="small" text-anchor="start">5′</text>
+  <text x="511" y="82" class="small" text-anchor="start">3′</text>
+  <text x="22" y="117" class="heading" text-anchor="start">Precursor RNA</text>
+  <text x="538" y="117" class="small" text-anchor="end">The cap was added as the RNA emerged.</text>
+  <rect x="45" y="134" width="14.3" height="24" rx="0" fill="var(--purple)"/>
+  <rect x="59.3" y="134" width="26.3" height="24" rx="0" fill="var(--sugar)"/>
+  <text x="65.3" y="151" class="base" text-anchor="middle">1</text>
+  <path d="M85.6 146h37.2" class="stroke"/>
+  <rect x="122.8" y="134" width="63.8" height="24" rx="0" fill="var(--sugar)"/>
+  <text x="154.7" y="151" class="base" text-anchor="middle">2</text>
+  <path d="M186.6 146h243.1" class="stroke"/>
+  <rect x="429.7" y="134" width="36.9" height="24" rx="0" fill="var(--sugar)"/>
+  <rect x="466.6" y="134" width="38.3" height="24" rx="0" fill="var(--purple)"/>
+  <text x="467.3" y="151" class="base" text-anchor="middle">3</text>
+  <circle cx="31" cy="146" r="8" fill="var(--amber)"/>
+  <path d="M505 146h32" class="stroke accent"/>
+  <text x="538" y="182" class="small" text-anchor="end">Cleavage downstream of AAUAAA</text>
+  <path d="M502 161V127" class="stroke accent"/>
+  <path d="M22 198H538" class="split"/>
+  <text x="22" y="226" class="heading" text-anchor="start">Mature messenger RNA</text>
+  <text x="538" y="226" class="small" text-anchor="end">628 bases copied from DNA</text>
+  <rect x="45" y="240" width="32.8" height="24" rx="0" fill="var(--purple)"/>
+  <rect x="77.8" y="240" width="60.3" height="24" rx="0" fill="var(--sugar)"/>
+  <text x="91.5" y="257" class="base" text-anchor="middle">1</text>
+  <path d="M138.0 240v24" class="split"/>
+  <rect x="138.0" y="240" width="146.1" height="24" rx="0" fill="var(--sugar)"/>
+  <text x="211.0" y="257" class="base" text-anchor="middle">2</text>
+  <path d="M284.1 240v24" class="split"/>
+  <rect x="284.1" y="240" width="84.5" height="24" rx="0" fill="var(--sugar)"/>
+  <rect x="368.6" y="240" width="87.8" height="24" rx="0" fill="var(--purple)"/>
+  <text x="370.2" y="257" class="base" text-anchor="middle">3</text>
+  <circle cx="31" cy="252" r="8" fill="var(--amber)"/>
+  <text x="468" y="257" class="base" text-anchor="start">AAAA…</text>
+  <rect x="23" y="281" width="15" height="14" rx="6" fill="var(--amber)"/>
+  <text x="45" y="293" class="small" text-anchor="start">5′ cap</text>
+  <rect x="119" y="281" width="15" height="14" rx="6" fill="var(--purple)"/>
+  <text x="141" y="293" class="small" text-anchor="start">Untranslated</text>
+  <rect x="260" y="281" width="15" height="14" rx="6" fill="var(--sugar)"/>
+  <text x="282" y="293" class="small" text-anchor="start">Coding</text>
+  <text x="535" y="293" class="small" text-anchor="end">mRNA drawn larger</text>
+</svg>

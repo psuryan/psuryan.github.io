@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="227" viewBox="0 0 560 227" role="img" aria-labelledby="title">
+  <title id="title">DNA supplies the template for mRNA, which supplies the instructions for protein, and both product pools have losses</title>
+  <style>
+svg {
+  --card:#fffdf9; --border:#e2d6c3; --text:#221e19; --muted:#665d51;
+  --accent:#9c4221; --blue:#2d5a7b; --sugar:#cfe6f5; --amber:#ffebbf;
+  --green:#d5eee4; --purple:#ebdef8; --tint:#f2e9da;
+  font:500 16px "Avenir Next","Nunito Sans","Helvetica Neue",Arial,sans-serif;
+  fill:var(--text);
+}
+@media (prefers-color-scheme:dark) {
+  svg {
+    --card:#2b241c; --border:#3a3229; --text:#efe8dd; --muted:#b9ad9e;
+    --accent:#e7a07a; --blue:#8db8e8; --sugar:#274a5c; --amber:#54441f;
+    --green:#2c4a3a; --purple:#45355a; --tint:#3a2f24;
+  }
+}
+.heading { font-weight:700; }
+.small { font-size:14px; fill:var(--muted); }
+.base { font:600 16px "IBM Plex Mono",Menlo,Consolas,monospace; }
+.stroke { fill:none; stroke:var(--text); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.blue { stroke:var(--blue); }
+.accent { stroke:var(--accent); }
+.split { stroke:var(--border); stroke-width:1; }
+.point { fill:var(--accent); }
+</style>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--accent)"/></marker></defs>
+  <rect x="1" y="1" width="558" height="225" rx="14" fill="var(--card)" stroke="var(--border)"/>
+<rect x="24" y="78" width="105" height="43" rx="6" fill="var(--purple)"/>
+  <text x="76" y="105" class="heading" text-anchor="middle">HBB DNA</text>
+  <rect x="225" y="78" width="110" height="43" rx="6" fill="var(--sugar)"/>
+  <text x="280" y="105" class="heading" text-anchor="middle">mRNA</text>
+  <rect x="429" y="78" width="106" height="43" rx="6" fill="var(--green)"/>
+  <text x="482" y="105" class="heading" text-anchor="middle">Protein</text>
+  <path d="M134 99H217" class="stroke accent" marker-end="url(#arrow)"/>
+  <path d="M340 99H421" class="stroke accent" marker-end="url(#arrow)"/>
+  <text x="178" y="67" class="small" text-anchor="middle">Production of</text>
+  <text x="178" y="85" class="small" text-anchor="middle">mature RNA</text>
+  <text x="380" y="85" class="small" text-anchor="middle">Translation</text>
+  <text x="279" y="144" class="small" text-anchor="middle">m molecules</text>
+  <text x="482" y="144" class="small" text-anchor="middle">p molecules</text>
+  <path d="M280 150V181" class="stroke accent" marker-end="url(#arrow)"/>
+  <path d="M482 150V181" class="stroke accent" marker-end="url(#arrow)"/>
+  <text x="280" y="206" class="small" text-anchor="middle">RNA loss</text>
+  <text x="482" y="206" class="small" text-anchor="middle">Protein loss</text>
+  <text x="23" y="32" class="heading" text-anchor="start">What sets the number of RNA and protein molecules?</text>
+</svg>

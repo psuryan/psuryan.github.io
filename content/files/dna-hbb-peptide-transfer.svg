@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="531" viewBox="0 0 560 531" role="img" aria-labelledby="title">
+  <title id="title">Three states of the ribosome as it transfers methionine to valine and moves one codon</title>
+  <style>
+svg {
+  --card:#fffdf9; --border:#e2d6c3; --text:#221e19; --muted:#665d51;
+  --accent:#9c4221; --blue:#2d5a7b; --sugar:#cfe6f5; --amber:#ffebbf;
+  --green:#d5eee4; --purple:#ebdef8; --tint:#f2e9da;
+  font:500 16px "Avenir Next","Nunito Sans","Helvetica Neue",Arial,sans-serif;
+  fill:var(--text);
+}
+@media (prefers-color-scheme:dark) {
+  svg {
+    --card:#2b241c; --border:#3a3229; --text:#efe8dd; --muted:#b9ad9e;
+    --accent:#e7a07a; --blue:#8db8e8; --sugar:#274a5c; --amber:#54441f;
+    --green:#2c4a3a; --purple:#45355a; --tint:#3a2f24;
+  }
+}
+.heading { font-weight:700; }
+.small { font-size:14px; fill:var(--muted); }
+.base { font:600 16px "IBM Plex Mono",Menlo,Consolas,monospace; }
+.stroke { fill:none; stroke:var(--text); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.blue { stroke:var(--blue); }
+.accent { stroke:var(--accent); }
+.split { stroke:var(--border); stroke-width:1; }
+.point { fill:var(--accent); }
+</style>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--accent)"/></marker></defs>
+  <rect x="1" y="1" width="558" height="529" rx="14" fill="var(--card)" stroke="var(--border)"/>
+<text x="22" y="31" class="heading" text-anchor="start">Two amino acids on separate tRNAs</text>
+  <rect x="69" y="83" width="223" height="79" rx="21" fill="var(--tint)"/>
+  <path d="M26 148H521" class="stroke blue"/>
+  <text x="24" y="171" class="small" text-anchor="start">5′</text>
+  <text x="522" y="171" class="small" text-anchor="end">3′</text>
+  <rect x="85" y="135" width="66" height="24" rx="6" fill="var(--sugar)"/>
+  <text x="118" y="152" class="base" text-anchor="middle">AUG</text>
+  <rect x="185" y="135" width="66" height="24" rx="6" fill="var(--sugar)"/>
+  <text x="218" y="152" class="base" text-anchor="middle">GUG</text>
+  <rect x="285" y="135" width="66" height="24" rx="6" fill="var(--sugar)"/>
+  <text x="318" y="152" class="base" text-anchor="middle">CAU</text>
+  <rect x="89" y="107" width="58" height="23" rx="6" fill="var(--green)"/>
+  <text x="118" y="123" class="base" text-anchor="middle">UAC</text>
+  <path d="M118 83V107M110 83h16" class="stroke"/>
+  <rect x="189" y="107" width="58" height="23" rx="6" fill="var(--green)"/>
+  <text x="218" y="123" class="base" text-anchor="middle">CAC</text>
+  <path d="M218 83V107M210 83h16" class="stroke"/>
+  <path d="M118 83V74M218 83V74" class="stroke accent"/>
+  <rect x="95" y="51" width="46" height="23" rx="6" fill="var(--purple)"/>
+  <rect x="195" y="51" width="46" height="23" rx="6" fill="var(--amber)"/>
+  <text x="118" y="67" class="base" text-anchor="middle">Met</text>
+  <text x="218" y="67" class="base" text-anchor="middle">Val</text>
+  <text x="383" y="67" class="small" text-anchor="start">Amino acids</text>
+  <text x="383" y="112" class="small" text-anchor="start">Anticodons on tRNA</text>
+  <text x="383" y="140" class="small" text-anchor="start">Codons on mRNA</text>
+  <path d="M22 185H538" class="split"/>
+  <text x="22" y="211" class="heading" text-anchor="start">The chain transfers to the valine tRNA</text>
+  <rect x="69" y="262" width="223" height="79" rx="21" fill="var(--tint)"/>
+  <path d="M26 327H521" class="stroke blue"/>
+  <text x="24" y="350" class="small" text-anchor="start">5′</text>
+  <text x="522" y="350" class="small" text-anchor="end">3′</text>
+  <rect x="85" y="314" width="66" height="24" rx="6" fill="var(--sugar)"/>
+  <text x="118" y="331" class="base" text-anchor="middle">AUG</text>
+  <rect x="185" y="314" width="66" height="24" rx="6" fill="var(--sugar)"/>
+  <text x="218" y="331" class="base" text-anchor="middle">GUG</text>
+  <rect x="285" y="314" width="66" height="24" rx="6" fill="var(--sugar)"/>
+  <text x="318" y="331" class="base" text-anchor="middle">CAU</text>
+  <rect x="89" y="286" width="58" height="23" rx="6" fill="var(--green)"/>
+  <text x="118" y="302" class="base" text-anchor="middle">UAC</text>
+  <path d="M118 262V286M110 262h16" class="stroke"/>
+  <rect x="189" y="286" width="58" height="23" rx="6" fill="var(--green)"/>
+  <text x="218" y="302" class="base" text-anchor="middle">CAC</text>
+  <path d="M218 262V286M210 262h16" class="stroke"/>
+  <path d="M218 262V253M176 241H195" class="stroke accent"/>
+  <rect x="130" y="230" width="46" height="23" rx="6" fill="var(--purple)"/>
+  <rect x="195" y="230" width="46" height="23" rx="6" fill="var(--amber)"/>
+  <text x="153" y="246" class="base" text-anchor="middle">Met</text>
+  <text x="218" y="246" class="base" text-anchor="middle">Val</text>
+  <text x="380" y="246" class="small" text-anchor="start">Only one tRNA carries</text>
+  <text x="380" y="266" class="small" text-anchor="start">the two-residue chain.</text>
+  <path d="M22 361H538" class="split"/>
+  <text x="22" y="387" class="heading" text-anchor="start">The ribosome advances by one codon</text>
+  <rect x="169" y="427" width="223" height="79" rx="21" fill="var(--tint)"/>
+  <path d="M32 492H522" class="stroke blue"/>
+  <text x="24" y="515" class="small" text-anchor="start">5′</text>
+  <text x="522" y="515" class="small" text-anchor="end">3′</text>
+  <rect x="85" y="479" width="66" height="24" rx="6" fill="var(--sugar)"/>
+  <text x="118" y="496" class="base" text-anchor="middle">AUG</text>
+  <rect x="185" y="479" width="66" height="24" rx="6" fill="var(--sugar)"/>
+  <text x="218" y="496" class="base" text-anchor="middle">GUG</text>
+  <rect x="285" y="479" width="66" height="24" rx="6" fill="var(--sugar)"/>
+  <text x="318" y="496" class="base" text-anchor="middle">CAU</text>
+  <rect x="189" y="451" width="58" height="23" rx="6" fill="var(--green)"/>
+  <text x="218" y="467" class="base" text-anchor="middle">CAC</text>
+  <path d="M218 427V451M210 427h16" class="stroke"/>
+  <path d="M218 427V418M176 406H195" class="stroke accent"/>
+  <rect x="130" y="395" width="46" height="23" rx="6" fill="var(--purple)"/>
+  <rect x="195" y="395" width="46" height="23" rx="6" fill="var(--amber)"/>
+  <text x="153" y="411" class="base" text-anchor="middle">Met</text>
+  <text x="218" y="411" class="base" text-anchor="middle">Val</text>
+  <text x="403" y="446" class="small" text-anchor="start">CAU is ready for</text>
+  <text x="403" y="465" class="small" text-anchor="start">the next tRNA.</text>
+</svg>

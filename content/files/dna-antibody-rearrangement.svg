@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="296" viewBox="0 0 560 296" role="img" aria-labelledby="title">
+  <title id="title">An antibody heavy-chain variable region is joined from selected segments in the DNA</title>
+  <style>
+svg {
+  --card:#fffdf9; --border:#e2d6c3; --text:#221e19; --muted:#665d51;
+  --accent:#9c4221; --blue:#2d5a7b; --sugar:#cfe6f5; --amber:#ffebbf;
+  --green:#d5eee4; --purple:#ebdef8; --tint:#f2e9da;
+  font:500 16px "Avenir Next","Nunito Sans","Helvetica Neue",Arial,sans-serif;
+  fill:var(--text);
+}
+@media (prefers-color-scheme:dark) {
+  svg {
+    --card:#2b241c; --border:#3a3229; --text:#efe8dd; --muted:#b9ad9e;
+    --accent:#e7a07a; --blue:#8db8e8; --sugar:#274a5c; --amber:#54441f;
+    --green:#2c4a3a; --purple:#45355a; --tint:#3a2f24;
+  }
+}
+.heading { font-weight:700; }
+.small { font-size:14px; fill:var(--muted); }
+.base { font:600 16px "IBM Plex Mono",Menlo,Consolas,monospace; }
+.stroke { fill:none; stroke:var(--text); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.blue { stroke:var(--blue); }
+.accent { stroke:var(--accent); }
+.split { stroke:var(--border); stroke-width:1; }
+.point { fill:var(--accent); }
+</style>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--accent)"/></marker></defs>
+  <rect x="1" y="1" width="558" height="294" rx="14" fill="var(--card)" stroke="var(--border)"/>
+<text x="22" y="32" class="heading" text-anchor="start">Inherited heavy-chain locus</text>
+  <text x="536" y="32" class="small" text-anchor="end">Each group has several choices.</text>
+  <path d="M28 75H530" class="stroke"/>
+  <rect x="38" y="62" width="34" height="26" rx="3" fill="var(--sugar)"/>
+  <text x="55.0" y="80" class="base" text-anchor="middle">V</text>
+  <rect x="76" y="62" width="34" height="26" rx="3" fill="var(--sugar)"/>
+  <text x="93.0" y="80" class="base" text-anchor="middle">V</text>
+  <rect x="114" y="62" width="34" height="26" rx="3" fill="var(--sugar)"/>
+  <text x="131.0" y="80" class="base" text-anchor="middle">V</text>
+  <rect x="198" y="62" width="34" height="26" rx="3" fill="var(--amber)"/>
+  <text x="215.0" y="80" class="base" text-anchor="middle">D</text>
+  <rect x="236" y="62" width="34" height="26" rx="3" fill="var(--amber)"/>
+  <text x="253.0" y="80" class="base" text-anchor="middle">D</text>
+  <rect x="274" y="62" width="34" height="26" rx="3" fill="var(--amber)"/>
+  <text x="291.0" y="80" class="base" text-anchor="middle">D</text>
+  <rect x="330" y="62" width="34" height="26" rx="3" fill="var(--purple)"/>
+  <text x="347.0" y="80" class="base" text-anchor="middle">J</text>
+  <rect x="368" y="62" width="34" height="26" rx="3" fill="var(--purple)"/>
+  <text x="385.0" y="80" class="base" text-anchor="middle">J</text>
+  <rect x="406" y="62" width="34" height="26" rx="3" fill="var(--purple)"/>
+  <text x="423.0" y="80" class="base" text-anchor="middle">J</text>
+  <rect x="462" y="62" width="68" height="26" rx="3" fill="var(--green)"/>
+  <text x="496.0" y="80" class="small" text-anchor="middle">Constant</text>
+  <path d="M253 94v6h94v-6" class="stroke accent"/>
+  <path d="M300 101v22" class="stroke accent" marker-end="url(#arrow)"/>
+  <text x="22" y="144" class="heading" text-anchor="start">D joins J</text>
+  <path d="M28 180H530" class="stroke"/>
+  <rect x="38" y="167" width="34" height="26" rx="3" fill="var(--sugar)"/>
+  <text x="55.0" y="185" class="base" text-anchor="middle">V</text>
+  <rect x="76" y="167" width="34" height="26" rx="3" fill="var(--sugar)"/>
+  <text x="93.0" y="185" class="base" text-anchor="middle">V</text>
+  <rect x="114" y="167" width="34" height="26" rx="3" fill="var(--sugar)"/>
+  <text x="131.0" y="185" class="base" text-anchor="middle">V</text>
+  <rect x="198" y="167" width="34" height="26" rx="3" fill="var(--amber)"/>
+  <text x="215.0" y="185" class="base" text-anchor="middle">D</text>
+  <rect x="236" y="167" width="34" height="26" rx="3" fill="var(--amber)"/>
+  <text x="253.0" y="185" class="base" text-anchor="middle">D</text>
+  <rect x="270" y="167" width="34" height="26" rx="3" fill="var(--purple)"/>
+  <text x="287.0" y="185" class="base" text-anchor="middle">J</text>
+  <rect x="308" y="167" width="34" height="26" rx="3" fill="var(--purple)"/>
+  <text x="325.0" y="185" class="base" text-anchor="middle">J</text>
+  <rect x="346" y="167" width="34" height="26" rx="3" fill="var(--purple)"/>
+  <text x="363.0" y="185" class="base" text-anchor="middle">J</text>
+  <rect x="462" y="167" width="68" height="26" rx="3" fill="var(--green)"/>
+  <text x="496.0" y="185" class="small" text-anchor="middle">Constant</text>
+  <path d="M93 199v6h160v-6" class="stroke accent"/>
+  <path d="M173 206v18" class="stroke accent" marker-end="url(#arrow)"/>
+  <text x="22" y="249" class="heading" text-anchor="start">V joins the connected DJ</text>
+  <path d="M28 274H530" class="stroke"/>
+  <rect x="38" y="261" width="34" height="26" rx="3" fill="var(--sugar)"/>
+  <text x="55.0" y="279" class="base" text-anchor="middle">V</text>
+  <rect x="76" y="261" width="34" height="26" rx="3" fill="var(--sugar)"/>
+  <text x="93.0" y="279" class="base" text-anchor="middle">V</text>
+  <rect x="110" y="261" width="34" height="26" rx="3" fill="var(--amber)"/>
+  <text x="127.0" y="279" class="base" text-anchor="middle">D</text>
+  <rect x="144" y="261" width="34" height="26" rx="3" fill="var(--purple)"/>
+  <text x="161.0" y="279" class="base" text-anchor="middle">J</text>
+  <rect x="182" y="261" width="34" height="26" rx="3" fill="var(--purple)"/>
+  <text x="199.0" y="279" class="base" text-anchor="middle">J</text>
+  <rect x="220" y="261" width="34" height="26" rx="3" fill="var(--purple)"/>
+  <text x="237.0" y="279" class="base" text-anchor="middle">J</text>
+  <rect x="462" y="261" width="68" height="26" rx="3" fill="var(--green)"/>
+  <text x="496.0" y="279" class="small" text-anchor="middle">Constant</text>
+  <text x="320" y="246" class="small" text-anchor="start">Rearranged DNA</text>
+</svg>

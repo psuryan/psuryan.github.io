@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="338" viewBox="0 0 560 338" role="img" aria-labelledby="title">
+  <title id="title">An incorporated nucleotide extends a DNA strand by one base</title>
+  <style>
+svg {
+  --card:#fffdf9; --border:#e2d6c3; --text:#221e19; --muted:#665d51;
+  --accent:#9c4221; --blue:#2d5a7b; --sugar:#cfe6f5; --amber:#ffebbf;
+  --green:#d5eee4; --purple:#ebdef8; --tint:#f2e9da;
+  font:500 16px "Avenir Next","Nunito Sans","Helvetica Neue",Arial,sans-serif;
+  fill:var(--text);
+}
+@media (prefers-color-scheme:dark) {
+  svg {
+    --card:#2b241c; --border:#3a3229; --text:#efe8dd; --muted:#b9ad9e;
+    --accent:#e7a07a; --blue:#8db8e8; --sugar:#274a5c; --amber:#54441f;
+    --green:#2c4a3a; --purple:#45355a; --tint:#3a2f24;
+  }
+}
+.heading { font-weight:700; }
+.small { font-size:14px; fill:var(--muted); }
+.base { font:600 16px "IBM Plex Mono",Menlo,Consolas,monospace; }
+.stroke { fill:none; stroke:var(--text); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.blue { stroke:var(--blue); }
+.accent { stroke:var(--accent); }
+.split { stroke:var(--border); stroke-width:1; }
+.point { fill:var(--accent); }
+</style>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--accent)"/></marker></defs>
+  <rect x="1" y="1" width="558" height="336" rx="14" fill="var(--card)" stroke="var(--border)"/>
+<text x="22" y="32" class="heading" text-anchor="start">Before addition</text>
+  <text x="22" y="58" class="small" text-anchor="start">End of the DNA strand</text>
+  <text x="240" y="58" class="small" text-anchor="start">Incoming nucleotide with three phosphates</text>
+  <path d="M24 122H56M110 122H127" class="stroke"/>
+  <rect x="56" y="105" width="54" height="34" rx="6" fill="var(--sugar)"/>
+  <text x="83" y="127" class="small" text-anchor="middle">sugar</text>
+  <circle cx="83" cy="80" r="14" fill="var(--green)"/>
+  <text x="83" y="85" class="base" text-anchor="middle">A</text>
+  <path d="M83 94V105" class="stroke"/>
+  <text x="53" y="154" class="small" text-anchor="middle">5′</text>
+  <text x="113" y="154" class="small" text-anchor="middle">3′</text>
+  <text x="143" y="127" class="base" text-anchor="middle">OH</text>
+  <circle cx="237" cy="122" r="16" fill="var(--amber)"/>
+  <text x="237" y="127" class="base" text-anchor="middle">Pγ</text>
+  <text x="237" y="151" class="small" text-anchor="middle">gamma</text>
+  <circle cx="289" cy="122" r="16" fill="var(--amber)"/>
+  <text x="289" y="127" class="base" text-anchor="middle">Pβ</text>
+  <text x="289" y="151" class="small" text-anchor="middle">beta</text>
+  <circle cx="341" cy="122" r="16" fill="var(--amber)"/>
+  <text x="341" y="127" class="base" text-anchor="middle">Pα</text>
+  <text x="341" y="151" class="small" text-anchor="middle">alpha</text>
+  <path d="M253 122H256M270 122H273M305 122H308M322 122H325M357 122H365M383 122H408" class="stroke"/>
+  <text x="263" y="127" class="base" text-anchor="middle">O</text>
+  <text x="315" y="127" class="base" text-anchor="middle">O</text>
+  <text x="374" y="127" class="base" text-anchor="middle">O</text>
+  <rect x="408" y="105" width="54" height="34" rx="6" fill="var(--sugar)"/>
+  <text x="435" y="127" class="small" text-anchor="middle">sugar</text>
+  <circle cx="435" cy="80" r="14" fill="var(--purple)"/>
+  <text x="435" y="85" class="base" text-anchor="middle">G</text>
+  <path d="M435 94V105" class="stroke"/>
+  <text x="405" y="154" class="small" text-anchor="middle">5′</text>
+  <text x="465" y="154" class="small" text-anchor="middle">3′</text>
+  <path d="M462 122H478" class="stroke"/>
+  <text x="496" y="127" class="base" text-anchor="middle">OH</text>
+  <path d="M22 166H538" class="split"/>
+  <path d="M528 146V181" class="stroke accent" marker-end="url(#arrow)"/>
+  <text x="22" y="197" class="heading" text-anchor="start">After addition</text>
+  <path d="M24 260H56M110 260H128M159 260H182M214 260H244M263 260H293M347 260H369" class="stroke"/>
+  <path d="M159 260H182" class="stroke accent"/>
+  <rect x="56" y="243" width="54" height="34" rx="6" fill="var(--sugar)"/>
+  <text x="83" y="265" class="small" text-anchor="middle">sugar</text>
+  <circle cx="83" cy="218" r="14" fill="var(--green)"/>
+  <text x="83" y="223" class="base" text-anchor="middle">A</text>
+  <path d="M83 232V243" class="stroke"/>
+  <text x="53" y="292" class="small" text-anchor="middle">5′</text>
+  <text x="113" y="292" class="small" text-anchor="middle">3′</text>
+  <text x="144" y="265" class="base" text-anchor="middle">O</text>
+  <circle cx="198" cy="260" r="16" fill="var(--amber)"/>
+  <text x="198" y="265" class="base" text-anchor="middle">Pα</text>
+  <text x="253" y="265" class="base" text-anchor="middle">O</text>
+  <rect x="293" y="243" width="54" height="34" rx="6" fill="var(--sugar)"/>
+  <text x="320" y="265" class="small" text-anchor="middle">sugar</text>
+  <circle cx="320" cy="218" r="14" fill="var(--purple)"/>
+  <text x="320" y="223" class="base" text-anchor="middle">G</text>
+  <path d="M320 232V243" class="stroke"/>
+  <text x="290" y="292" class="small" text-anchor="middle">5′</text>
+  <text x="350" y="292" class="small" text-anchor="middle">3′</text>
+  <text x="388" y="265" class="base" text-anchor="middle">OH</text>
+  <path d="M94 306H152L169 264" class="stroke accent"/>
+  <text x="22" y="312" class="small" text-anchor="start">New bond</text>
+  <text x="270" y="312" class="small" text-anchor="start">New 3′ end</text>
+  <path d="M348 307H387V277" class="stroke accent"/>
+  <text x="426" y="264" class="small" text-anchor="start">+ pyrophosphate</text>
+  <text x="426" y="286" class="small" text-anchor="start">Pβ and Pγ</text>
+  <text x="426" y="305" class="small" text-anchor="start">leave together</text>
+</svg>

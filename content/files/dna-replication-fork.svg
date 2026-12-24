@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="280" viewBox="0 0 560 280" role="img" aria-labelledby="title">
+  <title id="title">Opposite directions of new DNA synthesis at one moving replication fork</title>
+  <style>
+svg {
+  --card:#fffdf9; --border:#e2d6c3; --text:#221e19; --muted:#665d51;
+  --accent:#9c4221; --blue:#2d5a7b; --sugar:#cfe6f5; --amber:#ffebbf;
+  --green:#d5eee4; --purple:#ebdef8; --tint:#f2e9da;
+  font:500 16px "Avenir Next","Nunito Sans","Helvetica Neue",Arial,sans-serif;
+  fill:var(--text);
+}
+@media (prefers-color-scheme:dark) {
+  svg {
+    --card:#2b241c; --border:#3a3229; --text:#efe8dd; --muted:#b9ad9e;
+    --accent:#e7a07a; --blue:#8db8e8; --sugar:#274a5c; --amber:#54441f;
+    --green:#2c4a3a; --purple:#45355a; --tint:#3a2f24;
+  }
+}
+.heading { font-weight:700; }
+.small { font-size:14px; fill:var(--muted); }
+.base { font:600 16px "IBM Plex Mono",Menlo,Consolas,monospace; }
+.stroke { fill:none; stroke:var(--text); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.blue { stroke:var(--blue); }
+.accent { stroke:var(--accent); }
+.split { stroke:var(--border); stroke-width:1; }
+.point { fill:var(--accent); }
+</style>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--accent)"/></marker></defs>
+  <rect x="1" y="1" width="558" height="278" rx="14" fill="var(--card)" stroke="var(--border)"/>
+<text x="22" y="33" class="heading" text-anchor="start">A replication fork</text>
+  <text x="389" y="48" class="small" text-anchor="start">Fork moves</text>
+  <path d="M388 58H526" class="stroke accent" marker-end="url(#arrow)"/>
+  <path d="M54 88H312Q355 88 391 124H526" class="stroke blue"/>
+  <path d="M54 198H312Q355 198 391 151H526" class="stroke blue"/>
+  <path d="M397 124V151M418 124V151M439 124V151M460 124V151M481 124V151M502 124V151" class="stroke blue"/>
+  <text x="33" y="92" class="base" text-anchor="start">3′</text>
+  <text x="531" y="129" class="base" text-anchor="start">5′</text>
+  <text x="33" y="203" class="base" text-anchor="start">5′</text>
+  <text x="531" y="156" class="base" text-anchor="start">3′</text>
+  <text x="45" y="118" class="small" text-anchor="start">5′</text>
+  <path d="M69 111H336" class="stroke accent" marker-end="url(#arrow)"/>
+  <text x="344" y="116" class="small" text-anchor="start">3′</text>
+  <text x="168" y="137" class="small" text-anchor="middle">New strand grows with the fork</text>
+  <path d="M333 173H259" class="stroke accent" marker-end="url(#arrow)"/>
+  <path d="M242 173H163" class="stroke accent" marker-end="url(#arrow)"/>
+  <path d="M146 173H66" class="stroke accent" marker-end="url(#arrow)"/>
+  <text x="40" y="177" class="small" text-anchor="start">3′</text>
+  <text x="339" y="177" class="small" text-anchor="start">5′</text>
+  <text x="212" y="219" class="small" text-anchor="middle">Short pieces grow away from the fork</text>
+  <text x="445" y="181" class="small" text-anchor="start">Parental DNA</text>
+  <path d="M25 250H55" class="stroke blue"/>
+  <text x="65" y="255" class="small" text-anchor="start">Parental strands</text>
+  <path d="M232 250H262" class="stroke accent"/>
+  <text x="272" y="255" class="small" text-anchor="start">New strands</text>
+</svg>

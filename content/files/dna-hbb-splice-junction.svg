@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="383" viewBox="0 0 560 383" role="img" aria-labelledby="title">
+  <title id="title">Two coupled reactions remove HBB intron 1 and join AG to G across the first exon junction</title>
+  <style>
+svg {
+  --card:#fffdf9; --border:#e2d6c3; --text:#221e19; --muted:#665d51;
+  --accent:#9c4221; --blue:#2d5a7b; --sugar:#cfe6f5; --amber:#ffebbf;
+  --green:#d5eee4; --purple:#ebdef8; --tint:#f2e9da;
+  font:500 16px "Avenir Next","Nunito Sans","Helvetica Neue",Arial,sans-serif;
+  fill:var(--text);
+}
+@media (prefers-color-scheme:dark) {
+  svg {
+    --card:#2b241c; --border:#3a3229; --text:#efe8dd; --muted:#b9ad9e;
+    --accent:#e7a07a; --blue:#8db8e8; --sugar:#274a5c; --amber:#54441f;
+    --green:#2c4a3a; --purple:#45355a; --tint:#3a2f24;
+  }
+}
+.heading { font-weight:700; }
+.small { font-size:14px; fill:var(--muted); }
+.base { font:600 16px "IBM Plex Mono",Menlo,Consolas,monospace; }
+.stroke { fill:none; stroke:var(--text); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.blue { stroke:var(--blue); }
+.accent { stroke:var(--accent); }
+.split { stroke:var(--border); stroke-width:1; }
+.point { fill:var(--accent); }
+</style>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--accent)"/></marker></defs>
+  <rect x="1" y="1" width="558" height="381" rx="14" fill="var(--card)" stroke="var(--border)"/>
+<text x="22" y="33" class="heading" text-anchor="start">Before splicing</text>
+  <text x="537" y="33" class="small" text-anchor="end">Exon 1, intron 1, exon 2 in HBB</text>
+  <rect x="58" y="58" width="124" height="32" rx="3" fill="var(--sugar)"/>
+  <rect x="182" y="58" width="200" height="32" rx="0" fill="var(--tint)"/>
+  <rect x="382" y="58" width="121" height="32" rx="3" fill="var(--sugar)"/>
+  <text x="32" y="79" class="small" text-anchor="start">5′</text>
+  <text x="511" y="79" class="small" text-anchor="start">3′</text>
+  <text x="157" y="79" class="base" text-anchor="middle">AG</text>
+  <text x="203" y="79" class="base" text-anchor="middle">GU</text>
+  <text x="238" y="79" class="base" text-anchor="middle">…</text>
+  <text x="273" y="79" class="base" text-anchor="middle">A</text>
+  <text x="310" y="79" class="base" text-anchor="middle">…</text>
+  <text x="359" y="79" class="base" text-anchor="middle">AG</text>
+  <text x="401" y="79" class="base" text-anchor="middle">G</text>
+  <path d="M273 90V103" class="stroke accent"/>
+  <text x="273" y="121" class="small" text-anchor="middle">Branch-point A</text>
+  <path d="M22 137H538" class="split"/>
+  <text x="22" y="164" class="heading" text-anchor="start">The intron forms a loop</text>
+  <rect x="57" y="198" width="105" height="32" rx="3" fill="var(--sugar)"/>
+  <text x="139" y="219" class="base" text-anchor="middle">AG</text>
+  <text x="168" y="220" class="small" text-anchor="start">3′ OH</text>
+  <path d="M336 211C310 154 236 175 258 217C278 253 319 223 336 211L382 211" class="stroke accent"/>
+  <circle cx="336" cy="211" r="5" fill="var(--accent)"/>
+  <text x="337" y="192" class="base" text-anchor="middle">A</text>
+  <text x="369" y="203" class="base" text-anchor="middle">AG</text>
+  <rect x="382" y="195" width="121" height="32" rx="3" fill="var(--sugar)"/>
+  <text x="401" y="217" class="base" text-anchor="middle">G</text>
+  <path d="M202 226Q266 260 373 226" class="stroke accent" marker-end="url(#arrow)"/>
+  <text x="242" y="265" class="small" text-anchor="middle">The freed exon end joins the next exon.</text>
+  <path d="M22 282H538" class="split"/>
+  <text x="22" y="308" class="heading" text-anchor="start">The splice junction</text>
+  <rect x="58" y="322" width="124" height="32" rx="3" fill="var(--sugar)"/>
+  <rect x="182" y="322" width="121" height="32" rx="3" fill="var(--sugar)"/>
+  <path d="M182 322V354" class="split"/>
+  <text x="160" y="344" class="base" text-anchor="middle">AG</text>
+  <text x="194" y="344" class="base" text-anchor="middle">G</text>
+  <path d="M144 357v4h60v-4" class="stroke accent"/>
+  <text x="228" y="372" class="small" text-anchor="middle">AGG specifies arginine.</text>
+  <path d="M454 340C428 295 373 309 388 340C403 369 442 348 454 340L494 356" class="stroke accent"/>
+  <circle cx="454" cy="340" r="4" fill="var(--accent)"/>
+  <text x="453" y="377" class="small" text-anchor="middle">Released intron</text>
+</svg>

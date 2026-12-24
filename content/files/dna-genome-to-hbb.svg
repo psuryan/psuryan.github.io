@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="414" viewBox="0 0 560 414" role="img" aria-labelledby="title">
+  <title id="title">The 1,608-base-pair HBB transcript span takes up a small part of human chromosome 11</title>
+  <style>
+svg {
+  --card:#fffdf9; --border:#e2d6c3; --text:#221e19; --muted:#665d51;
+  --accent:#9c4221; --blue:#2d5a7b; --sugar:#cfe6f5; --amber:#ffebbf;
+  --green:#d5eee4; --purple:#ebdef8; --tint:#f2e9da;
+  font:500 16px "Avenir Next","Nunito Sans","Helvetica Neue",Arial,sans-serif;
+  fill:var(--text);
+}
+@media (prefers-color-scheme:dark) {
+  svg {
+    --card:#2b241c; --border:#3a3229; --text:#efe8dd; --muted:#b9ad9e;
+    --accent:#e7a07a; --blue:#8db8e8; --sugar:#274a5c; --amber:#54441f;
+    --green:#2c4a3a; --purple:#45355a; --tint:#3a2f24;
+  }
+}
+.heading { font-weight:700; }
+.small { font-size:14px; fill:var(--muted); }
+.base { font:600 16px "IBM Plex Mono",Menlo,Consolas,monospace; }
+.stroke { fill:none; stroke:var(--text); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.blue { stroke:var(--blue); }
+.accent { stroke:var(--accent); }
+.split { stroke:var(--border); stroke-width:1; }
+.point { fill:var(--accent); }
+</style>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--accent)"/></marker></defs>
+  <rect x="1" y="1" width="558" height="412" rx="14" fill="var(--card)" stroke="var(--border)"/>
+<text x="24" y="32" class="heading" text-anchor="start">One set of human nuclear chromosomes</text>
+  <text x="24" y="55" class="small" text-anchor="start">About 3.1 billion base pairs in total</text>
+  <rect x="38" y="69" width="40" height="26" rx="6" fill="var(--tint)"/>
+  <text x="58.0" y="87" class="base" text-anchor="middle">1</text>
+  <rect x="88" y="69" width="40" height="26" rx="6" fill="var(--tint)"/>
+  <text x="108.0" y="87" class="base" text-anchor="middle">2</text>
+  <text x="157" y="86" class="base" text-anchor="middle">…</text>
+  <rect x="199" y="69" width="40" height="26" rx="6" fill="var(--sugar)"/>
+  <text x="219.0" y="87" class="base" text-anchor="middle">11</text>
+  <text x="275" y="86" class="base" text-anchor="middle">…</text>
+  <rect x="322" y="69" width="40" height="26" rx="6" fill="var(--tint)"/>
+  <text x="342.0" y="87" class="base" text-anchor="middle">22</text>
+  <rect x="382" y="69" width="68" height="26" rx="6" fill="var(--tint)"/>
+  <text x="416.0" y="87" class="base" text-anchor="middle">X or Y</text>
+  <path d="M219 100V114" class="stroke accent" marker-end="url(#arrow)"/>
+  <path d="M24 125H536" class="split"/>
+  <text x="24" y="152" class="heading" text-anchor="start">Chromosome 11</text>
+  <text x="536" y="152" class="small" text-anchor="end">135,086,622 base pairs</text>
+  <path d="M38 186H522" class="stroke blue"/>
+  <path d="M38 180V192M522 180V192" class="stroke blue"/>
+  <circle cx="56.7" cy="186" r="5" fill="var(--accent)"/>
+  <path d="M56.7 179v-7h20" class="stroke accent"/>
+  <text x="81.7" y="177" class="small" text-anchor="start">HBB, near base 5.23 million</text>
+  <text x="38" y="211" class="small" text-anchor="start">Start of chromosome</text>
+  <text x="522" y="211" class="small" text-anchor="end">End of chromosome</text>
+  <path d="M55.7 218L39 241M57.7 218L521 241" class="stroke accent"/>
+  <text x="24" y="268" class="heading" text-anchor="start">The HBB neighborhood, enlarged</text>
+  <path d="M35 303H523" class="stroke blue"/>
+  <rect x="82" y="289" width="313" height="27" rx="3" fill="var(--sugar)"/>
+  <text x="238.5" y="307" class="small" text-anchor="middle">HBB transcript span (1,608 base pairs)</text>
+  <rect x="395" y="289" width="103" height="27" rx="3" fill="var(--amber)"/>
+  <text x="446.5" y="307" class="small" text-anchor="middle">Promoter</text>
+  <path d="M395 321H86" class="stroke accent" marker-end="url(#arrow)"/>
+  <text x="238.5" y="343" class="small" text-anchor="middle">Direction of transcription</text>
+  <text x="82" y="375" class="base" text-anchor="middle">5,225,463</text>
+  <text x="395" y="375" class="base" text-anchor="middle">5,227,071</text>
+  <path d="M82 349v8M395 349v8" class="stroke blue"/>
+  <text x="238" y="397" class="small" text-anchor="middle">GRCh38 reference coordinates</text>
+</svg>

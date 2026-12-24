@@ -4,65 +4,61 @@ subtitle: "An Introduction to Molecular Biology for Machine Learning Researchers
 date: 2023-05-16
 ---
 
-If our bodies are capable of manufacturing proteins, why do we need to eat them?
+When you eat an egg, your digestive system breaks its proteins into amino acids. Some of those amino acids enter your blood and make their way into developing red blood cells. There they can become part of hemoglobin, the protein that carries oxygen. The order in which the amino acids were joined in the egg has been lost. Where does the order for hemoglobin come from?
 
-Consider what happens when you eat an egg. The egg contains many different proteins, and the most abundant one in the white is called ovalbumin. Your digestive system breaks these proteins down into smaller molecules, many of which enter your bloodstream and find their way into individual cells throughout your body. Some are used as fuel. Others are used as building material, so that part of a chicken's egg this morning may later be part of a human muscle, an enzyme in your liver or an antibody circulating in your blood.
+A developing red blood cell keeps its DNA in the nucleus. It copies a stretch of that DNA into RNA and sends the finished RNA through a pore in the two membranes that enclose the nucleus. In the fluid outside the nucleus, called the **cytosol**, a molecular machine called a **ribosome** uses the RNA to build a chain. The building blocks arrive through transport proteins in the cell membrane or come from within the cell.
 
-How does that happen? And what determines which of these molecules your body manufactures? To answer these questions, we first need to understand what a protein is.
+![Two routes meet at a ribosome. Amino acids reach the cytosol through digestion and transport, and messenger RNA reaches it from the nucleus.](files/dna-intro-pathways.svg)
+
+*The solid arrows follow amino acids. The dashed arrows follow the sequence as it is copied and carried by messenger RNA. The messenger RNA itself crosses the nuclear envelope, but its atoms do not become part of the protein. The amino acid carrier, called transfer RNA, appears again when we follow the ribosome.*
+
+We will follow one of hemoglobin's chains, **beta-globin**, from its sequence in DNA to the assembled protein. That path connects three kinds of data a machine learning researcher may encounter: DNA sequences indexed by genomic position, RNA measurements indexed by gene and cell, and protein sequences whose residues occupy positions in three-dimensional space.
 
 ## Part 1. Proteins and the information to make them
 
 ### What is a protein?
 
-Imagine that we could take a single protein molecule, carefully unfold it and stretch out one of its chains. Some proteins consist of one chain and others of several. If we could examine the chain at sufficiently high resolution, we would find a row of smaller units, each chemically bonded to the next. Each unit was once a separate small molecule called an amino acid.
+We can get some idea of what a protein is by following one chain in the folded structure below. The chain is **beta-globin**, one of the components of adult hemoglobin. Imagine lifting it out and stretching it so the links sit in one row. The chain is made of smaller units joined by chemical bonds. Each of those units came from a molecule called an amino acid. A newly made human beta-globin chain contains 147 residues. The cell removes the first methionine as the chain matures, so the beta-globin in adult hemoglobin has 146. The folded structure in the next figure is the mature chain. The stretched row below it represents the newly made chain. [UniProt P68871](https://www.uniprot.org/uniprotkb/P68871/entry), [PDB 1A3N](https://www.rcsb.org/structure/1A3N).
 
-The drawing below shows this for beta-globin, a protein that we will follow through the whole article. It is one of the components of hemoglobin, the molecule with which red blood cells carry oxygen through the body. Folded, a beta-globin chain is a compact object less than 5 nanometers across, where a nanometer (nm) is a billionth of a meter. Stretched out, the same chain would be about 50 nm long and would consist of 147 amino acids in a row.
+![Mature folded beta-globin beside assembled hemoglobin, and the newly made beta-globin chain drawn stretched out below.](files/dna-intro-protein.svg)
 
-![A folded beta-globin chain and a hemoglobin molecule of four chains, the same beta-globin chain stretched out to about 50 nanometers as a row of 147 units, and its first ten units enlarged, each one an amino acid](files/dna-intro-protein.svg)
+*The folded figures share a 2 nm scale bar. One nanometer is a billionth of a meter. The ribbons follow the backbones through space, and the small rust-colored structures are hemes. The stretched row has its own 10 nm scale bar. Taking about 0.36 nm per residue for an extended backbone gives $147 \times 0.36\,\mathrm{nm} \approx 53\,\mathrm{nm}$, or about 50 nm for the newly made chain. Stretching is a way to compare lengths. In the cell, the chain can begin folding while it is still being made.* [Contour-length estimate used in single-molecule experiments](https://pmc.ncbi.nlm.nih.gov/articles/PMC5000074/).
 
-*From folded protein to amino acids. The folded structures at the top are to scale and were determined with X-rays (PDB entry 1A3N). They are drawn as ribbons that follow the chain through space, with individual atoms left out except in the heme, which is described below. The orange part is the beginning of the chain. Its first amino acid is missing from the folded structure because the cell removes it after the chain has been made. The stretched-out chain is drawn at a smaller scale, with its own scale bar.*
-
-To see why the order of these units matters, we first need to know what one unit is.
+The stretched chain has the same kind of backbone all along it. What varies at each position, and how can a change at one position affect such a compact object? To answer that we need to look at how amino acids connect.
 
 ### What is an amino acid?
 
-An amino acid is a small molecule of between 10 and 27 atoms. Its atoms are held together by **covalent bonds**, in which two neighboring atoms share a pair of electrons. Covalent bonds are strong. At body temperature they practically never break by themselves, and making or breaking one is a chemical reaction. In the drawings below, each line between two atoms is a covalent bond, and a double line is a double bond, in which two pairs of electrons are shared. The letters are the usual chemical symbols: C for carbon, H for hydrogen, N for nitrogen, O for oxygen and S for sulfur. A label such as CH₃ is shorthand for a carbon atom with three hydrogen atoms attached to it.
+To understand how the chain forms, look for the shared atoms in the drawing. To understand what can change when a residue is substituted, look for the part that differs between amino acids.
 
-Every amino acid is built around one carbon atom, called the central carbon or alpha carbon. A carbon atom forms four covalent bonds, and the central carbon uses them to bond to four partners:
+![The central carbon of an amino acid is attached to an amino group, a carboxyl group, hydrogen, and a variable side chain.](files/dna-amino-acid.svg)
 
-![The general structure of an amino acid: an amino group, a central carbon carrying a hydrogen atom and a side chain R, and a carboxyl group](files/dna-amino-acid.svg)
+*Each line is a covalent bond, in which atoms share electrons. Two lines show two shared pairs. C is carbon, H is hydrogen, N is nitrogen, O is oxygen and S is sulfur. When several atoms are written together, a label such as CH₃ groups a carbon and its three attached hydrogens.*
 
-*The parts of an amino acid. R stands for the side chain, which is different in each kind of amino acid.*
+Start with the central carbon. Going to the left in the drawing, it is attached to an **amino group**, whose nitrogen helps make the link to the previous residue. Going to the right, it is attached to a **carboxyl group**, whose carbon helps make the link to the next residue. The other two bonds connect to a hydrogen and to the **side chain**, shown as R. The side chain gives the residue its identity. Glycine has H for R, so it has two hydrogens attached to the central carbon. Proline has a side chain that curves back and bonds to the amino nitrogen, forming a ring.
 
-On one side the central carbon is bonded to an **amino group**, a nitrogen atom with two hydrogen atoms, written H₂N. On the other side it is bonded to a **carboxyl group**, a carbon atom with a double bond to one oxygen atom and a single bond to an OH group. The third bond goes to a single hydrogen atom. The fourth goes to the **side chain**, which is written R when we want to speak of any amino acid at once. The side chain is the part that differs from one amino acid to another. Two of the 20 standard amino acids depart slightly from this pattern. In glycine the side chain is itself a hydrogen atom, so its central carbon carries two hydrogens. In proline the side chain bends back and is bonded to the nitrogen of the amino group, forming a ring.
+A protein is assembled in water, and the way these molecules interact with water will matter when we examine the folded chain. The neutral drawings show which atoms are attached. In cell fluid a typical free amino acid carries opposite charges at the two linking groups. The amino group can accept a proton, leaving a positive charge. The carboxyl group can give up a proton, leaving a negative charge. A proton here is the positively charged nucleus of a hydrogen atom. Some side chains can carry a charge of their own. That charge can remain when the other groups are joined into the backbone.
 
-The name comes from the two groups. The carboxyl group is an acid, which means that in water it tends to release the hydrogen of its OH group as a positively charged ion, and is left with a negative charge. The amino group tends to take up such an ion and becomes positively charged. In a cell the groups of a free amino acid usually carry these charges, but the drawings show the uncharged form, in which the atoms are easier to follow.
+![Four amino acids with their shared parts in blue and their different side chains in amber.](files/dna-amino-acids-four.svg)
 
-Cells use 20 standard kinds of amino acid to make proteins. Four of them are drawn below.
+*The blue part shows the scaffold used for joining, and the amber part shows what takes the place of R. The diagram draws the neutral form and labels the charged side chain of glutamate in the cell.*
 
-![Glycine, alanine, valine and glutamic acid drawn side by side. The amino group, central carbon with its hydrogen and carboxyl group are the same in all four and shaded blue. The side chains, shaded amber, are a hydrogen atom, a methyl group, a branched group of three carbons, and a chain ending in a second carboxyl group](files/dna-amino-acids-four.svg)
-
-*Four of the 20 amino acids. The part shaded blue is the same in all of them. The side chain, shaded amber, takes the place of R.*
-
-In glycine the side chain is a single hydrogen atom, which makes glycine the smallest amino acid. In alanine it is a CH₃ group. Valine has a branched side chain of three carbon atoms and their hydrogens. Glutamic acid has a chain of two carbon atoms that ends in a second carboxyl group, and in the cell this group carries a negative charge. Across the 20 amino acids the side chains differ in size, in shape, in electric charge and in how they behave towards water. These differences are the reason why the order of amino acids in a chain matters, as we will see shortly.
+Look particularly at valine and glutamate, the molecules we will compare in the sickle cell example. Valine's amber part is made of carbon and hydrogen. Glutamic acid’s side chain has two CH₂ groups followed by a carboxyl group. In the cell that group usually loses a proton. We call the resulting charged form glutamate. Valine therefore exposes a chemically different surface to water. At the other end of the comparison, glycine projects only a hydrogen and alanine projects a CH₃ group. All four can be assembled using the same links. [Molecular Biology of the Cell, protein structure](https://www.ncbi.nlm.nih.gov/books/NBK26830/).
 
 ### How are amino acids joined?
 
-Amino acids are joined through the parts that they share, not through their side chains. The carbon atom of the carboxyl group of one amino acid forms a covalent bond with the nitrogen atom of the amino group of the next. The OH of the carboxyl group and one hydrogen atom of the amino group are released, and together they form a molecule of water:
+To make a chain, join the carboxyl carbon of one amino acid to the amino nitrogen of the next. The side chains are left attached to their own central carbons.
 
-![Methionine and valine are joined by a peptide bond between the carbon of the carboxyl group of methionine and the nitrogen of the amino group of valine, and an OH and an H are released as water](files/dna-peptide-bond.svg)
+![Methionine and valine drawn separately, then as a two-residue chain with the new peptide bond highlighted.](files/dna-peptide-bond.svg)
 
-*Methionine and valine, the first two amino acids of beta-globin, joined into a chain of two. The red line is the new bond. The drawing shows only the net change, as explained below.*
+*The first two amino acids of newly made beta-globin. The drawing compares the free amino acids with the joined product. The circled OH and H account for the difference in composition between those two descriptions. In the ribosome, the starting materials are already attached to RNA carriers, and the transfer itself does not release a molecule of water.*
 
-The new bond is called a **peptide bond**. The chain of two again has a free amino group at one end and a free carboxyl group at the other, so a third amino acid can be added in the same way, then a fourth, and so on. The result is a **polypeptide**, a chain whose backbone repeats the same three atoms, nitrogen, central carbon and carboxyl carbon, with one side chain attached to each central carbon. The two ends of the chain are different, one with a free amino group and the other with a free carboxyl group, so the chain has a direction. Inside the chain, the amino and carboxyl groups have become part of peptide bonds and no longer carry the charges of a free amino acid. Charges remain at the two ends and on side chains such as that of glutamic acid.
+The new link is a **peptide bond**. The two-residue product still has an amino end and a carboxyl end, so the chain can grow beyond valine. On repeating that join, the same path of nitrogen, central carbon and carboxyl carbon is repeated along the chain. This path is the **backbone**. The side chains branch off from it. The shared linking groups change chemically as they make peptide bonds, so residues in the middle of a chain do not carry the two charges that those groups bear in a free amino acid. Side-chain charges, such as glutamate's, can still be present.
 
-The drawing shows the starting materials and the products, but not how the cell gets from one to the other. In a cell, two free amino acids never react with each other like this. The bond is made by a molecular machine called the ribosome, which receives each amino acid already attached to a carrier molecule. The energy for the bond was supplied when the amino acid was attached to the carrier. Both steps are described in Part 5. The peptide bond that results is the same.
-
-Peptide bonds are covalent and hold the chain together. When the chain folds, parts of it that are far apart along the chain come into contact, and these contacts are held by much weaker attractions, which can come apart without breaking the chain. Cooking an egg breaks such contacts and unfolds the proteins of the white, but leaves the chains intact. Digestion breaks the peptide bonds themselves.
+There is a physical difference between bending a chain and cutting it. Bending can bring two side chains into contact without changing any peptide bonds. Heating an egg can disrupt many of the contacts that hold each protein in its folded shape, and the exposed chains can stick together. Digestive enzymes cut the peptide bonds themselves. That releases pieces small enough to be further broken down or absorbed. The ribosome makes the same kind of bond in the opposite direction of this change, by joining residues. The mechanism involves two tRNAs and will be shown in Part 5. [Peptide transfer mechanism](https://pmc.ncbi.nlm.nih.gov/articles/PMC1810234/).
 
 ### How can a protein be written as a sequence?
 
-Since the backbone has the same repeating form throughout, a chain is described completely by listing its side chains in order, beginning at the end with the free amino group. Each of the 20 amino acids has a conventional one-letter symbol, for example G for glycine, A for alanine and V for valine. Not every symbol is an initial, because several names begin with the same letter. Glutamic acid is E, for example, because G was already taken by glycine.
+Because the backbone repeats, we can record the residue order as a sequence of letters. We write the letter at the amino end first, and then follow the peptide bonds toward the carboxyl end. Each of the 20 amino acids has a conventional one-letter symbol, for example G for glycine, A for alanine and V for valine. The table below gives the symbols used for the first ten positions of beta-globin.
 
 ![The first four amino acids of a new beta-globin chain drawn as atoms, methionine, valine, histidine and leucine, joined by peptide bonds, with their names, their one-letter symbols M, V, H and L, and the Python string that begins MVHL](files/dna-chain-to-string.svg)
 
@@ -86,71 +82,62 @@ The first ten amino acids of a newly made beta-globin chain are the following.
 In a computer program, we could represent this portion of the protein as a string.
 
 ```python
-beta_globin = "MVHLTPEEKS..."
+beta_globin_prefix = "MVHLTPEEKS"
 ```
 
-Each character stands for one amino acid in the chain, that is, for one central carbon with its hydrogen, its share of the backbone, and the side chain that the letter names. The string leaves out everything that is the same at every position and keeps only what differs, which is the kind of side chain and its place in the order. That two letters are neighbors in the string means that the two amino acids are joined by a peptide bond. The first character is the end with the free amino group.
+Each character stands for one amino acid in the chain, that is, for one central carbon with its hydrogen, its share of the backbone, and the side chain that the letter names. The string leaves out everything that is the same at every position and keeps only what differs, which is the kind of side chain and its place in the order. That two letters are neighbors in the string means that the two amino acids are joined by a peptide bond. The first character represents the residue at the amino end. The sequence alone leaves open how the chain folds and which other molecules it binds.
 
 The complete chain initially contains 147 amino acids. To manufacture one copy of it, a cell must join those 147 amino acids in exactly this order.
 
 ### Why does the order matter?
 
-The side chains of amino acids differ in how they interact with their surroundings. Some, such as the side chain of glutamic acid, carry an electric charge. Others contain oxygen or nitrogen atoms and interact readily with water. Others again, such as those of valine and leucine, consist entirely of carbon and hydrogen. These side chains tend to cluster together when surrounded by water. They are called **hydrophobic**, from the Greek for water-fearing.
+Why does the order matter once the bonds are in place? The chain can bend at many points. Bending brings into contact residues that are far apart in the written sequence. In a soluble protein like beta-globin, several kinds of side chains tend to end up buried. Valine and leucine have side chains made only of carbon and hydrogen. They make few favorable contacts with water, so arrangements that expose less of them to water tend to be favored. Such side chains are called **hydrophobic**. Charged groups such as the one on glutamate can interact with water and are often exposed. Contacts within the chain, including between backbone groups, also favor some arrangements over others. The positions of all those groups along the chain help determine which fold is stable. [Molecular Biology of the Cell, protein structure](https://www.ncbi.nlm.nih.gov/books/NBK26830/).
 
-When a chain has been made, these differences decide how it arranges itself. Hydrophobic side chains tend to end up on the inside, away from the water, while charged ones tend to stay on the surface. As a result the chain folds into a compact three-dimensional structure. Which side chains end up inside depends on where they are along the chain, so the order of the amino acids largely determines the shape. What the protein can do depends on this shape. Beta-globin, for example, folds around a flat, iron-containing group of atoms called heme, and it is the heme that binds oxygen.
-
-A single folded chain is not always a working protein. Hemoglobin consists of four chains, two of beta-globin and two of a similar protein called alpha-globin, each with its own heme, as the first drawing of this part shows.
+A folded beta-globin chain has a pocket for **heme**, a small molecule containing an iron atom. Oxygen binds at the iron. Adult hemoglobin contains two beta-globin chains and two alpha-globin chains, each with a heme. The protein's function depends on how the chains and the hemes fit together. It also depends on which side chains are exposed on the outside, where they can contact other molecules. [PDB 1A3N](https://www.rcsb.org/structure/1A3N).
 
 ### One wrong amino acid
 
-We can see how sensitive the relationship between sequence and function can be by changing a single letter.
+The beta-globin in sickle hemoglobin, called HbS, has valine where the usual chain has glutamate. The change is at position 7 in the newly made chain and position 6 in the mature chain. That residue lies on the surface of beta-globin. Replacing it changes a small patch that was charged and exposed to water into a hydrophobic patch. The overall globin fold is much the same. The important difference is how the surfaces of two hemoglobin molecules can now meet.
 
-```python
-normal = "MVHLTPEEKS..."
-mutant = "MVHLTPVEKS..."
-```
+Hemoglobin changes shape slightly when it releases oxygen. In the deoxygenated state, a pocket on one HbS molecule can accept the new valine on a neighboring molecule. The pocket is formed in part by the side chains of phenylalanine and leucine. The same contact recurs between successive molecules, and further contacts hold several strands together in a long fiber. Many such fibers can form inside one red blood cell. They resist bending and interfere with the cell's ability to change shape. As bundles of fibers lengthen inside that small volume, they push against the cell membrane and stretch its outline. In some cells the resulting curve resembles a sickle. These stiffened cells have trouble squeezing through narrow blood vessels. [Harrington et al., deoxygenated HbS structure](https://www.rcsb.org/structure/2HBS), [Garrell et al., fiber cross sections](https://doi.org/10.1073/pnas.76.3.1140), [Ferrone, pressure exerted by HbS fibers](https://pubmed.ncbi.nlm.nih.gov/28510163/).
 
-At position seven, glutamic acid has been replaced with valine. The drawing of four amino acids above shows what this means for the molecule. The side chain of glutamic acid ends in a carboxyl group that is negatively charged in the cell and surrounded by water. The side chain of valine is of similar size, but it consists only of carbon and hydrogen, has no charge and is hydrophobic. Position seven lies on the surface of the folded chain. The altered chain still folds in almost the same way, but a small region on the surface of hemoglobin that used to be charged is now hydrophobic.
+![From a sequence substitution to cell deformation. A valine on one deoxygenated hemoglobin contacts a pocket on another. Repeated contacts form fibers inside red blood cells.](files/dna-intro-sickle.svg)
 
-When hemoglobin has given up its oxygen, its shape shifts slightly, and a hydrophobic pocket, formed mainly by the side chains of a phenylalanine and a leucine, becomes accessible on its surface. The new valine of one hemoglobin molecule fits into the pocket of another. The second molecule can bind a third in the same way, and as more join, the molecules form long, stiff fibers. These fibers can distort a red blood cell and make it rigid, so that it has difficulty passing through small blood vessels.
+*Read down from the sequence to the contact between two HbS molecules, the fiber, and the red blood cell. The circle marks the contact that is enlarged below. In the inset, red marks the valine and green marks the pocket on the other molecule. The molecule, contact, fiber and cell views have separate scale bars. The blue fibers inside the cell are enlarged for visibility.*
 
-This is the molecular basis of sickle cell disease. In the medical literature the substitution is often described as a change at position six, because the cell normally removes the initial methionine and the remaining 146 amino acids were traditionally counted from the valine that follows it.
+The substitution changes one kind of molecule. The stretch of DNA that provides the beta-globin sequence is the **HBB** gene. Whether a person develops sickle cell disease also depends on which variant they carry in their other copy of HBB. Someone with one usual HBB copy and one HbS copy generally has sickle cell trait. In Part 5 we will find the one DNA base that changes the amino acid. [GeneReviews, Sickle Cell Disease](https://ncbi.nlm.nih.gov/sites/books/NBK1377/?report=reader).
 
-![Four scales of sickle cell disease: one amino acid changed in the sequence, two hemoglobin molecules touching where the new valine fits into a pocket, a fiber of many molecules, and a normal and a sickled red blood cell](files/dna-intro-sickle.svg)
-
-*One substitution at four scales, each with its own scale bar. In the sequence, amber letters are hydrophobic amino acids, blue ones interact readily with water, and purple ones are charged. The two molecules in contact are a crystal structure of sickle cell hemoglobin without oxygen (PDB entry 2HBS), with beta-globin in blue and alpha-globin in gray. The box shows the contact enlarged. A fiber contains 14 strands of hemoglobin molecules, each drawn here as a ball. A red blood cell is hundreds of times wider than a fiber, so the blue lines in the last drawing are not to scale.*
-
-A change to one amino acid out of 147 can thus make a person seriously ill. The cell's task is therefore more demanding than producing chains of amino acids. It has to produce particular chains, each with its amino acids in the right order, and it has to do so reliably.
+We can give a cell free valine and free glutamate. The choice of which one is placed at position 7 depends on a sequence elsewhere in the cell. We can now ask how much of that sequence is already specified by the ingredients.
 
 ### Where do the instructions come from?
 
-Suppose we supply a cell with an adequate quantity of all 20 amino acids. We have provided the raw materials required to manufacture beta-globin. We have also provided the raw materials required to manufacture thousands of other proteins. How does the cell know which amino acid to select first, which one to select next, and when to stop?
+Suppose we supply a cell with all 20 standard amino acids. We have given it the materials for beta-globin, and also the materials for thousands of other proteins. Our question is what additional information specifies the order.
 
-Even if we restrict ourselves to chains of exactly 147 amino acids, the number of possible sequences is enormous. At the first position, we could choose any one of 20 amino acids. For each of those choices, we could choose any of the 20 at the second position. There are therefore
+First consider four positions and a bowl that contains methionine (M), glutamate (E) and two valines (V). Choose the two positions occupied by V. There are six possibilities: 1 and 2, 1 and 3, 1 and 4, 2 and 3, 2 and 4, or 3 and 4. For each choice, E and M can occupy the other two positions in either order. That gives twelve possible strings. For example, choosing the middle positions for the valines gives `MVVE` and `EVVM`.
 
-$$
-20 \times 20 = 400
-$$
+We can get the same count in a way that works for a longer chain. Temporarily write $V_1$ and $V_2$ on the two valines. With all four molecules labeled there are $4! = 24$ orders. But every fixed sequence occurs twice on that list, one time for each way to swap the two valine labels. The true sequence count is $4!/2! = 12$. If there were also two glutamates, their labels could be swapped independently. We would divide by two again.
 
-possible sequences of two amino acids. A third position increases the number to $20^3 = 8{,}000$, and continuing the argument to the length of beta-globin gives
+Now give the cell exactly the composition of beta-globin. Sequencing the precursor gives the following counts.
 
-$$
-\underbrace{20\times20\times\cdots\times20}_{147\text{ positions}}
-=20^{147}
-\approx 1.78\times10^{191}.
-$$
+| Residue | Count | Residue | Count | Residue | Count | Residue | Count |
+| --- | ---: | --- | ---: | --- | ---: | --- | ---: |
+| V | 18 | H | 9 | S | 5 | W | 2 |
+| L | 18 | E | 8 | R | 3 | C | 2 |
+| A | 15 | F | 8 | Y | 3 | I | 0 |
+| G | 13 | T | 7 | Q | 3 | N | 6 |
+| K | 11 | P | 7 | M | 2 | D | 7 |
 
-Most of these hypothetical chains would be of no use to a cell, and many would not fold into a stable structure at all. Still, a cell that has only the ingredients has nothing to tell it which of the chains to make. To single out one sequence among $20^{147}$ takes $\log_2 20^{147} \approx 635$ bits, and none of those bits are contained in a mixture of free amino acids.
+*Counts of the amino acids in the 147-residue precursor. The initial methionine is included. [UniProt P68871](https://rest.uniprot.org/uniprotkb/P68871.fasta).*
 
-We could go further and fill a container with exactly the amino acids that one chain of beta-globin contains, 18 valines, 18 leucines, 15 alanines and so on down to two methionines, two tryptophans and two cysteines, with no isoleucine at all. Nothing is missing and nothing is left over. This narrows the possibilities, but by less than one might expect.
-
-If the 147 amino acids were all different, they could be arranged in $147!$ orders. Exchanging two of the 18 valines produces the same chain, so this count includes each distinct chain once for every way of rearranging the valines among themselves, which is $18!$ times, and likewise for every other kind of amino acid. If amino acid $i$ occurs $n_i$ times, the number of distinct chains with this composition is the multinomial coefficient
+Think of labeling every molecule in the container. The numerator $147!$ counts all orders of those labels. Number the 20 amino acid types by $i=1,\ldots,20$, and let $n_i$ be the count of type $i$ in the table. The $n_i!$ permutations of those labels all give the same sequence. The product $\prod_i n_i!$ multiplies these duplicate counts over the 20 types, because you can swap valine labels, leucine labels, and so on independently. A type absent from the chain contributes $0!=1$, the single way to arrange no labels. Dividing by the duplicate count gives $N_{\rm composition}$, the number of different sequences with this composition.
 
 $$
-\frac{147!}{\prod_i n_i!}.
+N_{\rm composition}=\frac{147!}{\prod_i n_i!}.
 $$
 
-With the complete sequence of beta-globin, the calculation takes a few lines:
+What do we gain by taking a logarithm? Imagine that I know the order and you know the composition. If we agree on a numbered list of possible orders, I can give you the index of the sequence. One bit doubles the number of indices we can distinguish. With the four-residue mixture, twelve choices have log size $\log_2 12 \approx 3.58$ bits. Sending one index with a fixed number of binary digits takes four whole bits, because eight indices are too few and sixteen are enough. The log size gives us a way to compare the two choice sets even when both sets are too large to list.
+
+Here is the same calculation for beta-globin. It uses the protein sequence recorded for HBB, with the initial methionine still in place.
 
 ```python
 from collections import Counter
@@ -162,28 +149,26 @@ beta_globin = (
     "VDPENFRLLGNVLVCVLAHHFGKEFTPPVQAAYQKVVAGVANALAHKYH"
 )
 counts = Counter(beta_globin)
-orders = factorial(147) // prod(factorial(n) for n in counts.values())
+orders = factorial(len(beta_globin)) // prod(factorial(n) for n in counts.values())
 
 f"{orders:.2e}"                  # '1.15e+161'
-log2(orders)                     # 535.0
-log2(20**147) - log2(orders)     # 100.3
+log2(orders)                     # 535.0316766840207
+log2(20**147) - log2(orders)     # 100.29175326442157
 ```
 
-The container still allows $1.15 \times 10^{161}$ different chains, and choosing one of them takes 535 bits. Knowing the composition has supplied about 100 of the 635 bits, and the rest is in the order. The composition says how many amino acids of each kind are present, and the order says which one comes where. For a protein the order carries by far the larger part of the information. A mixture of amino acids, however carefully measured out, contains the composition and nothing else.
+We find about $1.15\times10^{161}$ possible orders, so the set has log size $\log_2 N_{\rm composition}\approx535.03$ bits. One fixed-width index into it would take 536 whole bits. For comparison, if we know only the length, there are $20$ choices at each position, including the first and last. There are $20^2=400$ possible two-letter strings and $20^{147}\approx1.78\times10^{191}$ strings of length 147. Its log size is $\log_2(20^{147})=147\log_2 20\approx635.32$ bits. Subtracting the log size with the known composition, $635.32-535.03\approx100.29$ bits, measures how much the candidate set shrinks in this calculation.
 
-Somewhere inside the cell, there must be information that specifies the sequence of beta-globin. There must also be a physical mechanism that can use this information to assemble a chain. Since cells divide, the information also has to be kept in a form that can be copied and passed on.
+This compares possible orders in a counting model. A great many of these sequences would fold differently or fail to do beta-globin's job. The calculation neither tells us how a cell chooses amino acids nor how many bits of genomic sequence control the finished protein's abundance or shape. Its biological point is that supplying the same number of each ingredient still leaves the order to be specified.
 
-In human cells, this information is stored in deoxyribonucleic acid, more commonly known as DNA. DNA is also a long chain of small units, but the units are different from amino acids, and none of them end up in the protein. The DNA is only consulted, and it can be consulted again for the next protein.
-
-Before examining its chemical structure, it is useful to establish where all these molecules are located relative to one another.
+For beta-globin, the cell stores the order in DNA. The DNA uses a different set of building blocks. During protein production, those building blocks stay in the nucleotide chains while the amino acids are assembled according to the sequence they carry. We can locate these two supplies on the map of a cell before examining DNA itself.
 
 ### A brief tour of a human cell
 
-Imagine that we could shrink ourselves down to a few nanometers, about the size of a hemoglobin molecule, and enter a typical human cell. Many human cells are approximately 10 to 30 micrometers across. One micrometer (µm) is 1,000 nm, so a cell measuring 20 µm across would span 20,000 nm. At our new size, crossing it would be like walking several kilometers.
+Imagine that we could shrink ourselves down to a few nanometers, about the size of a hemoglobin molecule, and enter a typical human cell. Many human cells are approximately 10 to 30 micrometers across. One micrometer (µm) is 1,000 nm, so a cell measuring 20 µm across would span 20,000 nm. The size comparison matters because the cell and individual molecules cannot be shown at one useful scale.
 
 The first structure we would encounter is the cell membrane, a thin layer that separates the interior of the cell from its surroundings. It is made of lipid molecules, each with a head that interacts readily with water and two long hydrophobic tails. In water these molecules arrange themselves into a sheet two molecules thick, with the tails turned inwards, away from the water on both sides. Most amino acids carry charges and cannot pass through the hydrophobic interior of this sheet on their own. Embedded in the membrane are proteins that let particular substances, including amino acids, enter and leave the cell.
 
-Once inside, we would find ourselves in water crowded with dissolved molecules, many of them proteins. Before long we would come to a large compartment with a boundary of its own, made of two membranes, one inside the other. This is the nucleus, where nearly all of the cell's DNA is stored. The DNA is divided among 46 separate molecules in most human cells. The nucleus is approximately 5 to 10 µm across, although its size varies considerably among cell types.
+Once inside, we would find ourselves in water crowded with dissolved molecules, many of them proteins. Before long we would come to a large compartment with a boundary of its own, made of two membranes, one inside the other. This is the nucleus, where nearly all of the cell's DNA is stored. Before replication, a typical nucleated human body cell has 46 nuclear chromosomes, each containing one DNA duplex. The nucleus is approximately 5 to 10 µm across, although its size varies considerably among cell types.
 
 Everything between the nucleus and the cell membrane is called the cytoplasm. It contains a number of smaller compartments, and the fluid around them is called the cytosol. Among the molecules dissolved in the cytosol is a supply of free amino acids, which are not part of any protein.
 
@@ -191,37 +176,35 @@ Distributed throughout the cytoplasm are molecular machines called ribosomes. Th
 
 ![Cross-section of a human cell 20 micrometers across, with a nucleus 8 micrometers across that contains the DNA, ribosomes and amino acids in the cytosol, ribosomes on the rough endoplasmic reticulum, a magnified nuclear pore and a magnified ribosome](files/dna-intro-cell.svg)
 
-*A simplified cross-section of a human cell. The outlines of the cell and the nucleus are to scale. At this scale a ribosome would be less than a thousandth of the width of the cell and could not be seen, so ribosomes, amino acids, pores and membranes are drawn far too large, and only a few of each are shown. Many other structures are left out. The circles below show a nuclear pore and a ribosome enlarged, each with its own scale bar. The shape of the ribosome was determined by electron microscopy (PDB entry 4UG0), and its two colors are its two parts.*
+*A simplified cross-section of a human cell. The outlines of the cell and the nucleus are to scale. A 25–30 nm ribosome in this 20 µm cell would be about one seven-hundredth of the cell’s width, so ribosomes, amino acids, pores and membranes are drawn far too large, and only a few of each are shown. Many other structures are left out. The circles below show a nuclear pore and a ribosome enlarged, each with its own scale bar. The shape of the ribosome was determined by electron microscopy (PDB entry 4UG0), and its two colors distinguish the parts that join on an mRNA to make a working ribosome.*
 
 This arrangement creates a problem. The instructions for manufacturing a protein reside inside the nucleus, while the machinery that assembles the protein operates outside it. How do the instructions get from one place to the other?
 
 The cell makes a separate molecular copy of the relevant portion of its DNA. The copy is made of a chemically related substance called ribonucleic acid, or RNA. The original DNA remains inside the nucleus and is not changed. The cell uses it as a pattern along which it assembles an entirely new molecule from small building blocks that are already present in the nucleus.
 
-After several processing steps, the resulting RNA molecule can leave the nucleus through one of the openings in the surrounding membranes, which are called nuclear pores. Because this type of RNA carries genetic information to the machinery that makes proteins, it is called messenger RNA, or mRNA. Once an mRNA reaches the cytosol, a ribosome can bind to it, and the sequence of the mRNA then determines the order in which amino acids are joined.
+After several processing steps, the resulting RNA molecule can leave the nucleus through one of the openings in the surrounding membranes, which are called nuclear pores. The finished copy is messenger RNA, or mRNA. It carries information because its sequence determines the order in which the ribosome uses amino acids. Once an mRNA reaches the cytosol, a ribosome can bind to it, and the sequence of the mRNA then determines the order in which amino acids are joined.
+
+The pore inset shows the route from the nucleus into the cytosol, the fluid outside the nucleus. The amino acids are in that fluid already.
 
 The mRNA does not bring the amino acids with it. They arrive by an entirely different route.
 
 ### Where do the amino acids come from?
 
-Suppose a ribosome is about to manufacture a chain of beta-globin. The mRNA specifies which amino acid belongs at each of the 147 positions. But where are those 147 molecules physically located before the work begins?
+Suppose a ribosome is about to manufacture a chain of beta-globin. The mRNA specifies which amino acid belongs at each of the 147 positions. Where does the ribosome obtain each of the molecules as it needs them?
 
 They are in the cytosol, in the supply of free amino acids mentioned above. The ribosome only joins amino acids and does not make them, so the supply has to be replenished continually as the cell manufactures proteins. Some of the molecules come from food, and others are recovered when the cell breaks down its own old proteins. The cell can also make several kinds of amino acids from other small molecules.
 
-The egg we started with takes the first of these routes. Digestive enzymes in the stomach and small intestine cut its proteins into short chains and individual amino acids. (An enzyme is a protein that makes a particular chemical reaction go faster.) Cells lining the intestine absorb these products and cut most of the remaining short chains into single amino acids, which then enter the bloodstream. The bloodstream distributes them throughout the body, and transport proteins in the cell membranes let them into individual cells.
+The egg we started with takes the first of these routes. Its white contains a protein called ovalbumin, along with several others. Digestive enzymes in the stomach and small intestine cut its proteins into short chains and individual amino acids. An enzyme speeds a particular chemical reaction. Here digestive enzymes cut the links in the chain. Cells lining the intestine absorb these products and cut most of the remaining short chains into single amino acids, which then enter the bloodstream. The bloodstream distributes them throughout the body, and transport proteins in the cell membranes let them into individual cells.
 
 By this point nothing about an amino acid shows that it came from ovalbumin. The order in which the amino acids were joined in the egg was lost when the bonds between them were cut. Digestion leaves at most the composition of the protein, and the amino acids soon mix with those from other proteins. The information in the order is gone. A cell can use them in an entirely different protein, in an order determined by its own mRNA.
 
 The human body can make many of the amino acids it requires, but nine of the 20 standard ones cannot be made in sufficient quantities. These are known as essential amino acids, and they must be obtained through the diet.
 
-This answers the question with which we began. Our cells can manufacture proteins because they possess machinery that joins amino acids into chains, together with the information about the order. Eating protein supplies the raw materials, among them the nine kinds of amino acids that our cells cannot make for themselves.
-
-![Two pathways meet at the ribosome. Amino acids from egg protein pass through the small intestine, the bloodstream and the cell membrane into a pool in the cytosol. Sequence information passes from DNA to RNA to messenger RNA, which leaves the nucleus through a pore. Transfer RNA brings the amino acids to the ribosome on the messenger RNA](files/dna-intro-pathways.svg)
-
-*Matter and information on their way to a ribosome (schematic, not to scale). Solid arrows follow amino acids, drawn as small balls whose colors stand for different kinds. Dashed arrows follow the sequence, which is copied from DNA into RNA. The RNA is a physical molecule too, but none of its material becomes part of the protein. Transfer RNA, described later, is a small RNA molecule that carries a single amino acid to the ribosome.*
+This answers the question with which we began. Our cells can manufacture proteins because they possess machinery that joins amino acids into chains, together with the information about the order. Eating protein supplies the raw materials, among them the nine kinds that the body cannot produce in enough quantity. [National Academies, protein and amino acids](https://www.ncbi.nlm.nih.gov/books/NBK614631/).
 
 Because the two pathways are largely separate, two cells can have access to essentially the same supply of amino acids and still manufacture very different proteins. A developing red blood cell in the bone marrow uses these amino acids mainly to manufacture hemoglobin, while a plasma cell, a type of immune cell, uses them to manufacture antibodies. The difference arises largely from which instructions each cell copies into mRNA and makes available to its ribosomes.
 
-Human red blood cells lose their nucleus while they mature, and soon afterwards their ribosomes. A mature red blood cell in the bloodstream therefore has neither the instructions nor the machinery, and it has to rely for the rest of its life on the hemoglobin it made earlier.
+Human red blood cells lose their nucleus while they mature, and soon afterwards their ribosomes. A mature red blood cell in the bloodstream therefore has neither the instructions nor the machinery, and it has to rely for the rest of its life on the hemoglobin produced while it was developing. Developing red cells lose the nucleus first and the remaining ribosomes later. [Williams Hematology, red cell maturation](https://accessmedicine.mhmedical.com/content.aspx?bookId=3615&sectionId=306456958).
 
 ### How does a molecule store information?
 
@@ -234,7 +217,7 @@ proteins = {
 }
 ```
 
-Given the name of a protein, retrieving its sequence would be straightforward. The cell faces a related problem, but it does not store the sequence in the alphabet of the protein. Proteins are built from 20 standard amino acids, whereas DNA is built from only four kinds of units, which are written as four letters.
+Given the name of a protein, retrieving its sequence would be straightforward. The cell faces a related problem, but it does not store the sequence in the alphabet of the protein. Proteins are built from 20 standard amino acids, whereas DNA is built from only four kinds of units. Write $\mathcal{A}_{\text{DNA}}$ for the alphabet, the set of letters used to record those units.
 
 $$
 \mathcal{A}_{\text{DNA}}=\{A,C,G,T\}
@@ -261,7 +244,7 @@ The cell uses the information in these 30 letters to assemble the ten amino acid
 | 9 | `AAG` | Lysine | K |
 | 10 | `TCT` | Serine | S |
 
-Each amino acid corresponds to a group of three DNA letters. To see why the groups cannot be smaller, suppose we tried to represent each amino acid with a single letter. We could then distinguish only four amino acids. Two letters would give us $4^2 = 16$ combinations, which is still insufficient for 20. With three letters, we have
+The sequence shown is the HBB coding strand, the strand whose letters match the RNA in this region with T where RNA has U. Part 3 explains how the other strand guides the copy. A group of three RNA bases specifies an amino acid or a stop signal. To see why the groups cannot be smaller, suppose we tried to represent each amino acid with a single letter. We could then distinguish only four amino acids. Two letters would give us $4^2 = 16$ combinations, which is still insufficient for 20. With three letters, we have
 
 $$
 4^3 = 64
@@ -269,7 +252,7 @@ $$
 
 combinations. Three is therefore the smallest fixed number of letters from a four-letter alphabet that can represent all 20 amino acids. Since there are 64 combinations, some amino acids can have more than one, as glutamic acid does with `GAG` and `GAA`.
 
-This calculation establishes the capacity of the representation. It does not explain how the genetic code evolved, since evolution is not obliged to find the shortest code, and it does not explain how a cell physically implements one. This article is about the second question.
+This calculation establishes the capacity of the representation. It does not explain how the genetic code evolved, since evolution is not obliged to find the shortest code, and it does not explain how a cell physically implements one. Our question is how molecules implement the code.
 
 In a program, we could implement the correspondence with a dictionary.
 
@@ -299,8 +282,8 @@ Inside a living cell, a physical mechanism has to do each of these things. How d
 
 The answers depend on what the letters are made of, which we have so far taken for granted. When we write the letter A in a Python string, we can describe how a computer represents it in memory. What does the letter A physically correspond to inside a living cell? What distinguishes it from the other three letters, and how are the letters connected to one another? These are questions about the structure of a single unit of DNA, which is called a nucleotide.
 
-> [!question]- A container holds exactly the amino acids of one beta-globin chain, and a chain is made from them in an order chosen at random. What is the chance that it is beta-globin?
-> There are $147!/\prod_i n_i! \approx 1.15 \times 10^{161}$ distinct orders of this composition, all equally likely, and exactly one of them is beta-globin. The chance is therefore about $10^{-161}$, or $2^{-535}$, since $\log_2 (1.15 \times 10^{161}) \approx 535$.
+> [!question]- A container holds exactly the amino acids of one beta-globin chain. If each distinct order is equally likely, what is the chance of selecting the beta-globin sequence?
+> There are $147!/\prod_i n_i! \approx 1.15 \times 10^{161}$ distinct orders of this composition, all equally likely, and exactly one of them is beta-globin. With one favorable order out of $N_{\rm composition}$, the probability is $1/N_{\rm composition}\approx8.7\times10^{-162}$. On the base-two scale, the same reciprocal is about $2^{-535.03}$.
 
 > [!question]- With a four-letter alphabet, three letters per amino acid is the minimum. How many letters would be needed with an alphabet of two letters, as in a computer?
 > There are 20 amino acids and a stop signal to distinguish, 21 cases in all. Four letters from a two-letter alphabet give $2^4 = 16$ combinations, which is too few, and five give $2^5 = 32$. Five letters would therefore be needed.
@@ -312,55 +295,39 @@ The answers depend on what the letters are made of, which we have so far taken f
 
 ### The chemical structure of a nucleotide
 
-Each letter of a DNA sequence stands for one **nucleotide**, a small molecule of a little over 30 atoms. It consists of a phosphate, a sugar called deoxyribose, and a base. The phosphate and the sugar are the same in every nucleotide, and they are the parts that link the nucleotides into a chain. The base varies. It can be adenine (A), thymine (T), guanine (G) or cytosine (C). An A in a DNA sequence therefore means that the nucleotide at that position has the base adenine.
+DNA stands for **deoxyribonucleic acid**, named for its sugar, deoxyribose. A DNA sequence has four standard letters, A, C, G and T. To see how the cell can copy one of these letters, it helps to locate it in the molecule. Each unit of DNA contains a sugar, a phosphate and one of four **bases**. The base is the variable part. A, C, G and T stand for adenine, cytosine, guanine and thymine, respectively. The sugars and phosphates are shared across all four units and can link together in any sequence.
 
-Since the links are made only by the parts that never change, any nucleotide can follow any other, and every possible sequence of letters can be built. A molecule that is to store arbitrary text needs this property.
+![A DNA nucleotide with adenine, a sugar whose carbons are numbered 1 prime to 5 prime, and a phosphate.](files/dna-nucleotide.svg)
 
-![Structure of a DNA nucleotide: a phosphate bonded through oxygen to the 5 prime carbon of deoxyribose, and adenine on the 1 prime carbon](files/dna-nucleotide.svg)
+*One DNA nucleotide shown with a single phosphate. The numbers refer to positions on the sugar, and the mark is read “prime.” The base attaches at 1′. The phosphate attaches through an oxygen at 5′. The oxygen in the 3′ OH is the point where a growing chain can be extended. Unlabeled corners in the rings are carbon atoms. P is phosphorus, and the minus signs mark negatively charged oxygens in the phosphate.*
 
-*A DNA nucleotide with the base adenine. Unlabeled corners are carbon atoms, and most hydrogen atoms are left out.*
+To see the join, begin with a chain ending in a 3′ OH group and an incoming nucleotide with three phosphates. Chemists name them starting at the sugar. **Pα** (alpha) is closest to the sugar, **Pβ** (beta) is the middle phosphate, and **Pγ** (gamma) is farthest from the sugar. DNA polymerase, the enzyme that extends DNA, brings the chain's 3′ oxygen next to Pα and forms a bond between them. That reaction breaks the link between Pα and Pβ. Pβ and Pγ leave together as **pyrophosphate**. Pα now bridges the old sugar's 3′ oxygen and the new sugar's 5′ oxygen. The bridge is called a phosphodiester linkage. The new sugar supplies the next 3′ OH, so extension can repeat there. [Genomes, nucleotide structure and polymerization](https://www.ncbi.nlm.nih.gov/sites/books/NBK21134/).
 
-The drawing shows how the parts are connected. Deoxyribose has five carbon atoms, numbered 1′ to 5′. The mark is read "prime". The atoms of the base are numbered too, and the prime shows that a number refers to the sugar and not to the base. Four of the carbons, 1′ to 4′, form a five-membered ring together with an oxygen atom. The fifth carbon, 5′, is attached to 4′ and lies outside the ring, but it is still part of the sugar, which is why the blue shading includes it.
+![Before and after nucleotide addition. An incoming nucleotide loses two phosphates, and the remaining phosphate joins the old sugar's 3 prime oxygen to the new sugar's 5 prime oxygen.](files/dna-nucleotide-joining.svg)
 
-Three of the five carbons matter for what follows. The 1′ carbon holds the base. The 5′ carbon is bonded to an oxygen atom, and that oxygen is bonded to the phosphorus of the phosphate. The 3′ carbon holds an OH group, an oxygen atom with a hydrogen atom attached, and this is the place where the next nucleotide can be added.
+*The new bond is marked in rust. The sugar blocks simplify the atomic structure in the previous figure. A and G label the bases adenine and guanine. O is an oxygen atom, and OH is an oxygen with a hydrogen attached. The diagram shows each phosphate as a labeled circle and draws the oxygen links separately. The enzyme and the template that selects the incoming nucleotide are left out of the drawing.*
+
+The result is a chain with an alternating sugar–phosphate **backbone** and one base projecting from each sugar. The two ends are chemically different. The **5′ end** is the end at the start of the growing chain, and the **3′ end** is where a new unit can be added. By convention, the first letter of a DNA or RNA string is at the 5′ end. A sequence as written therefore has a direction. [Structure and function of nucleic acids](https://pmc.ncbi.nlm.nih.gov/articles/PMC6822018/).
 
 ![Chemical structures of adenine, guanine, cytosine, thymine and uracil](files/dna-bases.svg)
 
-*The bases. A and G have two rings, the others have one. The line at the bottom of each is the bond to the 1′ carbon of the sugar.*
+*The bases at the same drawing scale. A and G each have two connected rings, while C, T and U each have one. This size difference will matter when two strands meet. The line at the bottom of each is the bond to the 1′ carbon of the sugar.*
 
-To make a chain, the phosphate on the 5′ carbon of one nucleotide is bonded to the oxygen on the 3′ carbon of the one before it. The two sugars are then connected through the phosphate, and this connection is called a **phosphodiester bond**. Repeating the step many times gives a long **backbone** in which sugars and phosphates alternate, with one base sticking out from each sugar. The backbone looks the same along its whole length. Two pieces of DNA of equal length can therefore differ only in the order of their bases, and that order is called the **sequence**.
+RNA uses the same principle for joining nucleotides. Its sugar is ribose, with an OH group at position 2′ where DNA has only hydrogen. We will see that OH form a bond during splicing. RNA uses uracil, U, in place of thymine, T, in the standard alphabet. The difference between their structures lies away from the edge that pairs with adenine, so both can pair with A.
 
-The way the units are linked has a consequence that will come up in almost every later section. Each link runs from a 3′ carbon to a 5′ carbon, always the same way round, so the two ends of a chain are different. At one end there is a 5′ carbon with no nucleotide before it. At the other end there is a 3′ carbon with no nucleotide after it. They are called the **5′ end** and the **3′ end**, and they give the chain a direction, much as a line of English has a direction. By convention, sequences are written from the 5′ end to the 3′ end. `ATG` and `GTA` are therefore different molecules, in the same way that "was" and "saw" are different words.
-
-RNA is a chain of the same design with two chemical differences. Its sugar is ribose, which has an OH group on the 2′ carbon where deoxyribose has only a hydrogen atom. The extra group makes RNA easier to break, which suits a temporary copy better than a permanent record. The second difference is that RNA has the base uracil (U) where DNA has thymine. The two bases are nearly the same. Thymine has one additional small group of atoms, the H₃C in the drawing, on a side that is not involved in pairing with other bases. U can therefore play the same part in RNA that T plays in DNA.
-
-#### Bits and nanometers
-
-Since DNA is both a text and an object, a stretch of it has an amount of information and also a physical length. Both follow from the number of letters.
-
-To specify one letter out of four takes $\log_2 4 = 2$ bits, for example 00, 01, 10 and 11. A sequence of $n$ letters can therefore hold at most $2n$ bits. It holds less if parts of it are predictable from other parts, and real genomes do contain many repeats, which a compression program could exploit.
-
-The length is best given in nanometers. A single nucleotide is roughly 1 nm across. In the double helix described in the next section, the bases lie flat on top of one another, and each one adds 0.34 nm to the length. Together:
-
-$$
-\text{information} \le 2n \text{ bits}, \qquad \text{length} = 0.34\, n \text{ nm}
-$$
-
-One millimeter of DNA is thus about 2.9 million letters and holds up to 735 kB. The second formula also works in reverse. Given the length of a stretched-out piece of DNA, dividing by 0.34 nm gives the number of its letters.
+The covalent links make each strand a continuous molecule. A second strand can lie next to it and, through much weaker contacts, record the same order in complementary form.
 
 ### Base pairs
 
-A single chain is enough to hold a sequence, but it gives the cell no way to copy it. DNA in cells normally consists of two chains, called **strands**, and the relation between the two is what makes copying possible.
+A DNA molecule normally contains two strands. Their backbones run in opposite directions and wind around each other in a double helix, with the bases facing inward. At each cross section, one base from each strand faces its partner. A normally pairs with T, and G with C.
 
-The strands are wound around each other in a **double helix**, with the backbones on the outside and the bases pointing inwards. There, each base on one strand meets a base on the other. Only two combinations fit well: A with T, and G with C.
+Why do those pairs fit? A and G are wider because they have two rings, while C and T have one. Pairing one wide base with one narrow base gives approximately the right spacing between the backbones. The edges also have to line up. Electrically unequal bonds leave small partial charges on atoms along those edges. A hydrogen attached to one base can make a weak, directional contact with an oxygen or nitrogen on the other, a **hydrogen bond**. In the standard helix, A and T align for two such contacts and G and C for three. Mismatches can occur. They fit less well into the usual pairing geometry. Stacking contacts between successive pairs also help hold the helix together. The attractions between the strands can be disrupted locally while the covalent backbone of each strand stays intact. [Yakovchuk et al., pairing and stacking contributions](https://pubmed.ncbi.nlm.nih.gov/16449200/).
 
-Two properties of the bases explain why. The first is width. A and G have two rings and are wide, while C and T have one ring and are narrow. If two wide bases met, they would not fit between the backbones, and two narrow ones would leave a gap. One wide base and one narrow base always give the same total width, so the helix can keep a constant diameter whatever its sequence.
+![A double helix beside four base pairs laid flat. The two backbones run in opposite directions.](files/dna-strands.svg)
 
-Width alone would also allow A with C, or G with T. These are excluded by the second property. Along the edge of each base there are atoms that can form **hydrogen bonds**. A hydrogen bond is not a covalent bond, since no electrons are shared between the two bases. It is a much weaker electrical attraction. Nitrogen and oxygen atoms pull the shared electrons of their covalent bonds towards themselves, so a hydrogen atom bonded to one of them is left with a slight positive charge, and the nitrogen or oxygen atom itself carries a slight negative charge. A slightly positive hydrogen on one base is attracted to a slightly negative nitrogen or oxygen atom on the base opposite, and this attraction is a hydrogen bond. It forms well only if the two atoms are close and the hydrogen points almost straight at its partner. In the standard geometry of the double helix, the edges of A and T match in this way at two places, and those of G and C at three. A with C, or G with T, would put two hydrogen atoms, or two atoms without a hydrogen, opposite each other in that geometry, so these pairs fit poorly.
+*The dimensions on the left are for an ordinary DNA helix. It is about 2 nm across and takes about 3.6 nm along its axis to make a full turn. On the right, the arrows point from 5′ toward 3′. The circles marked P represent phosphate groups, and the pentagons represent sugars. The lines along each backbone show covalent links. Dashed lines between bases represent hydrogen bonds. The two sugar colors distinguish the strands. Both use the same kind of sugar.* [Geometry of the DNA duplex](https://www.ncbi.nlm.nih.gov/books/NBK538241/).
 
-![On the left a double helix 2 nanometres wide. On the right four base pairs drawn flat, with sugar and phosphate backbones running in opposite directions, two hydrogen bonds between A and T and three between G and C](files/dna-strands.svg)
-
-*Left: the double helix. Right: four base pairs drawn flat, with phosphates (P) and sugars (pentagons). Solid lines are covalent bonds and dashed lines are hydrogen bonds. The arrows point from 5′ to 3′.*
+The stacked bases contribute to the stability of the duplex. Pairing across the two strands also restricts which bases fit as partners. In a copy reaction, the strands can be opened while the backbone bonds remain intact. [Base pairing and stacking in the duplex](https://pubmed.ncbi.nlm.nih.gov/16449200/).
 
 Two strands joined by these rules are called **complementary**. Wherever one has A the other has T, and wherever one has G the other has C. As the drawing shows, they are different sequences. If they were identical copies, A would have to face A along the whole molecule.
 
@@ -372,7 +339,7 @@ The strands also run in opposite directions, so the 5′ end of one lies beside 
 3′ T A C G 5′
 ```
 
-Each letter lies exactly opposite its partner, with no shift between the strands. The upper strand is already written from 5′ to 3′ and reads `ATGC`. The lower strand is written here from 3′ to 5′, so to follow the convention it has to be read from the right, which gives `GCAT`.
+Each letter lies exactly opposite its partner, with no shift between the strands. The upper strand is already written from 5′ to 3′ and reads `ATGC`. The lower row of the text alignment is shown from 3′ to 5′, so to follow the convention it has to be read from the right, which gives `GCAT`.
 
 This procedure works for any sequence, and its result is called the **reverse complement**. Every letter is replaced by its partner because the strands are complementary, and the order is reversed because they run in opposite directions:
 
@@ -384,32 +351,40 @@ def reverse_complement(dna):
 reverse_complement("ATGC")  # GCAT
 ```
 
-Leaving out the reversal is a common mistake. It gives `TACG`, which has the correct partners but describes a molecule with its ends exchanged.
+The aligned partner reads `TACG` from left to right in the drawing, where that row runs 3′ to 5′. If entered into a sequence file as `TACG` without the end labels, it would be interpreted in the conventional 5′-to-3′ direction. This is why reversing the order matters.
 
-Since either strand can be computed from the other, a data file needs to store only one of them. Four base pairs contain eight nucleotides, but four letters describe them completely. This is why lengths of DNA are given in base pairs, and why "3.1 billion base pairs" and "3.1 billion letters" mean the same thing.
+A physical duplex has two nucleotides at each base-paired position. We count these positions in base pairs, abbreviated **bp**. A file can record either strand in four letters for these four positions, because the other strand follows from the pairing rule. If a cell opens the helix, an exposed strand can guide the assembly of its partner. An enzyme positions an incoming nucleotide so that its base pairs with an exposed base, then joins it to the 3′ end of the growing chain. This is the larger context for the nucleotide-joining figure. An intact strand can also act as a template in some pathways of DNA repair.
 
-In the cell, where nothing is computed, the second strand has two uses. If one strand is damaged, the other still shows which letters belong there, so the damage can be repaired. And if the two strands are separated, each can serve as a **template**. Loose nucleotides pair with its bases, A with T and G with C, and when they are linked together they form a new strand whose sequence is fixed by the old one. Copying DNA works like this, and so does making RNA from it.
+#### Bits and nanometers
 
-For that to be practical, it must be possible to separate the strands without breaking them, and the bonds in DNA have the right strengths. The links along a backbone are covalent bonds, in which atoms share electrons. They are far stronger than the forces between the strands, so the strands can be pulled apart while each stays whole. The width of the bases and the hydrogen bonds between them, described above, decide which bases pair. They do less for the stability of the helix than their number suggests, because water molecules, whose hydrogen atoms are also bonded to oxygen, form hydrogen bonds with the separated bases instead, and pairing gains little over that. Most of the stability comes from stacking. The flat base pairs lie on top of one another like coins. Neighboring pairs attract each other, and their flat faces, like hydrophobic side chains, tend to stay together rather than face the surrounding water. This holds the helix together. Each of these interactions is weak on its own, but a long helix has millions of them. A long double helix is therefore stable as a whole, and can still be opened locally.
+These are two ways to measure a DNA string. One measures the space it needs in a computer. The other measures how much length it occupies in a molecule. An idealized file with just A, C, G and T can use two bits for each base by assigning, for instance, 00, 01, 10 and 11 to those letters. For a duplex in the usual B form, adjacent pairs are separated by about 0.34 nm along the axis. If the duplex has $n$ paired positions, multiply the storage per position and the length per position by $n$.
 
-The helix is 2 nm wide and makes one full turn about every 10.5 base pairs, or 3.6 nm.
+$$
+\text{idealized file size}=2n \text{bits},qquad
+\text{duplex contour length}\approx0.34n \text{nm},
+$$
+
+This bit count is for an uncompressed, fixed-width encoding of one strand. It counts storage, given a choice of alphabet and representation. The contour length follows the path of the duplex. The separation between the ends of a folded DNA molecule can be much shorter.
+
+For a concrete scale, a millimeter is a million nanometers. Dividing by 0.34 nm per pair gives about 2.94 million paired positions. Encoding those positions at two bits each and dividing by eight gives about 735,000 bytes. The next section uses the same calculation to compare all the DNA in the nucleus with the size of the nucleus. [The Human Genome, DNA geometry](https://www.ncbi.nlm.nih.gov/sites/books/NBK21134/).
 
 ### The genome
 
 The **genome** is all of the DNA of a cell. In human cells almost all of it is in the nucleus, which is enclosed by a membrane.
 
-The human genome has about 3.1 billion letters, and almost every cell in the body contains all of them. They are not in one molecule but are divided among separate ones, the **chromosomes**. A chromosome is one long double-stranded DNA molecule together with the proteins that package it. In a program, a genome is accordingly a list of separate strings of different lengths.
+One set of human nuclear chromosomes contains about 3.1 billion base pairs. To understand a reference file and its relation to a human cell, we need to distinguish that one set from the two sets in a typical body cell. They are not in one molecule but are divided among separate ones, the **chromosomes**. Before replication, a chromosome contains one long double-stranded DNA molecule together with the proteins that package it. In a program, a genome is accordingly a list of separate strings of different lengths.
 
-Most human cells have 46 chromosomes. They received 23 from the mother and 23 from the father, and the two sets correspond to each other. Chromosome 1 from the mother and chromosome 1 from the father carry the same genes in the same order, and so on for the chromosomes numbered 1 to 22, which are called **autosomes**. The remaining pair are the sex chromosomes, usually XX or XY.
+A typical nucleated human body cell has 46 chromosomes. They received 23 from the mother and 23 from the father, and the two sets correspond to each other. Chromosome 1 from the mother and chromosome 1 from the father carry the same genes in the same order, and so on for the chromosomes numbered 1 to 22, which are called **autosomes**. The remaining pair are the sex chromosomes, usually XX or XY.
 
-The 3.1 billion letters refer to one set of 23, which is called **haploid**. At two bits per letter, this set would fill about 770 MB in a computer. A cell with both sets is **diploid** and has about 6.3 billion base pairs, or 12.6 billion nucleotides, since each pair consists of two. The reference genome lists 24 different chromosomes, not 23, because it includes both X and Y, and a single set has only one of them. Mitochondria, the parts of the cell that supply most of its energy, have a small DNA molecule of their own, which is not included in these numbers.
+The 3.1 billion letters refer to one set of 23, which is called **haploid**. At two bits per letter, one strand per chromosome in this set takes $3.1\times10^9\times2=6.2\times10^9$ bits. Dividing by eight bits per byte gives about 775 million bytes in the idealized storage scheme. A cell with both sets is **diploid** and has about 6.2 billion base pairs before replication, or 12.4 billion nucleotides, since each pair consists of two. GRCh38 lists 24 chromosome types because it includes both X and Y. A single inherited set contributes one of those two. Mitochondria, the parts of the cell that supply most of its energy, have a small DNA molecule of their own, which is not included in these numbers.
 
 ![The 24 human chromosomes drawn to scale with their banding patterns, from 249 million base pairs for chromosome 1 to 47 million for chromosome 21](files/dna-chromosome-lengths.svg)
 
-*Human chromosomes drawn to scale, with lengths in millions of base pairs in the reference genome GRCh38. The purple bands are the pattern seen when chromosomes are stained, and the centromere is red.*
+*Human chromosomes drawn to scale, with lengths in millions of base pairs in the reference genome GRCh38. The purple bands show the positions of the staining patterns. The red mark is the centromere, where the cell’s chromosome-moving machinery attaches during division. The lengths are sequence lengths.*
 
 > [!note]- Lengths of all chromosomes
-> The stretched lengths assume 0.34 nm per base pair. These are lengths in a reference sequence, and those of individual people differ somewhat. GRCh38 also has gaps where the sequence was not known. The first complete sequence of a human genome was published in 2022 (Nurk et al.).
+> The stretched lengths assume 0.34 nm per base pair. These are lengths in a reference sequence, and those of individual people differ somewhat. GRCh38 also has gaps where the sequence was not known. In 2022 the CHM13 assembly provided gapless sequences for the autosomes and X. A complete Y chromosome sequence, from a different individual, was published in 2023. [CHM13](https://www.nist.gov/publications/complete-sequence-human-genome), [Complete human Y](https://www.nature.com/articles/s41586-023-06457-y).
+
 >
 > | Chromosome | Base pairs | Stretched out (cm) |
 > | --- | --: | --: |
@@ -446,25 +421,25 @@ Since the cell has two sets of chromosomes, it has two copies of every stretch o
 
 *The two copies of a gene on chromosome 1. Each copy has two strands. One base is different.*
 
-DNA thus comes in twos in two different senses. The two strands belong to one molecule. They are complementary, they contain the same information, and knowing one means knowing the other. The two parental copies are separate molecules, each with two strands of its own. They are not complementary to each other, and they can contain different information, so knowing one does not tell us the other. A cell therefore has four strands for each autosomal gene, but only two versions of it.
+DNA thus comes in twos in two different senses. The two strands belong to one molecule. They are complementary, they contain the same information, and knowing one means knowing the other. The two parental copies are separate molecules, each with two strands of its own. They are not complementary to each other, and they can contain different information, so knowing one does not tell us the other. A typical diploid cell before replication has four strands at an autosomal locus, two per duplex. Its two inherited copies may specify the same sequence or different versions, called **alleles**.
 
-Both copies are often used to make RNA, though not always equally, and sometimes one of them is switched off. If one copy has a harmful change, the other can often still supply a working protein. This is why many inherited diseases appear only in people who received a changed copy from both parents.
+Both copies are often used to make RNA, though not always equally, and sometimes one of them is switched off. If one copy has a harmful change, the other can often still supply a working protein. In the HBB example, the hemoglobin mixture depends on which alleles the person inherited and which chains the cell can make from them.
 
 ### Packaging
 
-The DNA of one haploid set, stretched out, would be about 1 m long, and both sets together about 2 m. All of it is inside a nucleus that is only 5–10 µm across. The thread is several hundred thousand times longer than its container.
+Using the earlier contour-length conversion, $3.1$ billion pairs at 0.34 nm per pair give about 1.05 m of DNA in one set. Two such sets give about 2.1 m. All of it is inside a nucleus that is only 5–10 µm across. The thread is several hundred thousand times longer than its container.
 
-In spite of its length the DNA takes up little room, because it is so thin. A double helix is roughly a cylinder with a radius of 1 nm. Its volume is the area of the circle times the length, $\pi \times (1 \text{ nm})^2 \times 2 \text{ m}$, which is about 6 µm³. That is between 1% and 10% of the volume of a nucleus of this size.
+To see whether the DNA could fit by volume, estimate the space occupied by the bare duplex. A double helix is roughly a cylinder with a radius of 1 nm. Its volume is the area of the circular cross section times the length. In micrometers, the radius is $0.001\,\mu\mathrm{m}$ and the rounded length is $2\times10^6\,\mu\mathrm{m}$. The product $\pi(0.001\,\mu\mathrm{m})^2(2\times10^6\,\mu\mathrm{m})$ is about $6.3\,\mu\mathrm{m}^3$. For the nucleus, approximate its shape as a sphere with radius $r$. A diameter of 5–10 µm gives $r$ between 2.5 and 5 µm. Substituting those values into the sphere volume $4\pi r^3/3$ gives about 65–520 µm³. The DNA would therefore occupy between $6.3/520\approx1.2\%$ and $6.3/65\approx9.7\%$ of the estimated nuclear volume. This estimate leaves out water, ions, histones and the space needed to arrange the chains.
 
-Fitting it in is therefore possible, but keeping it in order is hard. A loose thread of this length would tangle, and the cell has to be able to reach particular genes, copy everything, and later separate the copies. The DNA therefore needs to be wound up in a way that can be undone locally.
+Fitting it in is therefore possible, but keeping it in order is hard. A loose thread of this length would tangle, and the cell has to be able to reach particular genes, copy everything, and later separate the copies. Access becomes possible when a region is exposed or its packaging changes. This is one way a cell regulates which genes it reads.
 
 The first level of winding uses proteins called **histones**. The phosphates in the backbone of DNA carry negative electric charges, and histones carry many positive ones, so the two attract each other whatever the sequence is. Eight histones form a core, and about 147 base pairs of DNA wrap 1.65 times around it. The core together with its DNA is called a **nucleosome**. It is a disc about 11 nm across and 5.5 nm thick, and it holds a piece of DNA that would be 50 nm long if it were straight.
 
 ![One nucleosome drawn to scale from the front and the side: DNA 2 nanometres wide wrapped around eight histone proteins, forming a disc 11 nanometres across and 5.5 nanometres thick](files/dna-nucleosome.svg)
 
-*One nucleosome, drawn to scale. The 11 nm is the width of the whole disc, including the DNA on both sides of the histones.*
+*Two simplified views of a single continuous DNA duplex wrapped around a histone core. About 147 bp occupy the disc. Multiplying by 0.34 nm per bp gives about 50 nm of duplex packed around a core only about 11 nm across. [Nucleosome structure](https://doi.org/10.1038/38444).*
 
-A short stretch of DNA leads from each nucleosome to the next, like the thread between beads on a string. On average there is a nucleosome about every 200 base pairs, which makes about 30 million of them in a cell with both sets of chromosomes. The chain of nucleosomes is folded further, and DNA with its packaging proteins is called **chromatin**.
+A short stretch of DNA leads from each nucleosome to the next, like the thread between beads on a string. With a rough repeat length of 200 base pairs, including linker DNA, the estimate for a diploid cell before replication is $6.2\times10^9/200\approx31$ million units. Actual spacing varies. The chain of nucleosomes is folded further, and DNA with its packaging proteins is called **chromatin**.
 
 ![DNA drawn at five scales: double helix, nucleosomes, folded chromatin, chromosomes in the nucleus and a condensed X-shaped chromosome](files/dna-packaging.svg)
 
@@ -482,25 +457,29 @@ The sizes that have come up so far cover a very wide range, from a single base p
 
 When a cell divides, each of the two new cells needs a complete genome. Before the division, the cell therefore makes a second copy of all its DNA, a process called **replication**.
 
-Before it begins, there is one double helix. Proteins open the helix and separate its strands, and each strand then acts as a template. An enzyme called DNA polymerase moves along it. At each position the polymerase lets in only the nucleotide that pairs with the base on the template, and links it to the end of the new strand. Afterwards there are two double helices with the same sequence. Neither is entirely new, since each consists of one old strand and one new one.
+Before it begins, there is one double helix. Proteins open the helix and separate its strands, and each strand then acts as a template. An enzyme called DNA polymerase moves along it. At each position the polymerase favors the complementary nucleotide and links it to the 3′ end of the new strand. The two templates point in opposite directions. At a moving fork, one new strand can be made continuously in the direction the fork moves, and the other is made in short stretches that are later linked. The difference follows from the same 3′-end chemistry on both strands. Afterwards there are two double helices with the same sequence. Neither is entirely new, since each consists of one old strand and one new one.
+
+![At a moving replication fork, the old DNA strands open and become templates. One new strand grows toward the fork and the other is assembled in short pieces growing away from it.](files/dna-replication-fork.svg)
+
+*Blue shows the two old strands in the same double helix. Rust shows the two new strands. All the rust arrows point toward growing 3′ ends. On the lower template, each short piece starts near the moving fork and extends back toward the pieces already made. Enzymes later join those pieces into one strand.*
 
 #### Speed
 
-DNA polymerase works fast for a molecule, but chromosomes are so long that the time needed is a real constraint. In human cells, copying advances at about 50 base pairs per second. If it started at one end of chromosome 1, which has 249 million base pairs, and ran to the other, it would take 58 days. Starting in the middle and working in both directions would still take 29 days. Yet human cells copy their whole genome in about 8 hours, a period called the **S phase**.
+Copying time gives a reason to ask where along a chromosome synthesis starts. Suppose a replication fork advances at about 50 base pairs per second, an illustrative human rate. If one fork starts at one end of chromosome 1, which has about 249 million base pairs in GRCh38, this gives $249\times10^6/50\approx 5.0\times10^6$ seconds, or about 58 days. Starting in the middle with one fork going each way divides the time by two. In many proliferating human cells, replication takes hours. We will use eight hours as a model input. [Replication origins and fork rates](https://www.ncbi.nlm.nih.gov/books/NBK26826/).
 
-The solution is to start in many places at once. The starting places are called **origins**, and copying moves away from each of them in both directions. Suppose a chromosome has $L$ base pairs and $n$ evenly spaced origins, and that copying advances at speed $v$. There are then $2n$ points at which copying goes on, two for each origin. Each has to cover a stretch of $L/2n$ base pairs, so the time needed is
+The cell starts at many **origins**. Two forks move away from each active origin. In a simple model with a chromosome length $L$ and $n$ origins evenly spaced and centered in their intervals, one origin covers $L/n$ bases. Each fork from that origin covers half the interval, or $L/(2n)$ bases. If all origins start together and the forks move at the same speed $v$ in base pairs per second, completion takes the time for one fork to traverse its share. Call that time $t$, in seconds. Divide the distance $L/(2n)$ by $v$.
 
 $$
-t = \frac{L}{2 n v}
+t=\frac{L}{2nv}.
 $$
 
-For chromosome 1 to be finished in 8 hours, $n$ has to be at least 87. The real number is much higher, partly because the origins do not all start at the same time. The formula also shows what does not matter. A long chromosome need not take longer than a short one, as long as it has more origins in proportion.
+Why divide by speed? We want the duration of the longest piece of copying still being done, rather than the total number of nucleotide additions. Under these assumptions the pieces take equal times. For chromosome 1, require $t\leq t_{\max}$, where $t_{\max}=8\times3{,}600=28{,}800$ seconds is the allowed time. Rearranging $L/(2nv)\leq t_{\max}$ gives $n\geq L/(2vt_{\max})$. Divide $249\times10^6$ bases by $2\times50$ bases per second times 28,800 seconds. The result is about 86.5, so the first whole number that meets the limit is 87. This is a lower-bound calculation for the chosen model. Forks can slow, and real origins start at different times and positions. It nevertheless explains how a long chromosome can finish alongside a short one: it can start more forks in parallel.
 
 #### Chromosomes during cell division
 
-Replication leaves the cell with two copies of every chromosome, and the division has to give one of each to both new cells. If the copies drifted apart in the nucleus, the cell would have no way of telling which belong together. They stay attached to each other for this reason. The region where they are held together longest is called the **centromere**. As long as they are attached, the two copies are called **sister chromatids**, and together they still count as one chromosome.
+Replication makes two copies of each parental chromosome. Proteins keep these sister copies tethered while the cell prepares to separate them. The tether allows the division machinery to attach near the **centromere** of each sister and pull them in opposite directions once the connection is released.
 
-When the cell is about to divide, the chromatids condense into short, thick bodies, which can be moved without tangling. Their arms can come apart while the centromere still holds them together, and the chromosome then looks like an X. In the division of the nucleus, called **mitosis**, the sister chromatids are pulled to opposite sides, and one goes to each new cell.
+The two DNA copies are called **sister chromatids**. Together they count as one replicated chromosome while they remain linked. During **mitosis**, the chromosomes condense. Two chromatids whose arms have separated but whose centromeres are still close can look like an X. Once they separate, one sister of that parental chromosome moves to each end of the dividing cell.
 
 ![One chromosome, the same chromosome with two sister chromatids joined at the centromere, its X shape during cell division, and one chromosome in each of two cells](files/dna-replication.svg)
 
@@ -524,50 +503,58 @@ Counting chromosomes and counting DNA molecules gives different results after re
 > [!question]- Chromosome 21 has 46.7 million base pairs. How long is it stretched out, and how much storage does one copy need at two bits per base?
 > The length is $0.34 \text{ nm} \times 46.7 \times 10^6 \approx 15.9 \text{ mm}$. The storage is $2 \times 46.7 \times 10^6 = 93.4$ million bits, or about 11.7 MB.
 
-> [!question]- At 50 base pairs per second, how many evenly spaced origins does chromosome 21 need if it is to be copied in 8 hours?
-> From $t = L / (2 n v)$, the number of origins is $n = L / (2 v t) = 46.7 \times 10^6 / (2 \times 50 \times 28{,}800) \approx 16.2$. At least 17 origins are needed.
+> [!question]- If all origins start at once and each sends out two forks at 50 base pairs per second, how many evenly spaced origins are needed to copy chromosome 21 in 8 hours?
+> The interval is $8\times3{,}600=28{,}800$ seconds. Divide the chromosome's 46.7 million base pairs by the number of base pairs that one pair of forks can copy in that time: $46.7\times10^6/(2\times50\times28{,}800)\approx16.2$. The minimum whole number of origins under the model is 17.
 
 ## Part 3. Genes and transcription
 
 ### Genes
 
-So far a DNA molecule is one long text without any divisions. To make one particular protein, the cell needs only a small part of it. A **gene** is a stretch of DNA that the cell copies into RNA in order to make something from it. In most of the genes discussed here, the product is a protein. In others it is the RNA itself.
+One set of human nuclear chromosomes contains about 3.1 billion base pairs. Each chromosome is a long DNA molecule with many genes distributed along it. A **gene** occupies a region of that molecule from which a cell can make RNA. For HBB, the RNA carries instructions for making beta-globin. For some other genes, the RNA itself does the work.
 
-The simplest design one could imagine for the gene of a protein would be a stretch that contains the code for its amino acids and nothing else. Real genes contain more, for reasons that come from how they are used. Something has to show where the copying should begin. The machine that reads the RNA needs some RNA in front of the code to attach to. And in most human genes, the code is interrupted by long stretches that do not belong to it and are removed from the RNA later.
+To find HBB on the reference genome, first choose chromosome 11. Then go to about 5.23 million base pairs from the start of that chromosome. Chromosome 11 is about 135 million base pairs long. The stretch that gives rise to the HBB transcript we will follow spans 1,608 base pairs. On the scale of a whole chromosome it is too small to draw at its actual width.
 
-The gene for beta-globin, which is called HBB, has all of these features and is short enough to draw with all its parts to scale. In the drawing, the DNA is at the top, the messenger RNA made from it is in the middle, and the protein is at the bottom.
+![Zoom from one set of human nuclear chromosomes to chromosome 11, then to the 1,608-base-pair HBB transcript span and the nearby upstream promoter. HBB is copied toward lower reference coordinates.](files/dna-genome-to-hbb.svg)
+
+*The mark on chromosome 11 is placed according to the GRCh38 reference coordinates. The lower view is enlarged to show the HBB transcript span and the DNA around it. It uses the same zero-based boundaries as the code below. [GRCh38 chromosome lengths](https://www.ncbi.nlm.nih.gov/grc/human/data?asm=GRCh38.p13), [HBB reference transcript](https://www.ncbi.nlm.nih.gov/nuccore/NM_000518.5).*
+
+The lines on this map are drawn by people. The DNA backbone continues through them. To place those lines, researchers can compare RNA from cells with the reference DNA and see where the RNA starts, ends and joins stretches that are separated in the DNA. In a cell, the problem is physical. Proteins must gather at the right place on a chromosome to start copying in the right direction. They bind to short sequences near the start, and other stretches of DNA can help control when this happens. Some of the sequences that regulate HBB lie well beyond the region shown here. We will see why a short DNA sequence alone is rarely enough to identify a start. [HBB regulatory region](https://www.ncbi.nlm.nih.gov/gene/109580095).
+
+Now follow the HBB sequence in the direction it is copied. The next drawing puts that direction from left to right. The DNA is at the top, the finished RNA is in the middle, and the protein chain is at the bottom. Some stretches of the initial RNA stay in the finished copy, and others are removed. Among the stretches that stay, only some are read as codons.
 
 ![The beta-globin gene drawn to scale: a promoter, three exons with coding and untranslated parts, and two introns, with the messenger RNA and the protein below it](files/dna-gene-structure.svg)
 
-*The beta-globin gene, to scale, with its messenger RNA drawn larger. The circles stand for the chain of amino acids and are not counted out. The numbers are explained in the second table.*
+*The HBB span is drawn to scale in the DNA row. The pale promoter block sits outside the 1,608-base-pair span. The RNA is drawn larger, and its 5′ cap is omitted. The circles stand for the amino acid chain without counting individual residues. The numbers connect features of the drawing to the table under “Marks in the sequence.”*
 
-Reading the drawing from the left, the first part is the **promoter**. Proteins that start the copying bind to it, and the copying begins just after it, at the arrow. The promoter itself is not copied, so it never appears in the RNA.
+The pale block at the left shows the upstream part of the **promoter**, a region of DNA near the start of a gene. Proteins that bind there help position RNA polymerase, the enzyme that copies DNA into RNA. The arrow marks where the copy begins. The direction in which the enzyme is positioned determines which DNA strand it will use as a template.
 
-From the arrow on, everything is copied into RNA, all 1,608 bases. Making this copy is called **transcription**. The copy contains two kinds of stretch in alternation, **exons** and **introns**. The introns, here 130 and 850 bases long, are cut out of the RNA and discarded. The three exons are joined, and the result is the messenger RNA, or **mRNA**, which has 628 bases.
+Making the RNA copy is called **transcription**. The initial HBB copy includes three **exons**, the stretches kept in the finished RNA, and two **introns**, the stretches removed from it. Follow the thin lines across the 130-base and 850-base introns in the DNA row. Both are copied into RNA. Later, the cell cuts them out and joins the three exons, leaving 628 bases copied from the DNA in the messenger RNA, or **mRNA**. RNA polymerase can keep copying beyond the annotated span. The cell cuts the RNA to form its finished end, as Part 4 shows.
 
-The mRNA still contains more than the code for the protein. The first 50 bases of exon 1 and the last 134 bases of exon 3 are present in the mRNA and are never converted into amino acids. Converting the mRNA into protein is called **translation**, and these two stretches are therefore called **untranslated regions**, or UTRs. The one at the 5′ end of the mRNA is the **5′ UTR**, and the one at the 3′ end is the **3′ UTR**. The **coding sequence**, often abbreviated CDS, lies between them. It begins with the start codon and ends with the stop codon. In the gene it is in three pieces, namely the last 92 bases of exon 1, all 223 bases of exon 2 and the first 129 bases of exon 3.
+An exon is a piece that remains in the RNA. Only part of that retained sequence tells the ribosome which amino acids to add. The first 50 bases of exon 1 and the last 134 bases of exon 3 are present in the mRNA and are never converted into amino acids. Converting the mRNA into protein is called **translation**, and these two stretches are therefore called **untranslated regions**, or UTRs. The one at the 5′ end of the mRNA is the **5′ UTR**, and the one at the 3′ end is the **3′ UTR**. The **coding sequence**, often abbreviated CDS, lies between them. It begins with the start codon and ends with the stop codon. In the gene it is in three pieces, namely the last 92 bases of exon 1, all 223 bases of exon 2 and the first 129 bases of exon 3.
 
-The two UTRs have different jobs, which follow from where they are. A ribosome attaches near the 5′ end of the mRNA and has to travel through the 5′ UTR to reach the start codon, so the 5′ UTR affects how easily translation begins. The 3′ UTR lies beyond the stop codon, where ribosomes do not normally go. It carries binding sites for proteins and small RNA molecules that determine how long the mRNA survives and how often it is translated, and it contains the signal for adding the tail described later.
+The two UTRs remain on opposite sides of the coding sequence. At the 5′ end, proteins help recruit the ribosome, and the 5′ UTR can affect how readily it reaches the start codon. The 3′ UTR begins after the stop codon. Proteins and small RNAs can bind there and affect how long the message lasts or how often it is translated. The 3′ UTR also contains the signal for forming the RNA end and adding the tail, which we will see in Part 4.
 
 Introns and UTRs are often confused, since neither ends up in the protein. The difference is in what happens to them. Introns are removed from the RNA before it is used. UTRs stay in the mRNA and act there.
 
-| Region of HBB | Base pairs | In the mRNA | In the protein |
+| Region of HBB | Base pairs | In the mRNA | Function in translation |
 | --- | --: | --- | --- |
-| 5′ UTR | 50 | Yes | No |
-| Coding sequence (CDS) | 444 | Yes | Yes |
-| Introns | 980 | No | No |
-| 3′ UTR | 134 | Yes | No |
-| Whole gene | 1,608 | 628 bases | 147 amino acids |
+| 5′ UTR | 50 | Yes | Helps control initiation |
+| Coding sequence (CDS) | 444 | Yes | 147 amino-acid codons and a stop |
+| Introns | 980 | No | Removed before translation |
+| 3′ UTR | 134 | Yes | Affects use and lifetime of mRNA |
+| Annotated transcript span | 1,608 | 628 bases | 147 amino acids |
 
 The three coding pieces add up to 444 bases. Since each amino acid takes three, that is 148 groups: 147 for the amino acids and one for the signal to stop. The first piece has 92 bases, which is not a multiple of three. Intron 1 therefore falls in the middle of a group, and that group is complete only after the intron has been cut out and the exons have been joined. The cell cannot translate each exon separately and join the results.
 
-In this gene 72% of the bases are noncoding, which means only that they are not translated. The word covers several different things, and the categories overlap. The UTRs are transcribed and stay in the mRNA but are not translated. The introns are transcribed and then removed. **Regulatory DNA**, which affects when and how strongly a gene is transcribed, includes the promoter, can lie inside introns, and can also lie far outside the gene. HBB depends on a group of such sequences that is tens of thousands of base pairs away. A stretch of DNA can therefore be noncoding, transcribed and regulatory at the same time. There are also genes without any coding sequence, because the RNA is the product. An example is the RNA in ribosomes, the machines that carry out translation. Because genes are divided into exons, the cell can also join the exons of one gene in different combinations.
+You can see the split once the letters are written down. The first two bases of the codon for residue 31, `AG`, are the last two bases of exon 1. Its third base, `G`, is the first base of exon 2. Splicing joins them as `AGG`, which the ribosome reads as arginine. Read the retained RNA in triplets from the annotated start to see why the join has to occur at the correct base.
 
-Noncoding does not mean useless. Nor does it mean that every noncoding region has a known job. For most of the noncoding DNA of the human genome no function has been shown, and how much of it has one is still a matter of research.
+Add the 980 intron bases and the 184 bases in the two UTRs. Together they account for 1,164 of the 1,608 bases in the HBB transcript span, or about 72%. That is the fraction outside the coding sequence. The table tells us what happens to those bases on the way to a protein. It leaves open what jobs they may have along the way.
+
+For example, an intron can be removed from the RNA and still contain a DNA sequence that affects when the gene is copied. The upstream promoter sequence shown in pale yellow helps start transcription and lies outside the part retained in HBB’s RNA. Other genes make RNA as their finished product, including the RNA that forms part of the ribosome. For many stretches of noncoding DNA, a function has yet to be established.
 
 #### Marks in the sequence
 
-The colors in the drawing are not visible in the DNA, which is the same kind of molecule along its whole length. The boundaries between the regions have to be recognizable from the letters. Short sequences near them play this part, and the numbers in the drawing show where they are:
+The colors in the drawing are not visible in the DNA, which is the same kind of molecule along its whole length. Proteins and RNA recognize local features that help distinguish the regions. Short sequences near them play this part, and the numbers in the drawing show where they are:
 
 | No. | In HBB | Position | Marks |
 | --- | --- | --: | --- |
@@ -576,19 +563,21 @@ The colors in the drawing are not visible in the DNA, which is the same kind of 
 | 3 | `GT` | 143 and 496 | Start of an intron |
 | 4 | `AG` | 271 and 1,344 | End of an intron |
 | 5 | `TAA` | 1,472 | Stop codon |
-| 6 | `AATAAA` | 1,582 | Site for the tail |
+| 6 | `AATAAA` | 1,582 | RNA cleavage and polyadenylation signal |
 
-The positions count from the first transcribed base, so the promoter, which lies before it, has a negative position. The TATA box helps to place the start of transcription. The start codon and the stop codon mark the two ends of the coding sequence. Shortly after `AATAAA` the RNA is cut, and a tail is added to it.
+The table lists the first letter of each motif on the coding strand, with the first transcribed base at position 1. The upstream promoter position is relative to this start. The TATA box helps to place the start of transcription. The start codon and the stop codon mark the two ends of the coding sequence. Shortly after `AATAAA` the RNA is cut, and a tail is added to it.
 
-None of these sequences is a sufficient mark by itself. `ATG` or `GT` turns up in many places where it has no such function, simply because it is short, and many genes have no TATA box at all. The cell uses the surrounding sequence and several signals together, as later sections describe for promoters and introns. For the same reason, people who annotate genomes do not rely on these sequences alone. They mainly sequence RNA taken from cells and find where in the genome it matches, which shows directly which parts were copied and which were removed.
+None of these sequences is a sufficient mark by itself. `ATG` or `GT` turns up in many places where it has no such function, simply because it is short, and many genes have no TATA box at all. The cell uses the surrounding sequence and several signals together, as later sections describe for promoters and introns. For the same reason, people who annotate genomes do not rely on these sequences alone. They mainly sequence RNA taken from cells and find where in the genome it matches, which can show which joins occurred in the sampled RNA.
 
 ### Genes in a computer
 
-To work with a gene in a program, one needs to say where it is. Four values are enough: the chromosome, a start position, an end position, and a strand.
+To work with a gene in a program, one needs to say where it is. A chromosome, a start, an end and a strand specify one interval in a stated reference build. To recover the exact exon joins we also need the transcript annotation. Here it is RefSeq `NM_000518.5` in MANE Select.
 
-The strand is needed because of the way sequences are stored. A gene can lie on either of the two strands, but a file contains only one, called the plus strand, since the other can be computed. If a gene lies on the other strand, the minus strand, the letters found in the file at its position are the reverse complement of the gene. They have to be converted before they make sense.
+The annotation must say which strand contains the gene in the direction that matches the RNA. A gene can lie on either of the two strands, but a file contains only one, called the plus strand, since the other can be computed. If a gene lies on the other strand, the minus strand, the letters found in the file at its position are the reverse complement of the gene. They have to be converted before they make sense.
 
 HBB is such a case. It is on the minus strand of chromosome 11. The code below downloads its interval from the reference genome GRCh38, also called hg38, which is a standard human sequence that others are compared with, and then takes the reverse complement:
+
+The UCSC endpoint counts from zero. It includes the start and stops just before the end. Subtract the two values to check the size of the interval.
 
 ```python
 import json
@@ -614,7 +603,7 @@ A range this large does not fit on an ordinary scale. If two million base pairs 
 
 ![Histograms on a logarithmic scale of the lengths of 19,062 human protein-coding genes, their messenger RNAs and their coding parts, with medians of 22,710, 2,953 and 1,302 bases](files/dna-gene-lengths.svg)
 
-*Lengths of 19,062 human protein-coding genes, one version of each. Each bar is a range in which the longest is 1.8 times the shortest, and all three panels have the same vertical scale.*
+*Lengths computed from the 19,062 MANE Select v1.0 transcripts on GRCh38, one selected transcript per gene. The span is the end coordinate minus the start plus one in the GFF file. RNA and coding lengths are sums over exon and CDS pieces. The table uses nearest-rank percentiles. Each bar is a range in which the longest is 1.8 times the shortest, and all three panels have the same vertical scale.*
 
 | Part | 5% are shorter than | Median | Mean | 5% are longer than |
 | --- | --: | --: | --: | --: |
@@ -622,7 +611,7 @@ A range this large does not fit on an ordinary scale. If two million base pairs 
 | Messenger RNA | 777 | 2,953 | 3,708 | 9,147 |
 | Coding part | 366 | 1,302 | 1,745 | 4,497 |
 
-The three panels have very different widths. The coding parts are fairly similar to one another, most of them between about 400 and 4,500 bases, which corresponds to proteins of roughly 120 to 1,500 amino acids. The whole genes vary far more. The difference is almost entirely due to the introns, which can be very long. The median gene has 8 exons, and all exons together make up only 6% of the total length of the genes. A gene is therefore usually long because its introns are long, and its length says little about the size of its protein.
+The distributions cover very different ranges on the same horizontal scale. The coding parts are fairly similar to one another, most of them between about 400 and 4,500 bases, which corresponds to proteins of roughly 120 to 1,500 amino acids. The whole genes vary far more. The difference is almost entirely due to the introns, which can be very long. The selected transcripts have a median of eight exons. Summing exon lengths and dividing by the sum of transcript spans gives about 6%. The median describes a typical exon count. The percentage describes a base selected from the aggregate, so long introns have a large effect on it. A gene is therefore usually long because its introns are long, and its length says little about the size of its protein.
 
 A made-up gene with round numbers of about these sizes shows how the lengths fit together. Suppose a gene has five exons of 200 bases each and four introns of 5,000 bases each. Following it through each step gives these lengths:
 
@@ -637,27 +626,36 @@ A made-up gene with round numbers of about these sizes shows how the lengths fit
 
 The coding sequence holds $750 / 3 = 250$ codons. The last of them is the stop codon, which adds no amino acid, so the protein has 249 amino acids. For HBB the same chain of numbers runs from 1,608 bases in the gene to 628 in the mRNA, which consist of 50, 444 and 134 bases for the 5′ UTR, the coding sequence and the 3′ UTR, and then to 148 codons and 147 amino acids.
 
-Only 3.6% of the made-up gene ends up as coding sequence, and 95% of it is intron. Real genes are similar in this respect, but their UTRs are less like the example. Across the 19,062 genes the median 5′ UTR has 133 bases and the median 3′ UTR about 1,060, so a typical 3′ UTR is nearly as long as a typical coding sequence.
+The coding sequence accounts for $750/21{,}000\approx3.6\%$ of the made-up span, while the four introns account for $(4\times5{,}000)/21{,}000\approx95\%$. Real genes are similar in this respect, but their UTRs are less like the example. Across the 19,062 genes the median 5′ UTR has 133 bases and the median 3′ UTR about 1,060, so a typical 3′ UTR is nearly as long as a typical coding sequence.
 
 #### The mean and the median
 
 For whole genes, the mean length is more than twice the median. The median is the length that half of the genes exceed. The mean adds up all lengths and divides by the number of genes, so a single gene of two million base pairs counts as much as almost a hundred genes of median length. A few very long genes are enough to pull the mean far above the length of an ordinary gene.
 
-The shape of the histogram makes it possible to say how far. On the logarithmic scale it is roughly a symmetric bell, which means that the logarithms of the lengths are close to a normal distribution. The lengths themselves are then said to be **log-normal**. Let $\mu$ be the mean of the logarithm $\ln x$, and $\sigma$ its standard deviation, which measures how wide the bell is. Then
+We can use an approximate distribution to see how a broad range of lengths separates the mean from the median. Let $X$ be the span in bases of a gene drawn from the model. Write $Y=\ln X$ for its natural logarithm. On the histogram's logarithmic scale, the span distribution looks roughly bell-shaped. A **log-normal** model treats $Y$ as normal, with mean $\mu$ (mu) and standard deviation $\sigma$ (sigma).
+
+The median of $Y$ is $\mu$, the center of the symmetric distribution. Exponentiating preserves the order of lengths, so the median of $X$ is $e^\mu$. To find the mean of $X$, average $e^Y$ over the whole log-scale distribution. Write $Y=\mu+\sigma Z$, with $Z$ a standard normal variable of mean zero and variance one. Then $\mathbb E[X]=e^\mu\mathbb E[e^{\sigma Z}]$, where $\mathbb E$ denotes an average under the model. For a possible value $z$ of $Z$, the exponential factor $e^{\sigma z}$ multiplies the standard normal density, whose exponent is $-z^2/2$. Completing the square gives
 
 $$
-\text{median} = e^{\mu}, \qquad \text{mean} = e^{\mu + \sigma^2/2}
+\sigma z-\frac{z^2}{2}=-\frac{(z-\sigma)^2}{2}+\frac{\sigma^2}{2}.
 $$
 
-The median comes from the center of the bell. The additional term $\sigma^2/2$ in the mean arises because the logarithmic scale treats both sides equally and the mean does not. A gene ten times longer than the median adds nine medians to the total, while a gene ten times shorter takes away less than one. The wider the bell, the more this imbalance matters. If all genes had the same length, $\sigma$ would be zero and the mean would equal the median.
+The term on the right that depends on $z$ shifts the center of a normal density without changing its total area. The remaining factor $e^{\sigma^2/2}$ multiplies that area, so $\mathbb E[e^{\sigma Z}]=e^{\sigma^2/2}$. This gives
 
-For whole genes $\mu = 9.99$ and $\sigma = 1.47$, which gives a median of 22,000 and a mean of 64,000, close to the measured values of 22,710 and 59,806. An average gene length quoted without saying which average is meant can therefore be misleading by a factor of more than two.
+$$
+\text{median}=e^\mu,\qquad
+\text{mean}=e^{\mu+\sigma^2/2}.
+$$
+
+This factor explains why a symmetric spread in log length raises the mean on the original scale. A span ten times the median adds nine median-length units relative to the center. A span one tenth as long subtracts less than one. If $\sigma$ were zero, every modeled span would have the same length and the mean would equal the median.
+
+Taking the mean and population standard deviation of the natural logs of the 19,062 positive transcript spans gives $\mu = 9.99$ and $\sigma = 1.47$, which gives a median of 22,000 and a mean of 64,000, close to the measured values of 22,710 and 59,806. An average gene length quoted without saying which average is meant can therefore be misleading by a factor of more than two.
 
 Some examples from both ends of the range:
 
-| Protein | Gene | Base pairs | Stretched out | mRNA bases | Amino acids |
+| Protein | Gene | Base pairs | Stretched out | mRNA bases | Residues in new chain |
 | --- | --- | --: | --: | --: | --: |
-| Insulin | INS | 1,431 | 0.49 µm | 465 | 110 |
+| Preproinsulin | INS | 1,431 | 0.49 µm | 465 | 110 |
 | Beta-globin | HBB | 1,608 | 0.55 µm | 628 | 147 |
 | CD3 delta | CD3D | 3,631 | 1.2 µm | 701 | 171 |
 | Titin | TTN | 281,435 | 96 µm | 109,224 | 35,991 |
@@ -669,23 +667,19 @@ HBB is shorter than about 95% of the genes. Many genes have several versions, an
 
 ### Where transcription starts
 
-The protein-coding genes, introns included, cover about 37% of the genome. Their coding sequences add up to only 33 million bases, about 1%. The proteins that start transcription therefore have to find a small number of starting points in a very long text.
+Protein-coding gene spans in the selected MANE set sum to about 1.14 billion bases, about 37% of 3.1 billion bases in a human nuclear genome set. Counting overlap only once gives about 1.13 billion. The sum of the coding regions is far smaller, about 33 million bases, near 1% on the same scale. This distinction matters because transcription starts at particular positions within chromosome-sized molecules.
 
-The most obvious way to mark a starting point is a particular short sequence. Whether that can work depends on how often the sequence turns up by chance. To estimate this, suppose that the genome were a random string of $N$ letters. At any one position, the chance that the first letter of a given pattern matches is $1/4$, the chance that the first two match is $1/4 \times 1/4$, and for a pattern of $k$ letters it is $1/4^k$. There are about $N$ positions at which the pattern could start, so on each strand it is expected to appear about
+How much evidence does a short sequence provide about one of those positions? Consider searching for a particular motif in $N$ independent bases with probability $1/4$ for each of A, C, G and T. At one starting position, the probability that all $k$ bases of the motif match is $(1/4)^k$. There are $N-k+1$ places at which a complete motif can begin. Define $\mathbb E[\text{matches}]$ as the mean number of matches over random strings generated by this model. Count each matching window as 1 and each nonmatch as 0. The expected contribution from each window is then $1/4^k$, so summing over the $N-k+1$ windows gives
 
 $$
-\frac{N}{4^k}
+\mathbb E[\text{matches}] = \frac{N-k+1}{4^k}\approx\frac N{4^k}.
 $$
 
-times. The three letters `ATG` would appear once in every 64 positions, or about 48 million times. A pattern of nine letters would still appear about 12,000 times on each strand. The number of chance matches falls below one only at $k = 17$, because both strands together offer 6.2 billion positions, and $4^{16}$ is less than that while $4^{17}$ is more.
+For one strand of a 3.1-billion-base reference, an exact three-letter motif would have roughly $3.1\times10^9/64\approx48$ million background matches. An exact nine-letter motif would still have about $3.1\times10^9/4^9\approx12{,}000$ background matches. Even with a much longer motif, an expected count below one would be a statement about an ensemble of random strings. A real chromosome can repeat long sequences, and proteins can legitimately bind at many sites. The calculation explains why a short match alone carries little evidence of a promoter.
 
-The same result can be obtained by counting bits. To point to one position among 6.2 billion takes $\log_2 (6.2 \times 10^9) \approx 32.5$ bits. A letter supplies at most 2, so at least 17 letters are needed. The real genome is not random and contains many repeats, so even 17 letters may not be enough.
+The cell approaches this problem through physical contacts. A **transcription factor** can favor certain DNA sequences because the edges of their bases fit contacts on its surface. Several proteins bound within reach of each other can help recruit the machinery that starts transcription. Some bind in the promoter. Others bind at **enhancers**, which may be far away in the written sequence. DNA can bend so that an enhancer-bound protein comes near proteins at the promoter. The combination of binding, accessibility and local arrangements matters for initiation.
 
-Most proteins that bind DNA recognize a much shorter sequence, so one of them alone cannot find a gene. Cells combine several. Proteins called **transcription factors** each recognize a short sequence of their own. They bind to the promoter at the start of a gene and to other regulatory sequences called **enhancers**, which can be far away along the DNA and still come close to the promoter when the DNA forms a loop. Usually several transcription factors have to be bound before transcription starts. Each contributes a few letters, and together they supply enough information to single out a place.
-
-Requiring a combination has another effect. Different types of cell contain different transcription factors, so the combination needed for a particular gene may be complete in one cell type and incomplete in another. This is how a nerve cell and a liver cell can have nearly the same DNA and make different proteins.
-
-The packaging described in the previous part adds a further condition. A transcription factor has difficulty reaching a sequence that is wound tightly around histones. Cells can loosen or tighten particular regions, and this gives them another way to turn genes on and off. A gene may be present and undamaged, and the cell may contain the right transcription factors, and still the gene is not transcribed because its promoter is packed away. For this reason the sequence alone is not enough to predict which genes are active.
+A developing red blood cell and a liver cell can contain different transcription factors, or different amounts of the same factors. A factor can also have difficulty binding a site that faces the histone core of a nucleosome. Moving or changing the packaging of the DNA exposes some sites and makes others harder to reach. The reference sequence gives the possible sites, while the cell’s molecular state helps determine which sites are used. [Molecular Biology of the Cell, transcription](https://www.ncbi.nlm.nih.gov/books/NBK26887/), [chromatin structure](https://pmc.ncbi.nlm.nih.gov/articles/PMC5646685/).
 
 ### Transcription
 
@@ -693,11 +687,15 @@ Replication copies everything once, and the copy is permanent. To make a protein
 
 Carrying the sequence out of the nucleus is only one advantage of making a copy. Copies also multiply the output. A cell has only two copies of most genes, but it can make many RNA molecules from each, and many protein molecules from every RNA. And since the RNA is broken down after a while, the cell can stop making a protein by no longer transcribing its gene.
 
-For protein-coding genes the copying is done by an enzyme called **RNA polymerase II**. With the help of transcription factors it binds at the promoter and separates the two DNA strands over a short stretch. It then moves along the gene and reads one of the two strands, the **template strand**. At each base it takes a matching RNA nucleotide from the many that float around in the nucleus, and attaches it to the 3′ end of the growing RNA. Opposite a G it adds a C, opposite a C a G, opposite a T an A, and opposite an A a U, since RNA has U in place of T.
+At the promoter, transcription factors help open a small stretch of the duplex and recruit **RNA polymerase II**, the enzyme that makes the RNA for HBB. As the polymerase moves along the chromosome, it holds a short region open. A complementary RNA nucleotide joins the growing RNA at its 3′ end. Farther back in the polymerase, the new RNA separates from the template, and the DNA strands close again. The DNA is available for another round of transcription.
 
-The loose nucleotides have three phosphates instead of one and are called ribonucleoside triphosphates. Two of the phosphates are split off when the nucleotide is added, and this releases the energy that drives the reaction.
+![A moving RNA polymerase holds the DNA strands apart locally. RNA extends at its 3 prime end inside the polymerase, while its older 5 prime end trails behind.](files/dna-hbb-transcription-bubble.svg)
 
-As the polymerase moves on, the RNA comes away from the template and the DNA closes again behind it. Afterwards the gene is exactly as it was, and there is one additional RNA molecule. Another polymerase can start on the same gene before the first has finished.
+*The lower blue strand is the template. The rust line is RNA. Only a short segment of the RNA is paired with DNA as the enzyme advances. Positions and lengths are schematic.*
+
+RNA nucleotides have a sugar called **ribose**, which has an extra OH group at position 2′ compared with the sugar in DNA. We will see that oxygen make a bond during splicing. RNA also uses uracil, U, in the role that thymine plays in DNA. In transcription the polymerase adds U opposite A, A opposite T, G opposite C, and C opposite G. The incoming RNA nucleotides bring three phosphates, as in the DNA addition drawing. One phosphate becomes part of the new backbone and two leave together. [Molecular Biology of the Cell, transcription chemistry](https://www.ncbi.nlm.nih.gov/books/NBK26887/).
+
+Another polymerase can start on the same gene while the first is still moving. To understand the relation between the RNA and the DNA in this moving bubble, we can follow the first nine bases of the HBB coding sequence.
 
 #### The template strand and the coding strand
 
@@ -707,7 +705,7 @@ RNA can only be extended at its 3′ end, and it pairs with the template in the 
 
 *Transcription of the first nine coding bases of HBB, which code for Met-Val-His.*
 
-The RNA in the drawing has the same sequence as the strand that was not read, except that it has U in place of T. The reason is that complementing twice leads back to the start. The template is the complement of the upper strand, and the RNA is the complement of the template. For this reason the upper strand is called the **coding strand**, although the polymerase never reads it. When the sequence of a gene is printed or stored under its name, it is the coding strand that is shown.
+The RNA in the drawing has the same sequence as the strand that was not read, except that it has U in place of T. Aligned position by aligned position, both the RNA and the upper DNA strand pair with the same template. The RNA and the upper strand also run in the same 5′ to 3′ direction. The template is the complement of the upper strand, and the RNA is the complement of the template. For this reason the upper strand is called the **coding strand**, although the polymerase never reads it. When the sequence of a gene is printed or stored under its name, it is the coding strand that is shown.
 
 The two strands contain the same information, and yet it matters which of them is read. To read the upper strand, the polymerase has to move in the opposite direction, because it always travels from the 3′ end of its template towards the 5′ end:
 
@@ -715,7 +713,7 @@ The two strands contain the same information, and yet it matters which of them i
 
 *The same nine base pairs with the other strand as the template.*
 
-The RNA is now `AUGCACCAU`, a different sequence, which would be read as Met-His-His instead of Met-Val-His. The two strands contain equivalent information in the sense that one can be computed from the other. The RNA made from them is still different.
+This is a hypothetical transcription in the opposite direction. The resulting RNA, written 5′ to 3′, would be `AUGCACCAU`. Reading triplets from the first position would give Met-His-His instead of Met-Val-His. The two strands contain equivalent information in the sense that one can be computed from the other. The RNA made from them is still different.
 
 The cell does not choose a strand at random. A promoter is a sequence with a direction, so the polymerase bound to it faces one way, and this determines which strand it reads. A given gene is always read from the same strand. Another gene on the same chromosome may have its promoter facing the other way, and then its template is on the other strand.
 
@@ -735,7 +733,7 @@ HBB is on the minus strand, which means that the minus strand is its coding stra
 
 #### Duration
 
-The time to transcribe a gene is its length divided by the speed of the polymerase. The speed was measured for the dystrophin gene and is about 2,400 bases per minute. At that speed HBB takes 40 seconds and a gene of median length takes 9 minutes. The dystrophin gene, with 2.09 million bases, takes more than 14 hours, nearly all of it spent on introns that are then thrown away.
+To estimate the enzyme’s travel time, divide the annotated span, in bases, by an average elongation speed, in bases per minute. One study of dystrophin in cultured muscle cells reported an average of about 2,400 bases per minute. At that speed, $1{,}608/2{,}400$ minutes gives about 40 seconds for HBB. The median span in this dataset, 22,710 bases, gives about 9.5 minutes. The dystrophin gene, with 2.09 million bases, gives about 14.5 hours at that assumed speed. Most of the copied bases are in introns and can be removed while transcription continues. [Tennyson et al.](https://pubmed.ncbi.nlm.nih.gov/7719347/).
 
 These figures assume that the polymerase moves at a constant average speed. Measured speeds differ between genes and along a single gene, and the polymerase pauses at some places. It also does not stop where the RNA is cut for the poly-A tail, but continues for some distance, often more than a thousand bases, before it lets go of the DNA. The times above are therefore estimates of the order of magnitude.
 
@@ -743,25 +741,19 @@ These figures assume that the polymerase moves at a constant average speed. Meas
 > The made-up gene takes $21{,}000 / 2{,}400 = 8.75$ minutes, and HBB takes $1{,}608 / 2{,}400$ of a minute, about 40 seconds. In both cases the time depends on the length of the whole gene, introns included, and not on the length of the mRNA.
 
 > [!question]- How often would the six letters `AATAAA` appear by chance in the 1,608 bases of HBB, and in one strand of the genome?
-> A particular sequence of six letters appears at a given position with probability $1/4^6 = 1/4{,}096$. In HBB that gives $1{,}608 / 4{,}096 \approx 0.4$ expected matches, and in 3.1 billion bases about 760,000. The signal for the tail can therefore only work in combination with its surroundings and with the position of the gene.
+> Under the independent, equally frequent base model, a particular six-letter sequence matches at each start with probability $1/4^6=1/4{,}096$. HBB's 1,608 bases offer $1{,}608-6+1=1{,}603$ complete windows, so the expected count is $1{,}603/4{,}096\approx0.39$. For one strand of a 3.1-billion-base genome, using $3.1\times10^9$ as the approximate number of starts gives about 760,000 expected matches. A match alone provides little evidence of where cleavage will occur.
 
 ## Part 4. From pre-mRNA to messenger RNA
 
 ### RNA processing
 
-In human cells the RNA cannot be used as it comes off the DNA. It still contains the introns, and its ends are unprotected. At this stage it is called **pre-mRNA**, and three changes turn it into messenger RNA:
+As the 5′ end emerges from polymerase, enzymes attach a modified guanosine, the **5′ cap**. The cap protects the end and provides a site where other proteins can attach. Splicing often begins while the cell is still copying the gene. Near the 3′ end of the RNA, proteins recognize a signal and cut downstream of it. In HBB the signal includes `AAUAAA`. Another enzyme adds a string of A residues to the cut end. This **poly-A tail**, together with proteins bound to it, helps protect the RNA and affects how it is used. Export proteins escort the processed RNA through a nuclear pore into the cytosol, where ribosomes can use it. [Molecular Biology of the Cell, RNA processing](https://www.ncbi.nlm.nih.gov/books/NBK26887/).
 
-- A modified G, called the **cap**, is attached to the 5′ end.
-- The introns are cut out and the exons are joined. This is called **splicing**, and it is done by the **spliceosome**, a large complex of RNA and proteins.
-- The RNA is cut near its 3′ end, and a tail of about 200 A bases, the **poly-A tail**, is added there.
+![The three HBB exons and two introns in DNA, capped precursor RNA, and the joined mature RNA with a poly-A tail.](files/dna-hbb-rna-processing.svg)
 
-The cap and the tail deal with the ends. Cells contain enzymes that break RNA down starting from its ends, and an RNA without protection would soon be gone. The cap and the tail slow this down. They also help in translation, since the ribosome recognizes the cap when it attaches to the mRNA. The two marks show that an RNA has kept its beginning and its end, but not that it is finished. An RNA can carry a cap and a tail and still contain introns that have not yet been removed.
+*The DNA and precursor rows share a horizontal scale over the annotated interval. The mature RNA is drawn larger to make its exon joins visible. The 628 bases count the part copied from DNA. The cap and tail are added by enzymes.*
 
-These steps do not wait for one another. The cap is added when only a short piece of RNA has been made, and many introns are removed while the polymerase is still transcribing the rest of the gene.
-
-![DNA with three exons and two introns is transcribed by RNA polymerase II into pre-mRNA. The spliceosome removes the introns, and the mature mRNA with a 5 prime cap and a poly-A tail leaves through a nuclear pore complex into the cytoplasm](files/dna-splicing.svg)
-
-*From DNA to a finished mRNA, for a gene with three exons. The steps are drawn one after another for clarity. In the nucleus transcription, capping and splicing overlap in time.*
+In the drawing, blue strips mark the bases whose RNA triplets will be read. Purple strips mark the ends that stay in the RNA and can affect how it is used. The cap is added as the first bases emerge, and some splicing starts before the last bases are made. The middle row collects these events into one view so we can compare the segments.
 
 In code, splicing keeps some intervals of the string and joins them. For HBB:
 
@@ -771,25 +763,25 @@ mrna = "".join(pre_mrna[a:b] for a, b in exons)
 len(mrna)  # 628
 ```
 
-The variable `mrna` contains no tail, because the tail is not written in the gene. An enzyme adds it without a template.
-
-Splicing changes only the RNA. The gene in the DNA keeps all of its 1,608 base pairs, introns included, and the next RNA copied from it will contain the introns again.
+The string `mrna` records the sequence copied from DNA and kept after splicing. It leaves out the modified cap and the untemplated tail. The same DNA remains in the nucleus with both introns intact, available to template another transcript.
 
 ### Recognizing introns
 
-The code above was told where the exons are. The spliceosome is not told, and has to find the introns in the RNA itself.
+The code above uses the exon boundaries supplied by an annotation. The spliceosome, a group of small RNAs and proteins, assembles on the new transcript using local features around the intron. Most human introns use GU at the 5′ end and AG at the 3′ end. Between them, near the 3′ end, an A supplies the oxygen used in the first splice reaction. A stretch rich in U and C often lies between that branch-point A and the final AG.
 
-In the input of a language model, special tokens mark the beginning and end of a sentence. RNA has no spare symbols for such a purpose, since its four letters are all in use inside exons and introns alike. Introns are also not separators of a fixed kind. They are long stretches of sequence, and they differ in length and in content from one to the next. What they have in common is a few short signals:
+![A typical human intron with its GU and AG end signals, branch-point A and U- or C-rich tract.](files/dna-intron-signals.svg)
 
-![An intron in RNA begins with GU, contains a branch point A followed by a stretch rich in U and C, and ends with AG](files/dna-intron-signals.svg)
+*The diagram shows sequence landmarks, with distances compressed. The spliceosome uses these landmarks in combination with their surrounding sequences and proteins that help organize the join.*
 
-*The signals in a typical human intron. The distances are not to scale.*
+The order of the two reactions explains how an intron can come away while its neighboring exons become connected. The spliceosome brings the start of the intron close to the branch-point A. The 2′ oxygen on that A forms a bond to the first base of the intron. At the same time, the 3′ oxygen on exon 1 is released with a free OH. As far as the chain is concerned, the intron still continues into exon 2. In the next reaction, the free end of exon 1 is joined to exon 2. This frees the intron as a loop with a short tail.
 
-Most human introns begin with GU and end with AG. Some way before the end there is an A called the **branch point**. When the spliceosome cuts the intron at its front, it joins the loose front end to this A, so that the intron forms a loop. It then cuts at the final AG and joins the two exons. Between the branch point and the final AG there is usually a stretch made up mostly of U and C. In the two introns of HBB, 16 and 17 of the 20 bases just before the final AG are U or C.
+![The HBB precursor before splicing, the first intron loop while still attached to exon 2, and the joined exons beside the released intron.](files/dna-hbb-splice-junction.svg)
 
-One gene is a small sample. To check such statements, we can download a larger one in the same way as HBB. A random sample of 240 of the 19,062 genes, chosen among those between 3,000 and 80,000 bases long, contains 1,932 introns, and 99.2% of them begin with GU and end with AG. Most of the rest begin with GC or AU.
+*The blue blocks stand for exons. The first intron is drawn much shorter than its actual 130 bases. The branch-point A and its surroundings are schematic. The bottom row shows the actual `AG|G` junction sequence. The vertical line marks the splice junction through the codon.*
 
-The estimate made earlier for promoters applies here too. GU and AG are only two letters long, so they must turn up by chance in many places. In the RNA of HBB they can be counted:
+For HBB, the last two bases of exon 1 and the first base of exon 2 now form the codon `AGG`. The boundary falls between two bases of one codon. The relevant frame is defined on the joined RNA: read every successive triplet after the annotated start. This is why even a splice error of one nucleotide at a coding junction can affect all later triplets. A similar change in an untranslated region can have a different effect. [Splicing reaction and splice-site recognition](https://www.ncbi.nlm.nih.gov/books/NBK26887/).
+
+The same background model applies here. In a string of independent, equally frequent bases, a particular two-letter motif has probability $1/4^2=1/16$ at any given start. HBB has 1,607 possible two-base windows, so the model predicts about 100 occurrences of each motif. The actual sequence gives these counts.
 
 ```python
 starts = [i for i in range(len(pre_mrna)) if pre_mrna[i:i+2] == "GU"]
@@ -799,36 +791,42 @@ len(starts), len(ends)                              # (87, 81)
 sum(e - s >= 60 for s in starts for e in ends)      # 3114
 ```
 
-The last line counts the ways to choose a GU and a later AG at least 60 bases apart. There are 3,114 of them in this one short RNA, and only two are the real introns. The spliceosome can find those two because it uses the signals in combination, along with the bases around them, and because certain proteins bind to exons and mark them. The signals also vary from one intron to the next, and an intron may match the usual pattern well at one end and poorly at the other. Finding introns therefore resembles recognizing a statistical pattern more than searching for a word.
+The last line counts start positions of GU and AG separated by at least 60 bases. The cutoff is a choice for the demonstration. The length of a slice through both motifs would also include the two AG bases. There are 3,114 of them in this one short RNA, and only two match the annotated intron boundaries for this transcript. The cell’s selection operates on the physical RNA and its associated proteins. It can use signals that this simple search throws away: it uses the signals in combination, along with the bases around them, and because certain proteins bind to exons and mark them. The signals also vary from one intron to the next, and an intron may match the usual pattern well at one end and poorly at the other. Finding introns therefore resembles recognizing a statistical pattern more than searching for a word.
 
 ### Telling exons from introns
 
-Suppose that we were given many stretches of sequence, some from exons and some from introns, and had to train a program to tell them apart. Any property that differs between the two groups would help. The clearest one is length:
+The fact that cells recognize splice sites raises a related question about data. Given a sequence and no annotation, what clues help us predict its structure? The computational task is to infer which pieces and joins belong to a transcript. A program can use statistical evidence. The spliceosome has a narrower task: it acts on a transcript in the cell and joins particular physical ends. The same abstract recognition problem motivates both, but each has access to different information.
+
+If a proposed segment already has boundaries, its length is evidence. The next figure compares lengths in the same MANE Select v1.0 transcript set used earlier. Each gap between adjacent exons gives one intron length. Exon and intron lengths are tabulated separately.
 
 ![Histograms on a logarithmic scale of the lengths of human exons and introns. Exons cluster around a median of 133 bases, introns are spread widely around a median of 1,554](files/dna-exon-intron-lengths.svg)
 
 *Lengths of the 201,090 exons and 182,028 introns in the same set of 19,062 genes. The heights show the share of exons or introns in each interval.*
 
-Nearly 80% of exons are between 50 and 250 bases long. Introns are spread from under a hundred bases to more than a million, and 61% are longer than 1,000. A typical gene is therefore mostly intron, as in the made-up example of the previous part.
+Nearly 80% of exons are between 50 and 250 bases long. Introns are spread from under a hundred bases to more than a million, and 61% are longer than 1,000. The plotted heights are fractions within each group. In this release, 158,178 of 201,090 exon lengths are between 50 and 250 bases inclusive, and about 61% of the 182,028 introns are longer than 1,000 bases. This describes intervals whose boundaries are already annotated.
 
-The composition differs as well. In HBB, 51% of the bases in the exons are G or C, but only 33% of those in the introns. In the sample of 240 genes the coding sequences have 53% G or C and the introns 44%. The difference holds on average, but it is small, and a single stretch of 100 bases can easily fall on the wrong side of it.
+Length is unavailable as a distinguishing feature if we deliberately give a model equal-length stretches. We can then ask whether the **contents** distinguish fragments inside known coding sequence from fragments inside known introns. These labels omit untranslated exonic pieces. In HBB, the coding and intronic stretches differ in the share of their bases that are G or C. The code below measures that difference in one transcript. A result from one gene can motivate a feature, while its value as a predictor across genes needs a separate evaluation.
 
-A stronger signal comes from the way coding sequence is read. Its letters are taken in groups of three, and the three positions of a codon are under different constraints. The middle base largely determines the chemical character of the amino acid. Every codon with U in the middle, for example, stands for a hydrophobic amino acid. The third base often makes no difference at all, as for alanine, whose codons are GCU, GCC, GCA and GCG. Each position therefore has its own typical composition. In the coding sequences of the sample:
+```python
+def gc_share(sequence):
+    return sum(base in "GC" for base in sequence) / len(sequence)
 
-| Base | First position | Second position | Third position |
-| :-: | --: | --: | --: |
-| A | 26.5% | 31.1% | 18.5% |
-| C | 25.0% | 23.3% | 30.4% |
-| G | 31.7% | 19.3% | 30.0% |
-| U | 16.9% | 26.3% | 21.2% |
+cds = mrna[50:494]
+hbb_introns = pre_mrna[142:272] + pre_mrna[495:1345]
+# The two values describe the annotated coding sequence and introns of HBB.
+round(gc_share(cds), 3), round(gc_share(hbb_introns), 3)
+```
 
-The pattern repeats with every codon, so coding sequence has a component that is periodic with a period of three bases. Introns are not read in groups and have no such component. A Fourier transform measures how strongly a sequence varies at each frequency, and it has long been used to find coding regions in this way (Tiwari et al., 1997). For each base, we mark the positions where it occurs and compute the transform of these marks. Summing over the four bases gives the power at frequency $f$,
+There is also a reason to expect some structure beyond single-base counts. The second base of a codon helps determine the class of amino acid a codon specifies. In the standard code, the codons with U as their middle base specify residues usually grouped as hydrophobic. The third base has more freedom for some amino acids. All four codons for alanine begin with GC, for instance. Read across the base positions of an annotated coding sequence and the constraints recur every three bases. A spectrum lets us ask whether that recurrence is visible without giving the calculation a set of codon boundaries.
+
+Let $x_j$ be the base at position $j$, where $j$ runs from $0$ through $N-1$ in a sequence of $N$ bases. For each base $b$ in A, C, G and U, make an indicator that is one at positions where $x_j=b$ and zero elsewhere. At frequency $f$, measured in cycles per base, the Fourier transform multiplies the indicator at position $j$ by $e^{2\pi i f j}$, where $i$ is the imaginary unit, and sums over positions. The inner sum below includes only the positions whose indicator is one. Take its squared magnitude for each base, add those four contributions, and divide by $N$. Call that normalized total power $P(f)$.
 
 $$
-P(f) = \frac{1}{N} \sum_{b \in \{A, C, G, U\}} \Bigl| \sum_{j \,:\, x_j = b} e^{2 \pi i f j} \Bigr|^2,
+P(f) = \frac{1}{N}\sum_{b\in\{A,C,G,U\}}\left|
+        \sum_{j:x_j=b}e^{2\pi i f j}\right|^2.
 $$
 
-where $x_j$ is the base at position $j$ and $N$ is the length. A period of three bases corresponds to $f = 1/3$. For HBB we can compare the coding sequence with a stretch of intron of the same length:
+To see why period three shows up at $f=1/3$, compare positions $j$ and $j+3$. The second contributes a phase factor of $e^{2\pi i(1/3)3}=1$ relative to the first. Both contributions point in the same direction in the complex plane. If a letter tends to occur in one of the three positions of a codon more often than in the other positions, its contributions can reinforce one another at $f=1/3$ cycle per base. An intron can also contain repeats or show a peak by chance. We can compare two actual segments to see what the measurement says in this case. [Tiwari et al., Fourier analysis of genomic sequences](https://doi.org/10.1093/bioinformatics/13.3.263).
 
 ```python
 import cmath
@@ -843,18 +841,18 @@ def power(seq, f):
 
 cds = mrna[50:494]            # the 444 coding bases
 intron = pre_mrna[495:939]    # the first 444 bases of intron 2
-freqs = [k / 444 for k in range(1, 223)]
+freqs = [bin_index / len(cds) for bin_index in range(1, len(cds) // 2 + 1)]
 spectrum_cds = [power(cds, f) for f in freqs]
 spectrum_intron = [power(intron, f) for f in freqs]
 ```
 
 ![Power spectra of the coding sequence of HBB and of 444 bases of its second intron. The coding sequence has a single sharp peak at a frequency of one third, the intron does not](files/dna-period-three.svg)
 
-*The power at each frequency, for the coding sequence of HBB and for the first 444 bases of its second intron. A frequency of 1/3 corresponds to a period of three bases. The rise at the far left of the lower panel comes from slow changes in composition along the intron.*
+*Both HBB examples use 444 bases. The plotted frequencies are one, two, and so on through 222 full cycles across that interval, each divided by 444 to give cycles per base. The last point is 0.5 cycle per base, the shortest distinct period of two bases on a base-by-base grid. The zero-frequency component, which depends on the overall base counts, is omitted. A frequency of 1/3 corresponds to a period of three bases.*
 
-In the coding sequence, the power at $f = 1/3$ is 7.1, more than 11 times the median over all frequencies and higher than at any other frequency. In the intron it is 0.6, about the median. The calculation was not told where any codon begins, and the peak appears anyway.
+In the coding sequence, the power at $f=1/3$ is about 7.1, against a median power of about 0.63 across the plotted frequencies. The ratio $7.1/0.63$ is a little over 11, and this is the highest plotted peak. In the intron, the power at the same frequency is about 0.64, near its median of 0.60. The peak is a feature of these letters. It says little about the exact position of any splice junction.
 
-These differences can be combined in a program that tells coding sequence from intron. A simple one models each kind of sequence as a Markov chain, in which the probability of each base depends on the $k$ bases before it. The probabilities are estimated by counting, in coding sequences for one model and in introns for the other, and a stretch of sequence is assigned to the model under which it is more probable:
+To see whether short sequence patterns transfer between genes, we can train a classifier on known regions and test it on genes it did not see. The model below uses base context alone. It does not receive the spectrum, the enclosing region’s length, or the reading phase. A simple one models each kind of sequence as a Markov chain, in which the probability of each base depends on the $k$ bases before it. For a given preceding string, the model counts how often each base follows it. To estimate a conditional probability, add one count for the proposed next base and divide by the total count for that context plus four, one extra count for each possible next base. The score for a window multiplies these probabilities after the first $k$ bases, which supply the initial context. The code adds their logarithms instead of multiplying small numbers. It assigns the window to the model with the higher score.
 
 ```python
 from collections import Counter
@@ -876,30 +874,112 @@ def is_coding(window, coding_model, intron_model):
     return coding_model(window) > intron_model(window)
 ```
 
-The two terms that add 1 and 4 keep a combination that never occurred in training from getting a probability of zero. The 240 genes were split at random into two halves of 120. All training, including the choice of the threshold for the share of G and C in the first row of the table, used windows of 120 bases from the first half only. Testing used windows from the other half, 1,458 from coding sequences and 6,719 from introns, so no gene contributed to both.
+#### A small test on held-out genes
 
-The test set has more than four times as many intron windows as coding windows. A program that always answered "intron" would be right for 82% of them while learning nothing. The table therefore reports the **balanced accuracy**, the average of the shares answered correctly within each class. If $n_c$ of the coding windows are called coding out of $N_c$, and $n_i$ of the intron windows are called intron out of $N_i$, it is
+To give the classifier a test we can reproduce, select ten named genes from MANE Select v1.0 on GRCh38. Train on ACTB, CD3D, GAPDH, LDHA and RPLP0. Test on ALB, HBA1, HBB, INS and MYL1. Keeping both globins on the test side avoids training on one globin and calling recognition of the other an independent test of the same sort. The genes were chosen for a worked example. They do not constitute a representative sample of human genes.
+
+Use nonoverlapping windows of 120 bases. On each coding piece and each intron, start at its 5′ end, take whole windows and discard the remainder. We take coding windows from **individual genomic CDS pieces**, so no artificial splice junction occurs inside a window. We also exclude untranslated regions. This gives 23 coding and 167 intron windows for training, and 18 coding and 330 intron windows for testing. Different windows from the same gene can still be correlated.
+
+A classifier that always answers “intron” would get $330/(18+330) \approx 94.8\%$ of the test windows right. It would fail every coding window. To give the classes equal weight, compute the fraction classified correctly **within** each class and average the two fractions. Let $N_c$ and $N_i$ be the number of coding and intron windows, and $n_c$ and $n_i$ the number correct in each of those classes. Then
 
 $$
-\text{BA} = \frac{1}{2} \left( \frac{n_c}{N_c} + \frac{n_i}{N_i} \right).
+\text{balanced accuracy}=\frac12\left(\frac{n_c}{N_c}+\frac{n_i}{N_i}\right).
 $$
 
-Each class counts equally, whatever its size, and a program that always gives the same answer scores 50%:
+The always-intron rule scores 50% by this measure. The GC rule is trained by trying each possible count from 0 to 120 and choosing the threshold that gives the best training score. It chooses 65 bases, about 54% of a window. For the Markov scores, a window goes to the coding class when the coding model has the higher score. The intron class receives ties.
 
-| Model | Balanced accuracy |
-| --- | --: |
-| Share of G and C alone, threshold from training | 65% |
-| Single bases, $k = 0$ | 66% |
-| Two preceding bases, $k = 2$ | 74% |
-| Five preceding bases, $k = 5$ | 81% |
+| Model | Balanced accuracy on the five test genes |
+| --- | ---: |
+| GC count threshold selected on training windows | 66.9% |
+| Single bases, $k=0$ | 63.6% |
+| Two preceding bases, $k=2$ | 79.5% |
+| Five preceding bases, $k=5$ | 54.9% |
 
-The threshold chosen on the training windows was 52.5% G and C. The models with longer contexts do better, but the experiment does not show which dependencies between neighboring bases they use. The three-base pattern of codons is a likely contributor, since with $k = 5$ each base is predicted from the five bases before it, almost two codons. Other short-range patterns that differ between exons and introns may contribute as well.
+The two-base context does better on this split, while the five-base model does worse. Five preceding bases allow $4^5=1{,}024$ different contexts before the model even considers which base comes next. A small training set can leave many of those combinations poorly estimated. The experiment alone cannot identify the cause of the decline or show whether the two-base model used a signal specific to codons. Even if it gives a reliably useful score for the middle of a region, boundary finding is a separate test.
 
-This program solves a classification problem. It receives a window and returns one label for the whole of it. Annotating a gene is a different problem, called sequence labeling, in which every position receives its own label, as every word does when a sentence is tagged with parts of speech. For each base of HBB the label would say whether it belongs to the 5′ UTR, the coding sequence, an intron or the 3′ UTR, and the boundaries are the places where the label changes.
+> [!note]- Reproduce the held-out comparison
+> Run this code after the `train` definition above. The two input sources are the MANE Select RefSeq annotation and the UCSC sequence API. The annotation comes in GFF, the General Feature Format. Its coordinates start at 1 and include the end coordinate. Subtract one from the start to obtain the UCSC interval convention. On a minus-strand gene, reverse and complement each window's parent segment before making the windows.
+>
+> ```python
+> import gzip
+> import json
+> from collections import defaultdict
+> from urllib.request import urlopen
+>
+> training = ["ACTB", "CD3D", "GAPDH", "LDHA", "RPLP0"]
+> testing = ["ALB", "HBA1", "HBB", "INS", "MYL1"]
+> wanted = set(training + testing)
+> transcripts = {}
+> features = defaultdict(lambda: defaultdict(list))
+> mane_url = (
+>     "https://ftp.ncbi.nlm.nih.gov/refseq/MANE/MANE_human/release_1.0/"
+>     "MANE.GRCh38.v1.0.refseq_genomic.gff.gz"
+> )
+> with urlopen(mane_url, timeout=30) as response:
+>     annotation = gzip.decompress(response.read()).decode()
+> for line in annotation.splitlines():
+>     if line.startswith("#"):
+>         continue
+>     chrom, _, kind, lo, hi, _, strand, _, attrs = line.split("\t")
+>     fields = dict(field.split("=", 1) for field in attrs.split(";") if "=" in field)
+>     name = fields.get("gene")
+>     if name not in wanted:
+>         continue
+>     lo, hi = int(lo) - 1, int(hi)
+>     if kind == "mRNA" and "MANE Select" in fields.get("tag", "").split(","):
+>         transcripts[name] = (fields["ID"], chrom, lo, hi, strand)
+>     if kind in ("exon", "CDS"):
+>         features[fields["Parent"]][kind].append((lo, hi))
+>
+> def make_windows(names, size=120):
+>     coding, intronic = [], []
+>     for name in names:
+>         transcript, chrom, lo, hi, strand = transcripts[name]
+>         url = (
+>             "https://api.genome.ucsc.edu/getData/sequence"
+>             f"?genome=hg38;chrom={chrom};start={lo};end={hi}"
+>         )
+>         with urlopen(url, timeout=30) as response:
+>             dna = json.load(response)["dna"].upper()
+>         exons = sorted(features[transcript]["exon"])
+>         introns = [(a[1], b[0]) for a, b in zip(exons, exons[1:])]
+>         for intervals, windows in [(features[transcript]["CDS"], coding),
+>                                    (introns, intronic)]:
+>             for start, end in intervals:
+>                 segment = dna[start - lo:end - lo]
+>                 if strand == "-":
+>                     segment = reverse_complement(segment)
+>                 windows.extend(segment[i:i + size]
+>                                for i in range(0, len(segment) - size + 1, size))
+>     return coding, intronic
+>
+> def balanced_accuracy(coding, introns, predict):
+>     coding_recall = sum(predict(s) for s in coding) / len(coding)
+>     intron_recall = sum(not predict(s) for s in introns) / len(introns)
+>     return (coding_recall + intron_recall) / 2
+>
+> def gc_count(sequence):
+>     return sum(base in "GC" for base in sequence)
+>
+> train_c, train_i = make_windows(training)
+> test_c, test_i = make_windows(testing)
+> threshold = max(range(121), key=lambda t: balanced_accuracy(
+>     train_c, train_i, lambda s: gc_count(s) >= t
+> ))
+> print(balanced_accuracy(test_c, test_i, lambda s: gc_count(s) >= threshold))
+> for k in (0, 2, 5):
+>     coding_model, intron_model = train(train_c, k), train(train_i, k)
+>     print(balanced_accuracy(test_c, test_i,
+>                             lambda s: coding_model(s) > intron_model(s)))
+> ```
 
-A classifier applied to windows cannot do this well. A window that straddles a boundary has no correct answer, and a classifier that is wrong for one window in five would put boundaries in many impossible places. The labels of neighboring bases are far from independent, however. An intron begins with GU and ends with AG, exons and introns alternate, the coding pieces of all the exons together must have a length divisible by three, and they must not contain a stop codon in the reading frame before the end. A labeling program considers only labelings that obey such rules and looks for the one with the highest total score, adding up scores like those of the Markov models within each region and scores for the signals at each boundary. The number of possible labelings grows exponentially with the length of the sequence, but when the score is a sum of local terms, dynamic programming finds the best one without listing them, in time that grows roughly in proportion to the length. Gene finders based on hidden Markov models, such as GENSCAN (Burge and Karlin, 1997), work in this way, and they also use the length distributions of exons and introns shown above.
+#### From interval scores to a transcript
 
-The spliceosome faces a narrower version of this problem. It does not label every base, and it does not decide which exonic bases code for amino acids. It only has to find each intron in the precursor RNA and remove it. To do this it reads the signals at both ends of an intron and the branch point, proteins bound to the exons mark them, and the splicing of one intron affects the splicing of its neighbors. It has to be exact, because an error of one base at a boundary shifts the reading frame of everything that follows.
+The classifier receives a window and returns one score for the whole window. If a window straddles a join or a boundary, the labels used for pure windows no longer describe its contents. For annotation, the input problem is to locate a set of plausible boundaries, choose which segments are transcribed, and distinguish coding from untranslated parts.
+
+Neighboring positions cannot in general be labeled independently. For an ordinary protein-coding transcript, we expect coding segments to connect in a frame and leave the first in-frame stop at the end. A typical splice site also has supporting sequence near it. Those are constraints on whole arrangements of segments. One can assign a score to the contents and length of a candidate segment and another score to each join. A dynamic program can then reuse the best preceding scores as it extends candidate transcripts. This is the connection to gene finders based on hidden Markov models, such as GENSCAN. RNA measurements provide independent evidence about which of the feasible joins are actually used in a sample. [Burge and Karlin](https://doi.org/10.1006/jmbi.1997.0951).
+
+The spliceosome does not run the same prediction problem. It is brought to sites on an RNA molecule by physical interactions with sequence landmarks and proteins. Its product is a joined RNA. In many genes different arrangements can survive as different RNA products, as we will see next.
 
 ### Alternative splicing and exceptions
 
@@ -907,15 +987,15 @@ Since the exons are separate pieces, they do not have to be joined in the same w
 
 ![Four kinds of alternative splicing, each shown as a pre-mRNA with the joins of two different mRNAs drawn above and below it: an exon included or skipped, one of two exons chosen, an exon ending at one of two positions, and an intron kept](files/dna-alt-splicing.svg)
 
-*Four kinds of alternative splicing. The arcs above and below each pre-mRNA join the pieces that end up in two different mRNAs.*
+*Four kinds of alternative splicing. Blue and rust arcs distinguish two possible RNA products. Where an intron is retained, the bracket marks the continuous RNA, including that intron.*
 
-One gene can then give several different proteins, and the cell can control which one it makes. The first case to be found was the gene for calcitonin, a hormone made in the thyroid. In nerve cells the RNA of the same gene is processed differently and gives an mRNA for a different peptide, called CGRP (Amara et al., 1982). The number of genes is therefore lower than the number of different proteins.
+One gene can then give several different proteins, and the cell can control which one it makes. A well-studied example comes from the gene for calcitonin, a hormone made in the thyroid. In nerve cells the RNA of the same gene is processed differently, including a different RNA end, and gives an mRNA for a different peptide, called CGRP (Amara et al., 1982). Alternative processing can change the RNA or protein made from one locus. Some splice variants change a UTR, and others are degraded.
 
 Whether a variant gives a sensible protein depends on the reading frame. The ribosome reads the mRNA in consecutive groups of three bases from the start codon, so the grouping of every later base depends on how many bases come before it. This grouping is called the reading frame, and Part 5 describes it in detail. If an internal coding exon whose length is a multiple of three is left out, the codons after the join keep their grouping, and the protein loses the amino acids of that exon. A new codon formed across the join can still change one amino acid. If the exon's length is not a multiple of three, every codon after the join is read out of step. Exon 2 of HBB, with 223 bases, is of the second kind, and the section on the protein from HBB shows what skipping it would do.
 
 There are exceptions in the other direction too. About 5% of the genes in the set above have no introns, so there is nothing to splice. And some RNAs never become mRNA, because the RNA itself is the product.
 
-The finished mRNA leaves the nucleus through a **nuclear pore**, a channel in the membrane around the nucleus. From here on, everything happens outside the nucleus.
+The finished mRNA leaves the nucleus through a **nuclear pore**, a channel in the membrane around the nucleus. For nuclear HBB, the next step takes place at ribosomes in the cytosol.
 
 > [!question]- Intron 1 of HBB has 130 bases, which is not a multiple of three, and removing it does not disturb the reading frame. Skipping exon 2, with 223 bases, does. Why the difference?
 > The reading frame is defined on the mRNA, which never contains the intron. Removing an intron of any length leaves the mRNA as it should be. Skipping exon 2 removes 223 bases from the mRNA itself, and since $223 = 3 \times 74 + 1$, every codon after the join is shifted by one base.
@@ -923,22 +1003,30 @@ The finished mRNA leaves the nucleus through a **nuclear pore**, a channel in th
 > [!question]- In the made-up gene, suppose the 5′ UTR had 120 bases instead of 100 and the 3′ UTR were unchanged. What would be wrong?
 > The coding sequence would have $1{,}000 - 120 - 150 = 730$ bases, and 730 is not divisible by three. A coding sequence always consists of whole codons, so the lengths of the UTRs and the coding sequence cannot be chosen independently.
 
-> [!question]- A classifier labels 120-base windows correctly 81% of the time. Why is that not enough to find where the exons of a gene begin and end?
-> A window answers only one question about 120 bases at once, so it cannot locate a boundary to the base, and a window that contains a boundary has no correct label. A wrong answer for one window in five would also produce many exons that are impossible, for example ones that break the reading frame. Finding the boundaries is a labeling problem, solved by searching for the labeling of every base that scores best while obeying the rules for signals, alternation and reading frame.
+> [!question]- Why does balanced accuracy on windows wholly inside a coding segment or intron fail to establish exon-boundary accuracy?
+> The scoring question is different. A window classifier provides a score for a segment supplied in the input. It is not trained to locate the boundary within a mixed window. A model for gene annotation also needs candidate joins, lengths, reading-frame constraints, and a way to compare whole transcript structures.
 
 ## Part 5. From messenger RNA to protein
 
 ### Codons
 
-At this point the cell has an mRNA, a string of four letters, and needs a protein, a chain of 20 kinds of amino acid. Up to now every step has copied letters into letters by base pairing. That cannot work here, because there is no pairing between bases and amino acids. The step from one alphabet to the other needs a code, that is, an agreement about which letters stand for which amino acid.
+The second codon in HBB's messenger RNA is `GUG`. At this point the ribosome needs to add valine to the chain. How do those three bases bring valine into reach?
 
-The first part showed that three letters is the smallest number that gives at least 20 combinations. The same comparison can be made in bits. Choosing among 20 amino acids and a stop signal takes $\log_2 21 \approx 4.4$ bits. Two letters hold at most 4 bits and three hold up to 6.
+Valine arrives attached to a small RNA molecule called **transfer RNA**, or **tRNA**. One end holds the valine. At the other end are three bases, `CAC`, that line up with `GUG` on the messenger RNA. G pairs with C, U pairs with A, and G pairs with C. The three bases on the tRNA are its **anticodon**. When they pair with the codon, they hold the carrier in place so the ribosome can add its valine to the chain.
 
-As mentioned, a group of three letters in mRNA is called a **codon**. Of the 64 codons, 61 stand for amino acids and three, UAA, UAG and UGA, mean stop. The number of codons is much greater than the number of amino acids, so most amino acids have several. Alanine, for example, has GCU, GCC, GCA and GCG, and in this case the third letter makes no difference. The table that gives the amino acid for each codon is the **genetic code**. It is nearly the same in all living things, which is why a bacterium that is given a human gene without its introns can make the human protein.
+![A transfer RNA holds valine at one end while its CAC anticodon pairs with the GUG codon on the messenger RNA.](files/dna-trna-valine.svg)
 
-The word "code" is used in two senses. The genetic code is the table, and it is the same for all genes. The sequence of a particular gene is a message written with it. When a gene has a mutation, the message has changed and the code has not.
+*The dashed lines show base pairing. The solid attachment at the top connects valine to the tRNA. The ribosome, which holds the RNAs in place, is left out of the drawing.*
 
-The dictionary in the first part had nine entries and no stop signal. The version below has all 64 codons, written in RNA letters. The function `read` begins at a given position and ends at a stop codon, and `translate` looks for the position itself:
+An enzyme attaches valine to the tRNA before it reaches the ribosome. A tRNA carrying its amino acid is called **charged**. We will return to how the enzyme loads the carrier after following what happens inside the ribosome. [Molecular Biology of the Cell, translation](https://www.ncbi.nlm.nih.gov/books/NBK26829/).
+
+The **genetic code** describes which codons correspond to which amino acids. With four RNA bases, three positions give $4^3=64$ possible triplets. In the standard code, 61 specify amino acids and three, UAA, UAG and UGA, signal a stop.
+
+Several codons can call for the same amino acid. GCU, GCC, GCA and GCG all call for alanine. At the third position of some codons, pairing is flexible enough for a single tRNA to read more than one of them.
+
+Why is three the smallest possible group size for this kind of code? Two bases would give only $4^2=16$ combinations, too few for 20 amino acids. Three gives room for all 20 and for stop signals. This count tells us how many distinct messages can fit in a triplet. Which triplets correspond to particular amino acids is a property of the translation machinery. [NCBI, standard genetic code](https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi).
+
+The dictionary below uses the standard code and represents a stop with an asterisk. The function `read` starts at a supplied position, reads complete RNA triplets, and either stops at a stop codon or runs out of complete triplets. The wrapper `translate` takes the first AUG as a shortcut. We will check where that shortcut works for HBB and where it fails.
 
 ```python
 BASES = "UCAG"
@@ -967,42 +1055,42 @@ def translate(rna):
 
 #### Reading frames
 
-An mRNA has no spaces or commas between its codons. Nothing in the string `AUGGUGCAU` shows that it should be divided as `AUG GUG CAU`. If the reading begins one base later, the groups are `UGG UGC`, and if it begins two bases later, `GGU GCA`. If it begins three bases later, the original grouping returns, with the first codon missing. There are therefore three ways to divide any sequence, called **reading frames**, and they give completely different proteins:
+A stretch of the new HBB RNA will be read in groups of three. Those groups, called **codons**, specify amino acids or mark the end of the chain. The first group fixes how all the later groups line up. For example, `AUGGUGCAU` can be split as `AUG GUG CAU`. Starting one base later gives `UGG UGC` with two bases left over. These are different **reading frames**, meaning different ways of grouping the same string into successive triplets. A ribosome needs the finished RNA sequence and a start position to read in the intended frame.
 
-![The sequence AUGGUGCAU read in threes from its first, second and third base, giving Met-Val-His, Trp-Cys and Gly-Ala](files/dna-frames.svg)
+![Three ways to divide the same nine HBB bases into triplets. Only the first is used for HBB here.](files/dna-frames.svg)
 
-*The three reading frames of the first nine coding bases of HBB. Faded bases are not part of a complete codon.*
+*The lower rows show the meaning of the complete triplets in other frames. They illustrate grouping. The ribosome normally starts this chain at AUG in the first row.*
 
-The ribosome needs a way to pick the right frame, and the **start codon** provides it. The ribosome usually attaches near the cap and moves along the 5′ UTR until it meets an AUG. Translation starts there, and this fixes how all the following letters are divided into groups. AUG is also the codon for methionine, so every new protein begins with methionine. Further AUGs inside the coding sequence do not start anything. They are read as ordinary codons for methionine.
+The first codon read determines the frame. How does the machinery find it? Proteins bind the cap and help recruit the small subunit of the ribosome with an initiator tRNA carrying methionine. That complex travels along the 5′ part of the mRNA. At a suitable AUG, the anticodon pairs with AUG and the large subunit joins. This positions the first amino acid and leaves room for the next tRNA beside it. Bases surrounding AUG help determine how often the complex starts there. An AUG encountered inside an already translated stretch specifies another methionine without restarting the process. [Mechanism of eukaryotic translation initiation](https://pmc.ncbi.nlm.nih.gov/articles/PMC34618/), [Kozak's start-context experiment](https://pubmed.ncbi.nlm.nih.gov/3943125/).
 
-Reading frames explain why some mutations do more harm than others. If one letter is replaced by another, only the codon that contains it changes, and all other codons stay as they were. The new codon may stand for the same amino acid, for a different one, or for stop, which ends the chain early. The table shows all three. If a letter is inserted or deleted, every codon after it is divided differently, and the rest of the protein is wrong:
+Once the frame is fixed, each later triplet is read in that grouping. A substitution in the coding region can change the amino acid, leave it the same, or introduce an early stop. An insertion or deletion of one coding base changes how downstream triplets are grouped. In this table the groups are drawn over the same region of HBB, so the effect of changing one base or adding one base is visible.
 
 | RNA, codons 6 to 11 of HBB | Change | Protein |
 | --- | --- | --- |
-| `CCUGAGGAGAAGUCUGCC` | None | Pro-Glu-Glu-Lys-Ser-Ala |
-| `CCUGAAGAGAAGUCUGCC` | G to A in codon 7 | Pro-Glu-Glu-Lys-Ser-Ala |
-| `CCUGUGGAGAAGUCUGCC` | A to U in codon 7 | Pro-Val-Glu-Lys-Ser-Ala |
-| `CCUGAGUAGAAGUCUGCC` | G to U in codon 8 | Pro-Glu, then stop |
-| `CCUGAGAGAGAAGUCUGCC` | A inserted after codon 7 | Pro-Glu-Arg-Glu-Val-Cys |
+| `CCU GAG GAG AAG UCU GCC` | None | Pro-Glu-Glu-Lys-Ser-Ala |
+| `CCU GAA GAG AAG UCU GCC` | G to A in codon 7 | Pro-Glu-Glu-Lys-Ser-Ala |
+| `CCU GUG GAG AAG UCU GCC` | A to U in codon 7 | Pro-Val-Glu-Lys-Ser-Ala |
+| `CCU GAG UAG AAG UCU GCC` | G to U in codon 8 | Pro-Glu, then stop |
+| `CCU GAG AGA GAA GUC UGC C` | A inserted after codon 7 | Pro-Glu-Arg-Glu-Val-Cys |
 
 The third row is the change that causes sickle cell disease. In the fourth, the chain ends after seven amino acids. In the last, every codon after the insertion is read one base out of step.
 
-The same reasoning predicts what happens when three neighboring letters are deleted. The groups after the gap fall back into their old places, so the protein loses one amino acid and is otherwise nearly unchanged. If the deletion lies across two codons, the amino acid at the join may change as well.
+The same reasoning predicts what happens when three neighboring letters are deleted. The groups after the gap fall back into their old places, so a three-base deletion reduces the length by one residue. Its effect on the protein depends on which residue is lost and what happens at the join. If the deletion lies across two codons, the amino acid at the join may change as well.
 
 #### Choosing the start codon
 
-The start codon is found by a search. The small subunit of the ribosome binds at the cap, together with the tRNA that carries methionine, and slides along the 5′ UTR towards the 3′ end. This movement is called **scanning**. Each time an AUG passes, the anticodon of the methionine tRNA can pair with it. If it does, the ribosome stops, its large subunit joins, and translation begins.
+The start codon is found by a search. Cap-binding proteins recruit the small subunit of the ribosome, together with the initiator tRNA carrying methionine. The initiation complex moves along the 5′ UTR toward the 3′ end. This movement is called **scanning**. Each time an AUG passes, the anticodon of the methionine tRNA can pair with it. If it does, the ribosome stops, its large subunit joins, and translation begins.
 
-Three base pairs hold only weakly, and an AUG may be passed. Whether the ribosome stops depends on the bases around it. Marilyn Kozak changed these bases one at a time in a gene for the insulin precursor and found that the amount of protein varied over a 20-fold range, with `ACCAUGG` as the best context (Kozak, 1986). Two positions matter most. Position −3, three bases before the A of the AUG, should be A or G, and position +4, the base right after the AUG, should be G. In 699 vertebrate mRNAs, 97% had A or G at −3 (Kozak, 1987). In the sample of 240 genes the share is 83%, and 57% have G at +4. HBB has A at −3 and G at +4:
+An AUG can pair with the initiator anticodon, but forming a stable initiation complex depends on its context. Whether the ribosome stops depends on the bases around it. Marilyn Kozak changed these bases one at a time in a gene for the insulin precursor and found that the amount of protein varied over a 20-fold range, with `ACCAUGG` as the best context (Kozak, 1986). Two positions matter most. Position −3, three bases before the A of the AUG, should be A or G, and position +4, the base right after the AUG, should be G. A survey of 699 vertebrate mRNAs by Kozak (1987) found a strong preference for A or G at −3. These frequencies describe annotated start contexts rather than a single complex’s probability of stopping. HBB has A at −3 and G at +4:
 
 ```python
 mrna[45:54]          # ACACCAUGG
 mrna[47], mrna[53]   # ('A', 'G')
 ```
 
-When the context is weak, some ribosomes pass the first AUG and start at a later one. This is called **leaky scanning**. If the later AUG is in the same frame, the result is a shorter version of the protein that lacks its beginning. If it is in another frame, the result is an unrelated chain. In HBB the next AUG lies 64 bases after the start codon, in a different frame, and a ribosome starting there would make a chain of 39 amino acids that has nothing in common with beta-globin. The strong context of the real start codon keeps this rare. Some genes use leaky scanning deliberately, to make two proteins from one mRNA.
+When the context is weak, some ribosomes pass the first AUG and start at a later one. This is called **leaky scanning**. If the later AUG is in the same frame, the result is a shorter version of the protein that lacks its beginning. If it is in another frame, the result is an unrelated chain. In HBB the next AUG starts 64 bases downstream of the usual AUG. Since 64 leaves a remainder of one when divided by three, it sets a different frame. In the reference mRNA, counting the complete triplets from that downstream AUG up to the first in-frame stop gives 39 amino acids. That count assumes that initiation occurred there. It gives no frequency for downstream initiation. In some genes, leaky scanning contributes to the production of two proteins from one mRNA.
 
-Scanning also shows a limitation of `translate`, which starts at the first AUG. The real start codon is not always the first. In 34% of the 5′ UTRs in the sample there is at least one AUG before the annotated start codon. Ribosomes may start at such an upstream AUG, translate a short stretch and stop, and some of them then resume scanning. For HBB the first AUG is the right one, because its 5′ UTR contains none.
+Scanning also shows a limitation of `translate`, which starts at the first AUG. The real start codon is not always the first. Some 5′ UTRs contain an AUG before the annotated start. Ribosomes may start at such an upstream AUG, translate a short stretch and stop, and some of them then resume scanning. For HBB the first AUG is the right one, because its 5′ UTR contains none.
 
 #### The protein from HBB
 
@@ -1026,7 +1114,7 @@ bad = "".join(pre_mrna[a:b] for a, b in off)
 translate(bad)       # one base off: 60 long
 ```
 
-Both results are much too short. Once the reading enters an intron or slips into another frame, the codons are effectively random. Three of the 64 mean stop, so a stop codon turns up after about 20 codons on average. As with the wrong strand, Python reports no error. A protein that is unexpectedly short is a typical sign of a mistake in the strand, the coordinates or the exon boundaries.
+Both results are much too short. Both strings leave the intended frame. In a model of independently drawn, equally likely codons, the chance of a stop at each triplet is $3/64$. If $W$ is the expected number of draws through the first stop, the first draw always counts. With probability $61/64$ it is a sense codon and we expect another $W$ draws from there. Thus $W=1+(61/64)W$, or $W=64/3$, about 21 draws including the stop. This is a toy background calculation. Real introns and shifted coding frames have biased and dependent bases. The actual positions of stops here come from the strings we passed to the code. As with the wrong strand, Python reports no error. An unexpectedly short result is a reason to check the strand, coordinates and exon boundaries. Actual cells can retain or degrade some of these abnormal RNAs, so translation by this program is a conditional calculation.
 
 Leaving out a whole exon has the same effect if its length is not a multiple of three. Exon 2 of HBB has 223 bases, one more than a multiple of three:
 
@@ -1038,7 +1126,7 @@ translate(skipped)[:30] == protein[:30]  # True
 
 The first 30 amino acids are correct, because their codons lie in exon 1. After the join every codon is read one base out of step.
 
-The substitution that causes sickle cell disease can now be traced to the DNA. One A in HBB is replaced by T, so the codon GAG becomes GUG, and the ribosome adds valine (V) in place of glutamic acid (E):
+The substitution that causes sickle cell disease can now be traced to the DNA. Six codons precede residue 7, so its coding bases are 19 through 21. Position 20 on the HBB coding strand changes from A to T in HbS. Thus DNA `GAG` becomes `GTG`, and RNA `GAG` becomes `GUG`. The latter is decoded as valine (V) in place of glutamate (E).
 
 ```python
 sickle = mrna[:69] + "U" + mrna[70:]
@@ -1047,24 +1135,19 @@ translate(sickle)[:10]  # MVHLTPVEKS
 
 If the G before that A is replaced by A instead, the codon becomes AAG, which stands for lysine. This variant is known as hemoglobin C, and its effects are much milder, although it alters the same amino acid. The genetic code tells us which amino acid changes. How much harm the change does depends on where the amino acid sits in the folded protein and on what replaces it.
 
-Translation also loses information. Given an mRNA, the protein is determined. Given a protein, the mRNA is not, because most amino acids have several codons. Multiplying the number of possible codons for each of the 147 amino acids, and by three for the stop codons, gives about $10^{74}$ sequences that all code for beta-globin.
+Translation also loses information. An mRNA sequence, a start and the genetic code determine the order of residues in the initial chain. Several coding sequences can produce the same chain because most amino acids have several codons. For example, with AUG fixed as the start, there are four choices for the next codon (valine) and two for the one after that (histidine). Their choices are independent in this enumeration, so these first three positions allow $1\times4\times2=8$ triplet strings. Multiply the number of codons for each remaining residue along the reference chain, then multiply by three to allow any standard stop codon. The result is about $10^{74}$ coding strings. The count excludes the UTRs and leaves open which messages a cell would express efficiently.
 
 ### Translation
 
-The program looks up each codon in a dictionary. In a cell the table is not written down anywhere, and an amino acid cannot recognize a codon by itself. Something has to touch both, with one part that fits the codon and another that holds the amino acid.
+Before the first peptide bond forms, the initiator tRNA still holds methionine at AUG. A second charged tRNA pairs with the neighboring GUG and carries valine. The ribosome holds the two tRNAs so that valine's free amino group is close to the carbon that links methionine to its tRNA.
 
-This adaptor is a small RNA molecule called **transfer RNA** (tRNA). At one end it has three bases, the **anticodon**, which pair with a codon by the same rules that hold two strands of DNA together. (The match at the third letter can be looser, so some tRNAs can read more than one codon.) At the other end it carries the amino acid that belongs to that codon. The problem of matching a codon with an amino acid is thereby reduced to base pairing, which RNA can do. A tRNA that carries its amino acid is called **charged**.
+![Three successive ribosome states. Separate tRNAs hold methionine and valine, the new Met–Val chain stays attached only to the valine tRNA, and movement brings CAU into the open site.](files/dna-hbb-peptide-transfer.svg)
 
-The place where this happens is the **ribosome**, a large machine made of proteins and its own kind of RNA, ribosomal RNA. It holds the mRNA and the tRNAs in position and works in a cycle:
+*The mRNA runs 5′ to 3′ from left to right. The tRNA anticodons are shown 3′ to 5′ so their bases align with the codons. Above each anticodon, a stem stands for the rest of the tRNA. The line from a residue to its carrier denotes a covalent attachment. The RNA and protein parts of the ribosome are shown together as the shaded area.*
 
-1. The ribosome starts at the start codon, with a tRNA that carries methionine.
-2. Charged tRNAs arrive by chance and are tried out at the next codon. Most do not fit and leave again. One whose anticodon pairs with the codon stays.
-3. The growing chain is now held next to the new amino acid. The ribosome joins the two with a **peptide bond**, the kind of bond that links the amino acids in every protein. It then moves on by one codon towards the 3′ end of the mRNA, and the tRNA that has given up its amino acid leaves.
-4. Steps 2 and 3 repeat until a stop codon is reached. Normally no tRNA pairs with it. A protein called a **release factor** binds in its place, and the finished chain is let go.
+Valine's amino nitrogen forms a peptide bond to methionine's carboxyl carbon. As it does so, the bond holding methionine to its original tRNA breaks. The Met–Val chain is now attached **only to the valine tRNA**, through the carboxyl end of valine. The ribosome advances by one codon. The spent tRNA can leave, the carrier with Met–Val moves into the position that held methionine, and the next codon, CAU, is ready for a histidine tRNA. The same transfer then puts Met–Val onto histidine. Every advance exposes the next codon, and every transfer lengthens the chain at its carboxyl end. [Peptide transfer mechanism](https://pmc.ncbi.nlm.nih.gov/articles/PMC1810234/).
 
-![A ribosome holds two tRNAs whose anticodons pair with the codons AUG and GUG, joining methionine to valine, with the codon CAU next](files/dna-translation.svg)
-
-*The start of the translation of beta-globin. The anticodons are written from 3′ to 5′, so that they line up with the codons.*
+The ribosome positions the tRNAs and catalyzes the transfer. Its own RNA contributes to the active site, and other proteins help deliver charged tRNAs. At the stop codon, a release factor helps free the chain from its final tRNA. [Ribosome catalysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC2656218/).
 
 The next drawing shows the same events in order of time, from top to bottom. Each vertical line is one of the molecules involved, and each arrow shows what one of them passes to or does to another.
 
@@ -1078,9 +1161,9 @@ At the end, the mRNA is unchanged and can be used again. One mRNA is normally tr
 
 The ribosome checks whether the anticodon fits the codon. It does not check whether the tRNA carries the right amino acid. If a tRNA with the anticodon for valine were loaded with another amino acid, the ribosome would build that one into the protein without noticing.
 
-The correct pairing has to be made earlier, when the tRNA is loaded, or charged. This is done by enzymes called **aminoacyl-tRNA synthetases**, one kind for each amino acid. These enzymes are what the dictionary in the program corresponds to, and the genetic code is the set of pairings that they make.
+The correct pairing has to be made earlier, when the tRNA is loaded, or charged. This is done by enzymes called **aminoacyl-tRNA synthetases**, one kind for each amino acid. These enzymes establish which cargo each tRNA carries. The ribosome then matches the loaded carrier to a codon. Together the two selections implement the correspondence represented by the dictionary. Release factors supply the stop interpretation.
 
-Every tRNA ends at its 3′ end with the bases CCA, and the amino acid is attached to the final A, at the OH group on its 2′ or 3′ carbon. An amino acid and a tRNA do not join by themselves in water, because the bond between them costs energy. The synthetase supplies it in two steps, both in the same pocket of the enzyme. First the amino acid reacts with ATP. ATP is a nucleotide like those of RNA, with the base A and three phosphates in a row instead of one. Splitting off its phosphates releases energy, and enzymes use this energy to drive reactions that would not happen by themselves. Two of the phosphates are split off together as pyrophosphate, and the amino acid is left attached to the rest, which is called AMP. Then the amino acid is passed from the AMP to the tRNA (Ibba and Söll, 2000):
+A tRNA ready for charging ends in CCA. The amino acid attaches to an oxygen on the final A's ribose, at the 2′ or 3′ position. The synthetase first activates the amino acid using **ATP**, adenosine triphosphate. Adenosine is adenine attached to ribose. The three phosphates give ATP its name and have the same α, β and γ positions shown earlier. Pβ and Pγ leave as pyrophosphate. The rest is **AMP**, adenosine monophosphate, with just Pα. At this intermediate stage the amino acid is attached to AMP, forming what the reaction below calls **aminoacyl-AMP**. In the second step the enzyme transfers that amino acid to the tRNA, forming **aminoacyl-tRNA**, and lets AMP go. The arrows show the reactants on the left and the products on the right. [Ibba and Söll, aminoacyl-tRNA synthesis](https://doi.org/10.1146/annurev.biochem.69.1.617).
 
 $$
 \begin{aligned}
@@ -1089,16 +1172,16 @@ $$
 \end{aligned}
 $$
 
-Another enzyme splits the pyrophosphate into two phosphates, which releases more energy and makes the first step practically irreversible. The bond between the amino acid and the tRNA is itself rich in energy, and the ribosome uses that energy when it forms the peptide bond. The cost of each peptide bond is thus paid in advance, when the tRNA is charged.
+Another enzyme splits the pyrophosphate into two phosphates, which releases more energy and makes the first step practically irreversible. The amino acid is now attached through an ester bond to its carrier. Once that residue is at the growing end of the chain, the ester link makes transfer to the next amino group favorable. The cost of each peptide bond is thus paid in advance, when the tRNA is charged.
 
-Recognizing the tRNA is the easier half of the task. A tRNA is a large molecule, and the synthetase can touch it in many places, often including the anticodon. Amino acids are small, and some differ very little. Valine and isoleucine differ by one carbon atom and its hydrogens. The pocket of the synthetase for isoleucine is shaped for isoleucine, but valine is smaller and also fits, only a little less well, so the enzyme sometimes attaches valine to AMP. A second site on the same enzyme deals with this. It is too small for isoleucine but large enough for valine, and it breaks the bond of a valine that reaches it, so that very little valine ends up on the tRNA for isoleucine (Fersht, 1977). The first site rejects amino acids that are too large, and the second rejects those that are too small.
+Recognizing the tRNA is the easier half of the task. A tRNA is a large molecule, and the synthetase can touch it in many places, often including the anticodon. Amino acids are small, and some differ very little. Valine and isoleucine differ by one carbon atom and its hydrogens. The pocket of the synthetase for isoleucine is shaped for isoleucine, but valine is smaller and also fits, only a little less well, so the enzyme sometimes attaches valine to AMP. A second site on the same enzyme deals with this. It is too small for isoleucine but large enough for valine, and it breaks the bond of a valine that reaches it, so that very little valine ends up on the tRNA for isoleucine (Fersht, 1977). For valine and isoleucine, the two sites solve two different problems. The first selects a substrate that fits. The editing site removes the smaller of these two when it is selected by mistake.
 
 #### Speed and mistakes
 
-A ribosome in a human cell adds about 2 amino acids per second and makes about one mistake in every 10,000. A protein can consist of thousands of amino acids, though, so there are many opportunities for a mistake. Let $e$ be the chance of a mistake at each position. A single position is right with probability $1 - e$. For the whole protein to be right, all $n$ positions have to be right, and if mistakes occur independently, the probabilities multiply:
+To see how length affects the time and reliability of translation, take two residues per second and one substitution per 10,000 positions as example inputs. One can divide each chain length by the assumed speed to obtain the times in the table. The same error rate per residue gives different probabilities of an entirely correct chain. [Translation-rate measurements and their variation](https://pmc.ncbi.nlm.nih.gov/articles/PMC5314775/), [textbook fidelity estimate](https://www.ncbi.nlm.nih.gov/books/NBK26829/). Write $n$ for the number of residues in the chain and $\varepsilon$ (epsilon) for the assumed probability of a substitution at any one position. The probability that one position is correct is $1-\varepsilon$. In this model substitutions are independent, so to find $P_{\rm correct}$, the probability that every position is correct, multiply $n$ factors of $1-\varepsilon$.
 
 $$
-P = (1 - e)^n
+P_{\rm correct}=(1-\varepsilon)^n
 $$
 
 | Protein | Amino acids | Time for one ribosome | Chance of no mistakes |
@@ -1109,54 +1192,48 @@ $$
 
 This calculation rests on two simplifying assumptions. It takes the chance of a mistake to be the same at every position, although it depends on the codon and on how many competing tRNAs of similar shape are present. It also takes mistakes at different positions to be independent, although a condition that raises the error rate, such as a shortage of one amino acid, affects many positions of the same chain. The numbers in the table show orders of magnitude rather than measured values.
 
-Most single mistakes do little harm, so a molecule of titin with a few wrong amino acids can still work. The formula nevertheless shows why the error rate has to be low. If it were one in 1,000, only 1 in 40 dystrophin molecules would be free of mistakes. A mistake in translation is also less serious than a mistake in the DNA. It affects one protein molecule, which will be broken down, while a change in the DNA affects every RNA and every protein made from that copy of the gene, and is passed on when the cell divides.
+An error-free chain and a functional chain are different outcomes. The effect of a substitution depends on which residue changed and what the chain needs to do. The formula nevertheless shows why the error rate has to be low. If it were one in 1,000, only 1 in 40 dystrophin molecules would be free of mistakes. A substitution made during translation and a substitution in DNA affect different numbers of molecules. It affects one protein molecule, which will be broken down, while a change in the DNA affects every RNA and every protein made from that copy of the gene, and is passed on when the cell divides.
 
 #### The source of the amino acids
 
 The first part described the three sources of the free amino acids in the cytosol, which are food, the breakdown of old proteins and manufacture inside the cell. Translation connects to this supply through the synthetases. They take amino acids from the pool and load them onto tRNA, and only loaded tRNA can be used by the ribosome.
 
-The nine essential amino acids are histidine, isoleucine, leucine, lysine, methionine, phenylalanine, threonine, tryptophan and valine. If one of them runs short, its tRNAs are no longer loaded fast enough, and ribosomes slow down or stop at the codons for it. Most proteins contain all 20 amino acids (beta-globin, which has no isoleucine, is an exception), so a shortage of one affects the production of almost every protein, however plentiful the other 19 are.
+The nine essential amino acids are histidine, isoleucine, leucine, lysine, methionine, phenylalanine, threonine, tryptophan and valine. If one of them runs short, its tRNAs are no longer loaded fast enough, and ribosomes slow down or stop at the codons for it. A shortage affects chains that require that residue. Human beta-globin itself has no isoleucine, while many other chains do. Ribosomes can slow or stall when a needed charged tRNA is scarce.
 
-Amino acids carry electric charges and cannot cross the hydrophobic interior of the cell membrane without help, which is why the transport proteins are needed. (Human cells have a membrane but no cell wall, which plant cells do have.)
+Amino acids carry electric charges and cannot cross the hydrophobic interior of the cell membrane without help, which is why the transport proteins are needed.
 
 ![Dietary protein is digested, its amino acids pass from the blood through membrane transporters into the free amino acid pool in the cytosol, which protein recycling and metabolism also supply. Synthetases charge tRNA, and the ribosome joins the amino acids in the order given by mRNA from the nucleus](files/dna-amino-acid-supply.svg)
 
-*Where the amino acids come from, and where they meet the mRNA.*
+*The three routes into the common supply are digestion, recycling and synthesis. The synthetase step makes those free amino acids available to the ribosome as cargo. The mRNA supplies the order.*
 
 #### Folding and finishing
 
-The chain that leaves the ribosome is not yet a working protein. It is flexible, and it folds up, beginning while it is still being made. The chain tends to fold so that the hydrophobic amino acids end up inside, away from the water. The order of the amino acids determines where the hydrophobic ones are along the chain, and so it largely determines the shape. Some proteins need the help of other proteins, called **chaperones**, to fold correctly.
+A growing chain can begin to fold while it still emerges from the ribosome. Some chains need chemical changes, cofactors or partners before they can do their work. The chain tends to fold so that the hydrophobic amino acids end up inside, away from the water. The order of the amino acids determines where the hydrophobic ones are along the chain, and so it largely determines the shape. Some proteins need the help of other proteins, called **chaperones**, to fold correctly.
 
-Many proteins are then cut, modified chemically, or combined with other chains. This is the stage at which beta-globin loses its first methionine and is left with 146 amino acids. Two beta-globin chains then combine with two alpha-globin chains, which are made from another gene, to form hemoglobin.
+Many proteins are then cut, modified chemically, or combined with other chains. Mature beta-globin has lost its first methionine, so it contains 146 residues. Two beta-globin chains then combine with two alpha-globin chains, which are made from another gene, to form hemoglobin.
 
-Proteins that will leave the cell take a different route. Antibodies are an example. Their chains are made by ribosomes on the surface of the endoplasmic reticulum, a system of membranes in the cell, and pass into it as they grow. There they are folded and assembled from four chains, and they are processed further on their way out of the cell. This route is called the secretory pathway.
+Proteins that will leave the cell take a different route. Antibodies are an example. Their chains are made by ribosomes on the surface of the endoplasmic reticulum, a system of membranes in the cell, and pass into it as they grow. A sequence near the start of each growing antibody chain directs the ribosome to the ER. The chains enter the compartment as they grow, where they are folded and assembled. They are processed further on their way out of the cell. This route is called the secretory pathway.
 
 > [!question]- The A three bases before the start codon of HBB is changed to U. What would you expect to happen?
-> Position −3 is the most important position of the context. With a U there, more ribosomes would pass the start codon during scanning. Some would start at the next AUG, 64 bases further on and in another frame, and make a short chain unrelated to beta-globin. Less beta-globin would be made from each mRNA, although the chains that are made would be normal.
+> A purine at position −3 strongly favors initiation in the tested scanning contexts. With a U there, more ribosomes would pass the start codon during scanning. Some could pass the usual AUG. If the next AUG, 64 bases downstream, were used, the shifted frame would specify a short chain unrelated to beta-globin. Less beta-globin would be made from each mRNA, although the chains that are made would be normal.
 
 > [!question]- If the ribosome made one mistake in every 1,000 amino acids, what share of beta-globin chains would be free of mistakes?
-> $P = (1 - 0.001)^{147} \approx 0.86$, so 86%, compared with 99% at the real rate of about one in 10,000.
+> With $\varepsilon=1/1{,}000=0.001$ and $n=147$, the probability of a completely correct chain is $P_{\rm correct}=(1-0.001)^{147}\approx0.86$, or 86%. That compares with about 99% at the illustrative rate of one in 10,000.
 
-> [!question]- The ribosome forms a peptide bond for every amino acid but does not consume ATP to do so. Where does the energy come from?
-> From the bond between the amino acid and its tRNA. The synthetase made this bond using ATP, which was split into AMP and pyrophosphate, so the energy for each peptide bond was paid when the tRNA was charged.
+> [!question]- Where does the energy for transferring the growing chain to the next amino acid come from?
+> From the activated ester link to the tRNA that holds the growing chain. The synthetase made this bond using ATP, which was split into AMP and pyrophosphate, so the energy for each peptide bond was paid when the tRNA was charged.
 
 ## Part 6. Regulation and the flow of information
 
 ### From a signal to a protein
 
-The steps have been described one at a time, starting from a gene that was about to be transcribed. What has been left open is why a cell transcribes a particular gene at a particular moment. Often the reason is a signal, such as a hormone in the blood. With the signal included, the whole sequence of events can be put together. The first drawing shows where the steps happen:
+Parts 3 through 5 followed the same HBB molecule on its way from DNA to a chain. We can now ask what happens upstream of that process. One way to change the amount of RNA a cell makes is to change which regulatory proteins are active. The next figure puts that control point on the map of the cell.
 
 ![A cell with its nucleus. An external chemical signal reaches the nucleus, where polymerase transcribes DNA into pre-mRNA with exons and introns, and RNA processing gives mature mRNA. The mRNA leaves through a nuclear pore into the cytoplasm, where a ribosome on the mRNA joins amino acids into a chain that is folded and processed further](files/dna-cell-places.svg)
 
-*Where the steps happen in a human cell. The three exons keep their colors after processing. The colors of the amino acids are not related to them. The dashed arrow leaves out the steps between the signal and the gene.*
+*Where the steps happen in a human cell. The three exons keep their colors after processing. The colors of the amino acids are not related to them. The dashed path shows the signal being relayed, often from a receptor at the cell surface. It leaves out the intermediate proteins. Blue, green and rust identify the RNA exons in the nucleus. The separate amino acid circles show the local supply. The tRNAs that deliver those amino acids are omitted from this overview.*
 
-The next drawing adds the steps left out above, which are how the signal reaches the gene and how amino acids get from the blood to the ribosome.
-
-![A signal acts through a receptor and regulatory proteins on a gene in the nucleus. RNA polymerase II makes pre-mRNA, which becomes mature mRNA and leaves through a nuclear pore complex. Amino acids from the blood enter through transport proteins, join the free pool in the cytoplasm and are loaded onto tRNAs. The ribosome makes a polypeptide chain, which becomes a folded and processed protein](files/dna-cell-overview.svg)
-
-*The steps in a human cell. The signal can come from outside or inside the cell.*
-
-The third drawing shows the same steps in order of time. Three of its terms are new: nascent pre-mRNA is RNA that is still being made, polyadenylation is the addition of the poly-A tail, and a polypeptide is a chain of amino acids.
+The sequence diagram shows the same pathway in time. Its steps are drawn in order for clarity. Different transcripts and ribosomes can act at once, and a polymerase can continue copying while the emerging RNA is being processed. Here “nascent” means the RNA is still being made, and “polyadenylation” is addition of the poly-A tail.
 
 ![Sequence diagram from a cell signal to a functional protein, with eight participants: cell signal or receptor, transcription factors, nuclear DNA and promoter, RNA polymerase II, RNA processing machinery, nuclear pore, cytoplasmic ribosome and charged tRNA](files/dna-signal-sequence-wide.svg)
 
@@ -1181,133 +1258,158 @@ Each step has its own machinery and its own place in the cell:
 | Translation | Ribosomes, tRNA and other factors | Cytosol, or surface of the endoplasmic reticulum |
 | Folding and finishing | Chaperones and enzymes | Depends on the protein |
 
-No single part of the cell decides what is made. A ribosome does not choose a gene. It translates whatever mRNA reaches it. Which mRNAs reach it depends on which genes are transcribed, and that depends on the transcription factors. These are proteins too, made from genes of their own, which are regulated by other transcription factors. Cells also regulate how often each mRNA is translated, and some release protein that they made earlier. The example of insulin, after the next section, shows all three.
+Several steps can change the output. The molecular state of the cell affects how often transcription begins at a promoter. RNA stability affects how long each finished transcript is available, and translation initiation affects how often it makes a chain. For a protein that will be secreted, production and release also have different time courses. Later we will examine insulin, where a cell can change how much protein reaches the blood before making another copy of its gene’s RNA.
 
-Not every gene waits for a signal. Many are transcribed all the time because every cell needs their products.
+A cell's usual set of active genes depends on its identity and developmental history. Many genes are expressed under ordinary conditions and respond to changes in cell state without requiring an external trigger for each transcript.
 
 ### The central dogma
 
-If we ignore the machinery and look only at the sequences, each step takes a string and produces another:
+For the sequence operations in the HBB walkthrough, we can set the enzymes aside briefly and compare the inputs and outputs. Transcription builds a complementary RNA. Splicing connects stretches in that RNA. Translation reads the surviving coding triplets from a start.
 
-| Step | Input | Operation | Output |
+| Step | Sequence given | Operation | Product recorded |
 | --- | --- | --- | --- |
-| Replication | DNA | Build the complement of each strand | Two copies of the DNA |
-| Transcription | A gene, one interval of the DNA | Copy, with U in place of T | RNA |
-| Splicing | RNA | Delete some intervals, join the rest | Messenger RNA |
-| Translation | Part of the messenger RNA | Look up each group of three | Protein |
+| Replication | The two parental DNA strands | Build one complement for each strand | Two DNA duplexes |
+| Transcription | Template DNA, written 5′ to 3′ | Reverse complement, using U in the product | RNA written 5′ to 3′ |
+| Splicing | Precursor RNA plus the positions of its introns | Remove the introns and join the exons | The joined, templated portion of the mRNA |
+| Translation | mRNA and a start position | Read triplets in that frame through the first in-frame stop | Sequence of the new chain |
 
-At every step the order of the units in the product is determined, unit by unit, by the order of the units in something that already exists. Francis Crick used the word information in exactly this sense, for the sequence of units in DNA, RNA or protein. With three kinds of molecule there are nine conceivable transfers from one kind to another or to the same kind. In 1970 Crick sorted them into three groups:
+The table groups together operations that can be represented with strings. Crick had a narrower question when he described **sequence information**: can the units in one molecule determine, unit by unit, the order in a newly made molecule? On this definition, splicing changes an existing RNA by joining its pieces. Transcription, replication and translation transfer sequence information to a different molecule.
+
+Crick organized the possible transfers among DNA, RNA and protein into a matrix in 1970. The labels below reflect his historical categories. “General” marks the familiar routes shared broadly among organisms. “Special” marks proposed or observed transfers in particular biological or experimental contexts.
 
 | From | To DNA | To RNA | To protein |
 | --- | --- | --- | --- |
 | DNA | General | General | Special |
 | RNA | Special | Special | General |
-| Protein | Never observed | Never observed | Never observed |
+| Protein | Excluded for sequence transfer | Excluded for sequence transfer | Excluded for sequence transfer |
 
-The general transfers can take place in all cells, while the special ones occur only under particular circumstances. Some viruses, such as HIV, carry an enzyme called reverse transcriptase that copies RNA into DNA, and other viruses copy RNA into RNA. Protein has been made directly from DNA only in laboratory experiments.
+RNA can template DNA. Telomerase uses an RNA template to extend chromosome ends. Reverse transcription also occurs in some viruses, and some viruses copy RNA into RNA. Crick listed direct DNA-to-protein transfer as a special possibility. The HBB sequence reaches the ribosome in an RNA copy.
 
-The **central dogma** of molecular biology is Crick's statement about the last row. Once sequence information is in a protein, it does not get out again, neither into another protein nor into DNA or RNA. The central dogma is often quoted as the rule that DNA makes RNA and RNA makes protein. In that form reverse transcriptase would contradict it, but Crick's own statement allows the transfer from RNA to DNA.
-
-DNA and RNA are both read by base pairing, so copying in either direction between them is chemically similar. No comparable mechanism is known that would read a protein.
-
-The statement concerns only sequences. Proteins influence DNA in many other ways. Transcription factors decide which genes are copied, for example, and DNA polymerase is itself a protein. But neither of them passes the order of its own amino acids on to the DNA.
+The **central dogma** refers to the last row. A protein can influence whether a gene is transcribed. A protein can also affect the conformation of another protein. In both cases it is the interaction between molecules that has an effect. The order of the amino acids in one protein is not being copied, residue by residue, into DNA, RNA or a new protein. [Crick, 1970](https://doi.org/10.1038/227561a0), [telomerase mechanism](https://www.ncbi.nlm.nih.gov/books/NBK26826/).
 
 ### Numbers of mRNA and protein molecules
 
-The previous sections describe how a gene is turned on, but not how much protein results. A cell does not make a fixed amount and stop. It keeps making mRNA and protein while it also keeps breaking them down, and the amount present at any time is the balance between the two. The level of water in a sink with the tap running and the drain open is set in the same way.
+A developing red blood cell and a liver cell have essentially the same inherited DNA. They use different sets of genes because they have different regulatory proteins and different regions of DNA available for those proteins to bind. Even within one kind of cell, a gene can turn up or down over time. An RNA measurement at one moment counts molecules that are still present from earlier transcription. To interpret it, we need to account for both how RNA is made and how it is lost.
 
-To see what determines the level, let $m$ be the number of mRNA molecules from one gene and $p$ the number of protein molecules. Their rates of change are
+Imagine an HBB-expressing cell under constant conditions. Let $t$ be elapsed time in hours, and let $m(t)$ and $p(t)$ be the mean numbers of mature HBB mRNAs and beta-globin chains per cell at that time. We will often write $m$ and $p$ without the time argument. The model holds four rates constant:
 
-$$
-\frac{dm}{dt} = k_m - \gamma_m m, \qquad \frac{dp}{dt} = k_p m - \gamma_p p
-$$
+| Symbol | Meaning | Units |
+| --- | --- | --- |
+| $k_m$ | Rate at which one cell adds mature HBB mRNA to its RNA pool | mRNA molecules per cell per hour |
+| $k_p$ | Rate at which one mRNA produces new beta-globin chains | chains per mRNA per hour |
+| $\gamma_m$ | Loss rate for an individual mRNA | per hour |
+| $\gamma_p$ | Loss rate for an individual beta-globin chain | per hour |
 
-In the first equation, $k_m$ is the number of mRNA molecules made per hour. It does not depend on $m$, because the mRNA is copied from the gene and not from other mRNA. The second term, $\gamma_m m$, is the number lost per hour. It is proportional to $m$ because each molecule is broken down independently of the others and at the same constant rate $\gamma_m$, so twice as many molecules lose twice as many. The rate $\gamma_m$ has units of inverse time, for example per hour. It is not a probability. In a short interval $\Delta t$, a molecule is broken down with probability $\gamma_m \Delta t$, which holds only when $\gamma_m \Delta t$ is much smaller than 1. Without this term, $m$ would increase forever.
+The subscripts $m$ and $p$ refer to mRNA and protein. The Greek letter $\gamma$ (gamma) marks a loss rate per molecule.
 
-The second equation has the same form. The difference is that protein is made from mRNA, each molecule of which gives $k_p$ proteins per hour, so $m$ appears in the production term.
+![HBB DNA supplies a template for production of mRNA, counted by m. The mRNA supports production of beta-globin chains, counted by p. Each pool loses molecules over time.](files/dna-expression-pools.svg)
 
-If $m$ is small, little is lost and the number rises. As it rises, the loss grows until it equals the production, and then $m$ stays constant. Setting both rates of change to zero gives the levels at which this happens:
+*The arrows between boxes represent production directed by a template. Making protein does not consume the mRNA. The downward arrows represent losses from the two pools.*
 
-$$
-m = \frac{k_m}{\gamma_m}, \qquad p = \frac{k_p\, m}{\gamma_p}
-$$
-
-The probability for a longer interval follows from the rate. Let $T$ be the time until a particular molecule is broken down. A molecule that has survived to time $t$ survives a further short interval $\Delta t$ with probability $1 - \gamma \Delta t$, whatever its age, so $P(T > t + \Delta t) = P(T > t)\,(1 - \gamma \Delta t)$. In the limit of small $\Delta t$ this gives $dP(T > t)/dt = -\gamma\, P(T > t)$, and since $P(T > 0) = 1$,
-
-$$
-\begin{gathered} P(T > t) = e^{-\gamma t}, \\ P(T \le t) = 1 - e^{-\gamma t}. \end{gathered}
-$$
-
-The same exponential appears in the equation for $m$. With $k_m = 0$ its solution is $m(t) = m(0)\, e^{-\gamma_m t}$, the expected number of survivors among $m(0)$ molecules that each survive with probability $e^{-\gamma_m t}$. The rates are usually given as **half-lives**, the time $t_{1/2}$ after which half of the molecules are left. Setting $e^{-\gamma t_{1/2}} = 1/2$ gives
+Over a short interval $\Delta t$, the RNA pool gains about $k_m\Delta t$ molecules per cell. If the probability that any one mRNA is lost in the interval is about $\gamma_m\Delta t$, a pool of $m$ molecules per cell loses about $m\gamma_m\Delta t$ on average. Over the same interval each mRNA makes about $k_p\Delta t$ chains, so the protein pool gains about $mk_p\Delta t$ and loses about $p\gamma_p\Delta t$. Divide the change in each pool by $\Delta t$ and take the short-interval limit. The result describes how fast the average counts change:
 
 $$
-t_{1/2} = \frac{\ln 2}{\gamma}.
+\frac{dm}{dt}=k_m-\gamma_m m,
+\qquad
+\frac{dp}{dt}=k_p m-\gamma_p p.
 $$
 
-An mRNA with a half-life of 10 hours has $\gamma_m = 0.069$ per hour. Its chance of being broken down within one hour is $1 - e^{-0.069} = 0.067$, close to $\gamma_m$ times one hour because the interval is short compared with the half-life. Within a day the chance is $1 - e^{-1.66} = 0.81$, while $\gamma_m$ times 24 hours would be 1.66, which is not a probability. In these units $k_m$ is in molecules per hour, $k_p$ in proteins per mRNA molecule per hour, and both $\gamma$ per hour. With made-up values of 2 mRNAs per hour, an mRNA half-life of 10 hours, 100 proteins per mRNA per hour and a protein half-life of 50 hours, the formulas give about 29 mRNAs and 210,000 proteins. A gene can thus have several thousand times as many protein molecules as mRNA molecules.
+At steady state, the inflow to each pool equals its loss. Write $m_*$ and $p_*$ for these steady-state counts. Setting the two derivatives to zero gives $k_m=\gamma_m m_*$ and $k_p m_*=\gamma_p p_*$. For positive loss rates, dividing by the respective rate gives
 
-Three things follow from the model. The first is that only the ratio $k_m / \gamma_m$ matters for the number of mRNA molecules. A gene that is transcribed twice as fast and one whose mRNA lasts twice as long end up with the same $m$, so counting mRNA cannot tell them apart.
+$$
+m_*=\frac{k_m}{\gamma_m},
+\qquad
+p_*=\frac{k_p m_*}{\gamma_p}.
+$$
 
-The second is that the amount of mRNA does not tell us the amount of protein, because $p$ also depends on $k_p$ and $\gamma_p$, which differ from gene to gene.
+How does the short-interval loss rate translate into the fraction left after an hour or a day? Let $T$ be the time from the start of observation until a molecule is lost, and write $S(t)=\Pr(T>t)$ for the probability that it is still present at time $t$. Use $\gamma$ for the constant loss rate of whichever molecule we are considering, $\gamma_m$ for an mRNA or $\gamma_p$ for a chain. A molecule that has survived to time $t$ survives the next short interval $\Delta t$ with probability approximately $1-\gamma\Delta t$. Multiplying by the probability of getting to $t$ gives $S(t+\Delta t)\approx S(t)(1-\gamma\Delta t)$. Subtract $S(t)$, divide by $\Delta t$, and take the limit to get $dS/dt=-\gamma S$. Since we start with a molecule that is present, $S(0)=1$. Integrating $(1/S)dS/dt=-\gamma$ from 0 to $t$ gives $\ln S(t)=-\gamma t$. Thus
 
-The third concerns time. If transcription stops, $k_m$ is zero and half of the mRNA is left after one half-life, a quarter after two, and so on. The half-life therefore sets how quickly the level can fall after the gene is switched off. A protein that has to appear and disappear quickly needs a short half-life, and the cell pays for this by making many molecules that are soon destroyed. If the transcription of the gene in the example stopped now, most of its protein would still be there tomorrow.
+$$
+\Pr(T>t)=S(t)=e^{-\gamma t},
+\qquad
+\Pr(T\leq t)=1-e^{-\gamma t}.
+$$
 
-The model assumes that the rates are constant. In real cells many genes are transcribed in bursts, and when there are only a few mRNA molecules, their number varies a lot from cell to cell, even among cells of the same type.
+The **half-life** $t_{1/2}$ is the time at which the survival probability is one half. Setting $S(t_{1/2})=1/2$ and taking natural logs gives $-\gamma t_{1/2}=\ln(1/2)=-\ln2$, so
+
+$$
+t_{1/2}=\frac{\ln 2}{\gamma}.
+$$
+
+If the cell stops making mature mRNA ($k_m=0$), each molecule present at that time survives with probability $e^{-\gamma_m t}$. Multiplying that probability by the starting mean count $m(0)$ gives the mean count at time $t$, $m(t)=m(0)e^{-\gamma_m t}$.
+
+For an mRNA with a half-life of 10 hours, the loss rate is $\gamma_m=\ln 2/(10\,\mathrm{h})\approx0.0693\,\mathrm{h}^{-1}$. After one hour the chance of loss is $1-e^{-\gamma_m(1\,\mathrm{h})}\approx0.067$. After 24 hours the exponent is $-\gamma_m(24\,\mathrm{h})\approx-1.66$, giving a loss probability of about 0.81. In both calculations the exponent is dimensionless: the rate per hour multiplies the time in hours. The simple product $\gamma_m\Delta t$ approximates a probability only for short intervals.
+
+For a worked example, take $k_m=2$ mRNAs per cell per hour and $k_p=100$ chains per mRNA per hour. Use half-lives of 10 hours for the mRNA and 50 hours for a chain. These are illustrative inputs. The RNA pool has $m_*=2/(\ln 2/10)\approx29$ molecules per cell. That many mRNAs produce $k_p m_*\approx2{,}900$ chains per cell per hour. The chain loss rate is $\gamma_p=\ln 2/(50\,\mathrm{h})$, so dividing the production rate by $\gamma_p$ gives $p_*\approx210{,}000$ chains per cell. There are far more chains than RNA molecules in this example because each RNA can be translated repeatedly and each chain lasts longer.
+
+Three things follow from the model. At steady state, the mRNA abundance in this model depends on the ratio $k_m / \gamma_m$. Starting from the same baseline, doubling $k_m$ doubles $m_*$. Doubling the mRNA half-life halves $\gamma_m$ and also doubles $m_*$. An RNA count alone cannot distinguish those two changes.
+
+Inferring protein abundance from RNA alone would require knowing $k_p$ and $\gamma_p$ as well. Those rates can differ from gene to gene.
+
+If transcription stops, $k_m$ is zero and half of the mRNA is left after one half-life, a quarter after two, and so on. The half-life therefore sets how quickly the level can fall after the gene is switched off. After transcription stops, the surviving mRNAs continue to produce protein while protein molecules already present are lost. Those are two time scales. An existing protein can also change activity, move to another compartment or be secreted, all without its destruction. The model here describes abundance under its stated production and loss assumptions.
+
+In real cells many genes are transcribed in bursts. Even two cells with the same rates can contain different numbers of RNA molecules when sampled, especially when the average number is small.
 
 #### Insulin
 
 Insulin is the hormone that lowers the concentration of glucose in the blood. It is made in the beta cells of the pancreas, whose name has nothing to do with beta-globin, and they respond to a rise in glucose at several of the steps described above, each on its own time scale.
 
-The fastest response involves no gene at all. Glucose enters the beta cells and is broken down, and the ratio of ATP to ADP, the form ATP takes after giving up a phosphate, rises. ATP closes channels in the cell membrane through which potassium ions normally leave the cell. The voltage across the membrane changes, channels for calcium ions open, and the calcium ions that flow in cause small membrane sacs filled with insulin to fuse with the cell membrane and release their contents into the blood (Rorsman and Ashcroft, 2018). This begins within minutes. The insulin was made earlier and stored, so in terms of the model the cell has only moved protein from inside to outside.
+The fastest response releases already stored insulin. Glucose enters the beta cells and is broken down, and the amount of ATP rises relative to ADP, adenosine diphosphate, which has two phosphates. The ATP/ADP change closes ATP-sensitive potassium channels in the cell membrane. Fewer potassium ions leave the cell. The voltage across the membrane changes, channels for calcium ions open, and the calcium ions that flow in cause small membrane sacs filled with insulin to fuse with the cell membrane and release their contents into the blood (Rorsman and Ashcroft, 2018). This begins within minutes. The insulin was made earlier and stored, so in terms of the model the cell has only moved protein from inside to outside.
 
-The second response changes $k_p$. Glucose increases the rate at which the insulin mRNA already present is translated, without a corresponding change in the amount of mRNA (Itoh and Okamoto, 1980). The cell refills its stores without waiting for new mRNA.
+The second response changes how many chains each insulin mRNA makes per hour, the parameter $k_p$ in the model. An experiment on rat pancreatic islets found that glucose could increase proinsulin synthesis by increasing translation of mRNA already present (Itoh and Okamoto, 1980). The cell refills its stores without waiting for new mRNA.
 
-The slowest response changes $k_m$. Over longer periods high glucose also increases the transcription of the insulin gene, INS. According to the model, the amount of mRNA then approaches its new level over a few mRNA half-lives, so this response takes hours, and it determines how much insulin the cell can make over days rather than over minutes.
+Over longer periods high glucose can also increase transcription of the insulin gene, INS. If processing keeps pace, this increases $k_m$, the rate at which mature insulin mRNAs enter the pool. According to the model, the amount of mRNA then approaches its new level over a few mRNA half-lives, so its time scale depends on how fast mature INS mRNA is made and lost in that cell. The acute release, the use of existing mRNA and sustained control of transcription are distinct effects. The two-pool model does not include a separate store or secretion flux.
 
 ### Exceptions and limits
 
 The Python code is simpler than a cell in several ways. Ribosomes do not always start at the first AUG, as described above. Mitochondria transcribe and translate their own DNA with their own machinery, and they use a slightly different table, in which UGA stands for tryptophan and not for stop. Sequence databases usually write mRNA with T instead of U, and then `translate` finds no AUG and returns an empty string.
 
-Everything described here had to be learned from measurements. DNA, RNA and protein can each be measured, and each measurement misses something:
+A reference genome gives a sequence and a coordinate system. A genome sequencing experiment samples DNA from a particular specimen. Those data can show which variants and sequences are present. To see which genes a cell is using, we need a different measurement.
 
-| Method | Measures | Does not show |
+| Measurement | What is observed | What is still unknown |
 | --- | --- | --- |
-| Genome sequencing | DNA sequence | Which genes are transcribed |
-| RNA sequencing | mRNA from each gene | Rates, or the amount of protein |
-| Mass spectrometry | Proteins, through their fragments | Many of the rarer proteins |
+| Genome sequencing | DNA sequence and variation | Which RNAs and proteins the cell had at sampling |
+| Single-cell RNA sequencing | Reads from captured RNA, often summarized as counts by gene and cell | Production and decay rates, protein amounts, and RNAs that were missed at capture |
+| Protein mass spectrometry | Peptides detected in the sample, used to infer proteins | The complete set of protein molecules and, usually, their spatial structures |
 
-The first gap follows from the fact that nearly all cells have the same genome, so its sequence cannot show what distinguishes them. The second follows from the model above, in which the level of mRNA determines neither the rates behind it nor the amount of protein. The third has to do with copying. Rare proteins are hard to detect because there is no way to make more of them from the sample. RNA can be turned into DNA by reverse transcriptase, and DNA can be copied as often as needed, so even the small amount of RNA in one cell can be measured. [[single-cell-rna-sequencing|Single-Cell RNA Sequencing]] describes how that is done.
+In a typical single-cell RNA sequencing assay, some RNA molecules are captured and copied into DNA for sequencing. Copying that DNA can make captured material easier to detect. It cannot recover an RNA molecule that was missed at capture. A zero in the resulting table can therefore mean that a cell had no molecules from a gene or that none were captured. The counts also often combine transcripts from the same gene. [[single-cell-rna-sequencing|Single-Cell RNA Sequencing]] follows an RNA molecule through that measurement. [Practical Considerations for Single-Cell Genomics](https://pmc.ncbi.nlm.nih.gov/articles/PMC9479272/).
 
 ### Antibody genes
 
-Almost every cell in the body has the same DNA. The best-known exception is in the B cells of the immune system, and it is also where the biology of antibodies begins.
+Most nucleated cells retain essentially the same inherited genome. Developing B cells provide an instructive exception: in those cells, the DNA that supplies a chain of an antibody is physically rearranged. The distinction matters because splicing also joins pieces, but splicing acts on the RNA copy.
 
-An antibody is a protein made of four chains, two identical heavy chains and two identical light chains. At the tips of the chains is a site that binds a particular molecule, for example on the surface of a virus. The body can make antibodies against an enormous variety of molecules, far more kinds than it has genes, so the sequences of the binding sites cannot be stored ready-made, one gene for each antibody.
+A typical antibody is assembled from two identical heavy chains and two identical light chains. Each of its two binding sites includes parts of both a heavy and a light chain. The body can produce binding sites with a great range of shapes and chemical properties. It achieves part of this variety by making the variable part of a chain from pieces inherited in the genome.
 
-Instead the inherited DNA contains the binding site in pieces. The region of chromosome 14 that codes for the heavy chain contains about 51 V segments, 27 D segments and 6 J segments (Alberts et al., 2002), in separate groups along the chromosome, followed by the parts that code for the rest of the chain. While a B cell develops, it cuts its DNA and joins one D segment to one J segment (Tonegawa, 1983), and then one V segment to the joined DJ. The DNA between them is removed from the chromosome. This is called **V(D)J recombination**. The light chains are assembled in the same way from V and J segments, without a D.
+The heavy-chain locus on chromosome 14 contains sets of **V, D and J segments**, followed by sequences for the constant part of the heavy chain. The letters stand for variable (V), diversity (D) and joining (J). Each type supplies a different piece of the variable region. During B-cell development, the machinery selects one D and one J segment and joins them, then joins a V segment to that DJ. The result is one rearranged DNA sequence. A light-chain locus uses V and J, with no D required for its variable region. [Molecular Biology of the Cell, antibody diversity](https://www.ncbi.nlm.nih.gov/books/NBK26860/), [Tonegawa](https://doi.org/10.1038/302575a0).
 
-The exact numbers differ between sources, depending on which segments are counted as functional, and between people, whose versions of the region differ. With the numbers above, choosing one segment of each kind gives $51 \times 27 \times 6 = 8{,}262$ heavy chains, and each can be combined with many light chains. The cuts are made by two enzymes, RAG1 and RAG2, which recognize a signal next to every segment. It consists of a conserved sequence of 7 bases and one of 9 bases, separated by a spacer of either 12 or 23 bases. A segment with a 12-base spacer can only be joined to one with a 23-base spacer, which is why V joins D and D joins J, and V never joins V. The two spacer lengths have a physical reason. At 10.5 base pairs per turn of the helix, 12 bases are about one turn and 23 about two, so in both cases the two conserved sequences lie on the same side of the helix, where the enzymes can bind both.
+![Successive states of an antibody heavy-chain locus. Separate V, D and J segments are selected from inherited DNA. D joins J, then V joins DJ, producing a new connected variable region.](files/dna-antibody-rearrangement.svg)
 
-The joints are not exact. A few bases may be removed from the cut ends, and an enzyme called terminal deoxynucleotidyl transferase adds a few bases at random, without a template. This adds further variety at exactly the place where the antibody binds its target. It also has a cost, which follows from the reading frame. If the number of bases removed and added is treated as random and unrelated to the reading frame, each of the three frames is equally likely, and in about two rearrangements out of three the J segment ends up in a different frame from the V segment. The chain is then useless. This is a simplification. It ignores, for example, joins that are in frame but create a stop codon, and V segments that do not work at all. A B cell whose first attempt fails can try again on its other chromosome 14, the one inherited from the other parent.
+*Each row shows DNA at a later stage of B-cell development. The colors distinguish V, D and J segments as they are brought together. Brackets show which pieces will be brought together next. The intervening DNA is absent from the subsequent row. After rearrangement the cell still has to transcribe the locus and splice its RNA.*
 
-The rearranged gene is then used like any other. It is transcribed, its introns are spliced out, including one between the J segment and the constant part, and the mRNA is translated. But the change to the DNA is permanent, and every cell descended from that B cell carries it. Splicing edits a copy of a gene, while V(D)J recombination edits the gene itself. Which B cells survive, how their antibodies are improved by further mutation and how a single cell can switch to a different constant part are questions of antibody biology, and they build on the steps described here.
+To see what segment choice contributes, use the approximate catalog in the cited textbook: about 51 V segments, 27 D segments and 6 J segments in the heavy-chain locus. Counts depend on the reference and on which segments are classed as functional. If each possible choice were viable, choosing one of each would give $51\times27\times6=8{,}262$ combinations of segment labels. The multiplication counts choices at three successive stages. It is neither a count of working chains nor a count of circulating antibodies. A heavy chain can pair with different light chains, and the exact sequences at the two joins can also vary.
+
+The enzymes RAG1 and RAG2 recognize short signals beside the segments. Each signal includes two conserved stretches with intervening DNA of either 12 or 23 base pairs. The usual pairing combines a short spacer with a long one. The structural picture is that the complex holds the two pieces of DNA in different bent conformations, with help from a DNA-bending protein. Those contacts constrain which signals can be paired. [RAG complex structures](https://pmc.ncbi.nlm.nih.gov/articles/PMC4690471/), [structural analysis of spacer selectivity](https://pmc.ncbi.nlm.nih.gov/articles/pmid/29628308/).
+
+As the pieces are joined, some bases can be removed and others added. The resulting sequence can change amino acids in the binding region. It can also change the frame in which the downstream part is read. For the chain to make sense in the standard code, the retained reading frame has to continue through the joins. A net addition or removal of a multiple of three bases preserves downstream codon boundaries. A remainder of one or two shifts them. If we assume the three possible remainders are equally likely, only the zero-remainder case preserves the frame, so the probability is one third. This is a model of the length change. An in-frame join can still contain a stop or yield a chain that cannot work. In some cases a developing B cell can make another attempt using its other copy of the chromosome.
+
+Once a productive DNA sequence exists, the cell transcribes it, splices the RNA between retained regions, and translates the mRNA. The reordered DNA persists in that cell and its descendants. That is the larger consequence of modifying the template instead of removing a piece of one RNA copy. Related rearrangements occur at T-cell receptor loci. The later selection of antibody-producing cells and changes in the constant region belong to the biology of the immune response.
 
 > [!question]- An mRNA has a half-life of 10 hours. If transcription of its gene stops, what fraction is left after one day?
-> One day is 2.4 half-lives, so the fraction left is $2^{-2.4} \approx 0.19$, about a fifth.
+> One day is $24/10=2.4$ half-lives. Using $\gamma_m=\ln 2/(10\,\mathrm{h})$ in the survival formula gives $e^{-\gamma_m(24\,\mathrm{h})}=2^{-2.4}\approx0.19$, about a fifth.
 
-> [!question]- With the example values of the model, what happens to the numbers of mRNA and protein if $k_p$ doubles?
-> The number of mRNA molecules, $m = k_m / \gamma_m \approx 29$, does not depend on $k_p$ and stays the same. The number of protein molecules, $p = k_p m / \gamma_p$, doubles from about 210,000 to about 420,000. Since the protein has a half-life of 50 hours, the new level is approached over several days. Measuring the mRNA would show no change.
+> [!question]- If each mRNA makes protein twice as fast, what happens to the steady-state mRNA and protein counts in the worked example?
+> Increasing $k_p$, the production rate per mRNA, leaves both $k_m$ and $\gamma_m$ unchanged. So $m_*=k_m/\gamma_m$ stays at about 29 mRNAs per cell. The expression $p_*=k_p m_*/\gamma_p$ doubles because only $k_p$ changed. The new steady state is about 420,000 chains per cell. If the cell starts at the old steady state, it approaches the new one over several days. With the RNA count fixed, the new constant production term is $\gamma_p p_*$. The protein equation becomes $dp/dt=\gamma_p(p_*-p)$, so the gap $p_*-p$ shrinks at the same fractional rate $\gamma_p$ that governs chain loss. It halves every 50 hours.
 
 > [!question]- Suppose that each rearrangement is in frame with probability 1/3, independently of any other. If a B cell can try once on each of its two copies of chromosome 14, what share of B cells end up with an in-frame heavy chain?
 > A cell fails only if both attempts fail, which under these assumptions has probability $(2/3)^2 = 4/9$. The share that succeeds is $1 - 4/9 = 5/9$, about 56%.
 
 ## Which genes to read
 
-The article began with a protein and asked where the information to make it comes from. For beta-globin the answer can now be traced step by step. The order of its 147 amino acids is stored as a sequence of bases in the HBB gene. Base pairing lets the DNA be copied before every division and lets RNA polymerase transcribe the gene into pre-mRNA. The introns are spliced out and the ends are protected, and a ribosome reads the finished mRNA three bases at a time while charged tRNAs bring the matching amino acids. Each step can be written as an operation on strings, and each is carried out by molecules whose shapes and bonds make it work.
+We have followed HBB through several distinct kinds of observation. Its locus occupies 1,608 bases in the annotated reference interval. The selected spliced transcript has 628 templated bases, of which 444 form the coding sequence through the stop. Since the ribosome uses three bases per codon, that gives 148 codons, one of which ends translation. The 147-residue chain that results folds, loses its first methionine as it matures and joins other molecules in hemoglobin.
 
-This explains how a cell reads a gene. It does not explain which genes a cell reads. The human genome contains about 20,000 protein-coding genes, and a neuron and a liver cell carry essentially the same set. Yet the neuron makes ion channels and the proteins of synapses, the liver cell makes albumin and the enzymes that break down drugs, and only the precursors of red blood cells fill themselves with hemoglobin. Promoters, transcription factors and the balance between synthesis and breakdown explain how one gene is turned up or down. They do not yet explain how thousands of genes are set together into a pattern that defines a type of cell, stays stable for years and is passed on when the cell divides.
+A developing red blood cell can make large quantities of that product. A liver cell carries essentially the same inherited HBB sequence while making a different set of RNAs and proteins. This is why the object a model receives matters. A genomic foundation model can start from DNA bases and their local sequence context. scGPT and CellGemma use representations of gene expression in cells, so their inputs reflect which RNAs are present when a cell is sampled. AlphaFold starts from protein sequence and predicts where the residues are arranged in space. [scGPT](https://www.nature.com/articles/s41592-024-02201-0), [CellGemma](https://gemma.ai/models/cellgemma/model-card/), [AlphaFold](https://www.nature.com/articles/s41586-021-03819-2).
 
-How does a cell decide which instructions to read? That question is the subject of gene regulation, and it begins where this article ends.
+The next questions follow from those differences in what is measured. Which physical interactions keep a cell expressing one set of genes over time? Which transcripts does a single-cell experiment actually capture? How does an amino acid sequence restrict the available structures? Each question starts from something a cell has made and asks which parts of that process the data let us infer.
 
 ## References
 
